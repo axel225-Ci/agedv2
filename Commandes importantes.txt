@@ -1,0 +1,7 @@
+Accéder au dossier depuis powershel : cd C:\Users\axelw\Desktop\AGED
+
+Lancer le serveur depuis powershel : & "C:\Program Files\PostgreSQL\16\bin\postgres.exe" -D "C:\Program Files\PostgreSQL\16\data"
+
+Les commandes pour lancer le site : php artisan serve
+
+npm run dev

@@ -1,0 +1,428 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Éradication absolue du Flash of Unstyled Content (FOUC) Alpine.js */
+[x-cloak] {
+    display: none !important;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   AGED — Dark Mode tokens (respect Design System, pas d'inversion naïve)
+   Ces variables CSS surchargent les tokens Tailwind définis dans
+   tailwind.config.js uniquement lorsque <html class="dark">.
+   ========================================================= */
+@layer base {
+    :root {
+        color-scheme: light;
+
+        /* Light mode defaults */
+        --color-background: #f9f9ff;
+        --color-on-background: #111c2d;
+        --color-surface: #f9f9ff;
+        --color-on-surface: #111c2d;
+        --color-on-surface-variant: #434655;
+        --color-surface-variant: #d8e3fb;
+        --color-surface-container-lowest: #ffffff;
+        --color-surface-container-low: #f0f3ff;
+        --color-surface-container: #e7eeff;
+        --color-surface-container-high: #dee8ff;
+        --color-surface-container-highest: #d8e3fb;
+        --color-surface-bright: #f9f9ff;
+        --color-surface-dim: #cfdaf2;
+        --color-outline: #737686;
+        --color-outline-variant: #c3c6d7;
+
+        /* Primary */
+        --color-primary: #0052CC;
+        --color-primary-50: #E3F2FD;
+        --color-primary-100: #BBDEFB;
+        --color-primary-500: #0052CC;
+        --color-primary-600: #0047B0;
+        --color-primary-700: #003C94;
+        --color-primary-container: #2563eb;
+        --color-on-primary: #ffffff;
+        --color-on-primary-container: #eeefff;
+
+        /* Secondary */
+        --color-secondary: #FF9800;
+        --color-secondary-50: #FFF3E0;
+        --color-secondary-100: #FFE0B2;
+        --color-secondary-500: #FF9800;
+        --color-secondary-600: #F57C00;
+        --color-secondary-700: #EF6C00;
+        --color-secondary-container: #FFE0B2;
+        --color-on-secondary: #ffffff;
+        --color-on-secondary-container: #E65100;
+
+        /* Tertiary */
+        --color-tertiary: #4CAF50;
+        --color-tertiary-50: #E8F5E9;
+        --color-tertiary-100: #C8E6C9;
+        --color-tertiary-500: #4CAF50;
+        --color-tertiary-600: #43A047;
+        --color-tertiary-700: #388E3C;
+        --color-tertiary-container: #C8E6C9;
+        --color-on-tertiary: #ffffff;
+        --color-on-tertiary-container: #1B5E20;
+
+        /* Error */
+        --color-error: #DC2626;
+        --color-error-50: #FFEBEE;
+        --color-error-100: #FFCDD2;
+        --color-error-500: #DC2626;
+        --color-error-600: #B91C1C;
+        --color-error-700: #991B1B;
+        --color-error-container: #FFCDD2;
+        --color-on-error: #ffffff;
+        --color-on-error-container: #7F1D1D;
+
+        /* Text semantic */
+        --color-text-primary: #111827;
+        --color-text-secondary: #6B7280;
+        --color-text-tertiary: #9CA3AF;
+
+        /* High contrast text variants (WCAG 2.1 AA) */
+        --color-secondary-800: #C65100;
+        --color-tertiary-800: #2E7D32;
+
+        /* Box shadows - Light mode (fondations dynamiques) */
+        --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow-default: 0 4px 6px rgba(0, 0, 0, 0.07);
+        --shadow-elevated: 0 10px 15px rgba(0, 0, 0, 0.10);
+        --shadow-floating: 0 20px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    html.dark {
+        color-scheme: dark;
+
+        /* Surface hierarchy (Material 3 inspired, ivoirien inchangé) */
+        --color-background: #0b1220;
+        --color-on-background: #e6ecff;
+        --color-surface: #0b1220;
+        --color-on-surface: #e6ecff;
+        --color-on-surface-variant: #bac3db;
+        --color-surface-variant: #1d2842;
+        --color-surface-container-lowest: #070c16;
+        --color-surface-container-low: #121a2c;
+        --color-surface-container: #172137;
+        --color-surface-container-high: #1e2a45;
+        --color-surface-container-highest: #273350;
+        --color-surface-bright: #1e2a45;
+        --color-surface-dim: #0a111e;
+
+        /* Outline */
+        --color-outline: #8991ab;
+        --color-outline-variant: #36415f;
+
+        /* Primary — blue trust reste identique (couleur de marque) */
+        --color-primary: #3b82f6;
+        --color-primary-50: #0e2246;
+        --color-primary-100: #162f5f;
+        --color-primary-500: #3b82f6;
+        --color-primary-600: #2563eb;
+        --color-primary-700: #1d4ed8;
+        --color-primary-container: #2563eb;
+        --color-on-primary: #ffffff;
+        --color-on-primary-container: #dbe6ff;
+
+        /* Secondary — orange chaleureux, identité ivoirienne */
+        --color-secondary: #ffab40;
+        --color-secondary-50: #3b2400;
+        --color-secondary-100: #5a3700;
+        --color-secondary-500: #ffab40;
+        --color-secondary-600: #fb8c00;
+        --color-secondary-700: #ef6c00;
+        --color-secondary-container: #5a3700;
+        --color-on-secondary: #1a0f00;
+        --color-on-secondary-container: #ffd9a6;
+
+        /* Tertiary — vert réussite */
+        --color-tertiary: #66bb6a;
+        --color-tertiary-50: #0e2a14;
+        --color-tertiary-100: #17411f;
+        --color-tertiary-500: #66bb6a;
+        --color-tertiary-600: #4caf50;
+        --color-tertiary-700: #388e3c;
+        --color-tertiary-container: #17411f;
+        --color-on-tertiary: #061708;
+        --color-on-tertiary-container: #c8e6c9;
+
+        /* High contrast text variants in dark mode */
+        --color-secondary-800: #ffd9a6;
+        --color-tertiary-800: #c8e6c9;
+
+        /* Error */
+        --color-error: #ef4444;
+        --color-error-50: #3b0a0a;
+        --color-error-100: #5a1010;
+        --color-error-500: #ef4444;
+        --color-error-600: #dc2626;
+        --color-error-700: #b91c1c;
+        --color-error-container: #5a1010;
+        --color-on-error: #ffffff;
+        --color-on-error-container: #ffcdd2;
+
+        /* Text semantic */
+        --color-text-primary: #e6ecff;
+        --color-text-secondary: #bac3db;
+        --color-text-tertiary: #8991ab;
+
+        /* Box shadows - Dark mode (profondeur accrue) */
+        --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.45);
+        --shadow-default: 0 4px 6px rgba(0, 0, 0, 0.50);
+        --shadow-elevated: 0 10px 20px rgba(0, 0, 0, 0.60);
+        --shadow-floating: 0 20px 30px rgba(0, 0, 0, 0.70);
+
+        /* Fallbacks Tailwind legacy */
+        --tw-shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.5);
+        --tw-shadow-default: 0 4px 6px rgba(0, 0, 0, 0.45);
+        --tw-shadow-elevated: 0 10px 15px rgba(0, 0, 0, 0.5);
+        --tw-shadow-floating: 0 20px 25px rgba(0, 0, 0, 0.6);
+    }
+
+    html.dark img {
+        filter: brightness(0.92) contrast(1.02);
+    }
+    html.dark .hero-pattern {
+        background:
+            radial-gradient(ellipse 80% 60% at 70% 20%, rgba(37, 99, 235, 0.18) 0%, transparent 60%),
+            radial-gradient(circle at 10% 80%, rgba(255, 152, 0, 0.10) 0%, transparent 50%);
+    }
+    html.dark select:disabled,
+    html.dark input:disabled,
+    html.dark textarea:disabled {
+        color: var(--color-on-surface-variant);
+        background-color: var(--color-surface-container-low);
+        border-color: var(--color-outline-variant);
+    }
+}
+
+@layer utilities {
+    /* Hide scrollbar but keep functionality */
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* CSS Marquee auto-scroll — remplace setInterval JS */
+    @keyframes marquee-scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-scroll {
+        display: flex;
+        animation: marquee-scroll 30s linear infinite;
+        will-change: transform;
+    }
+    .animate-marquee-scroll:hover,
+    .animate-marquee-scroll.paused {
+        animation-play-state: paused;
+    }
+
+    /* Hero section — profondeur visuelle par couches */
+    .hero-pattern {
+        background:
+            radial-gradient(ellipse 80% 60% at 70% 20%, rgba(37, 99, 235, 0.07) 0%, transparent 60%),
+            radial-gradient(circle at 10% 80%, rgba(255, 152, 0, 0.04) 0%, transparent 50%);
+    }
+
+    /* Glow subtil sur l'image hero */
+    .hero-image-glow {
+        box-shadow:
+            0 0 0 1px rgba(37, 99, 235, 0.12),
+            0 20px 40px rgba(37, 99, 235, 0.10),
+            0 4px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Fond de la section CTA final */
+    .cta-gradient {
+        background: linear-gradient(135deg,
+            #0047B0 0%,
+            #0052CC 40%,
+            #1565C0 70%,
+            #1976D2 100%
+        );
+    }
+
+    /* Grain léger sur CTA pour éviter l'effet "plat" */
+    .cta-noise {
+        position: relative;
+    }
+    .cta-noise::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        border-radius: inherit;
+    }
+
+    /* Orb décoratif pour le CTA */
+    .cta-orb-1 {
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    }
+    .cta-orb-2 {
+        background: radial-gradient(circle, rgba(255, 152, 0, 0.12) 0%, transparent 70%);
+    }
+
+    /* Stat card — séparateur vertical */
+    .stat-separator {
+        border-right: 1px solid rgb(195 198 215 / 0.6);
+    }
+    .stat-separator:last-child {
+        border-right: none;
+    }
+
+    /* Emil Design Engineering — Cartes à profondeur enrichie et double bordure */
+    .glass-card {
+        background-color: var(--color-surface-container-lowest);
+        border: 1px solid rgba(195, 198, 215, 0.6);
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+        position: relative;
+    }
+    html.dark .glass-card {
+        border-color: rgba(67, 70, 85, 0.4);
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .card-interactive {
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+                    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-interactive:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -6px rgba(0, 82, 204, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
+        border-color: rgba(0, 82, 204, 0.35);
+    }
+    html.dark .card-interactive:hover {
+        box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.5), 0 0 15px rgba(37, 99, 235, 0.15);
+        border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    /* Lueur subtile active */
+    .glow-primary {
+        box-shadow: 0 0 20px -3px rgba(0, 82, 204, 0.25);
+    }
+
+    /* Conteneurs standards sémantiques AGED */
+    .container-page {
+        @apply max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop;
+    }
+    .container-content {
+        @apply max-w-2xl mx-auto;
+    }
+    .container-wide {
+        @apply max-w-7xl mx-auto;
+    }
+}
+
+/* Bouton primaire : micro-interaction scale */
+@layer components {
+    /* Primitives unifiées pour inputs et formulaires */
+    .input-base {
+        @apply w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-on-surface text-body-md
+               shadow-subtle transition-colors duration-subtle ease-out
+               hover:border-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2
+               dark:focus:ring-offset-surface-container-lowest
+               disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .input-error {
+        @apply border-error focus:border-error focus:ring-2 focus:ring-error-container focus:ring-offset-2;
+    }
+
+    .btn-primary-hero {
+        @apply bg-primary-container text-on-primary font-label-md text-label-md h-12 px-lg rounded-lg
+               shadow-subtle flex items-center justify-center gap-2
+               focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2;
+        transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1),
+                    box-shadow 200ms cubic-bezier(0, 0, 0.2, 1),
+                    transform 150ms cubic-bezier(0, 0, 0.2, 1);
+    }
+    .btn-primary-hero:hover {
+        @apply bg-primary shadow-default;
+        transform: translateY(-1px);
+    }
+    .btn-primary-hero:active {
+        transform: translateY(0);
+    }
+
+    .btn-secondary-hero {
+        @apply bg-surface-container-lowest border border-outline-variant text-on-background
+               font-label-md text-label-md h-12 px-lg rounded-lg
+               shadow-subtle flex items-center justify-center gap-2
+               focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2;
+        transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1),
+                    box-shadow 200ms cubic-bezier(0, 0, 0.2, 1),
+                    transform 150ms cubic-bezier(0, 0, 0.2, 1);
+    }
+    .btn-secondary-hero:hover {
+        @apply bg-surface-container-low shadow-default;
+        transform: translateY(-1px);
+    }
+    .btn-secondary-hero:active {
+        transform: translateY(0);
+    }
+}
+
+/* Bouton flottant noir (en bas à droite / FAB) */
+#agentation-root button,
+.fab-btn {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+#agentation-root button:hover,
+.fab-btn:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.15) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .btn-primary-hero:hover,
+    .btn-secondary-hero:hover,
+    .card-interactive:hover,
+    #agentation-root button:hover,
+    .fab-btn:hover,
+    [class*="hover:-translate"],
+    [class*="hover:translate"],
+    [class*="hover:scale"] {
+        transform: none !important;
+    }
+
+    .animate-float-slow,
+    .animate-fade-in-up,
+    .animate-fade-in-right {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .animate-marquee-scroll {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        overflow-x: auto !important;
+        will-change: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Rétablir le scroll sur le parent overflow-hidden */
+    .overflow-hidden:has(> .animate-marquee-scroll) {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+}

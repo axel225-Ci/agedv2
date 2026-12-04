@@ -1,0 +1,57 @@
+# ==============================================================================
+# StackHawk Configuration (HawkScan DAST) - AGED Platform
+# ==============================================================================
+# Documentation: https://docs.stackhawk.com/hawkscan/configuration/
+# ==============================================================================
+
+app:
+  # Identifiant unique de l'application sur la plateforme StackHawk
+  applicationId: ${APP_ID:453cd036-466a-49db-8cf1-d564a3dceb1c}
+  env: "Development"
+
+  # Hôte cible pour l'analyse dynamique (tunnel ngrok)
+  host: "https://unbold-initiatively-margit.ngrok-free.dev"
+
+  # Adaptation Laravel 13 : Paramètre de token Anti-CSRF généré dans les formulaires Blade (@csrf)
+  antiCsrfParam: "_token"
+
+hawk:
+  spider:
+    # Durée maximale d'exploration du crawler (en minutes)
+    maxDurationMinutes: 10
+
+    # Profondeur maximale de navigation dans l'arborescence des liens
+    maxDepth: 5
+
+    # Point d'entrée de l'exploration
+    basePath: "/"
+
+    # Chemins à exclure de l'exploration active :
+    # - /logout pour éviter l'invalidation prématurée de session
+    # - Assets statiques compilés par Vite et uploads publics
+    excludedPaths:
+      - "/logout"
+      - "/build/.*"
+      - "/storage/.*"
+      - "/favicon.ico"
+      - "/robots.txt"
+
+  # Seuil d'échec du scan : high, medium, low ou off
+  failureThreshold: "high"
+
+# ------------------------------------------------------------------------------
+# Configuration d'Authentification (Optionnel / Pour Scan Avancé)
+# Décommentez cette section pour permettre à HawkScan de tester les routes
+# authentifiées (Espaces Parent, Tuteur, Admin) :
+# ------------------------------------------------------------------------------
+# authentication:
+#   loggedInIndicator: "Déconnexion"
+#   loggedOutIndicator: "Connexion"
+#   usernamePassword:
+#     type: FORM
+#     loginPath: "/login"
+#     loginUrl: "https://unbold-initiatively-margit.ngrok-free.dev/login"
+#     usernameField: "email"
+#     passwordField: "password"
+#     scanUsername: "${SCAN_USER:admin@aged.ci}"
+#     scanPassword: "${SCAN_PASSWORD:password}"
