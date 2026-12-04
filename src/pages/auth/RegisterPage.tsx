@@ -1,0 +1,646 @@
+import React, { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import {
+  UserPlus,
+  GraduationCap,
+  Upload,
+  CheckCircle2,
+  ArrowRight,
+  ArrowLeft,
+  ShieldCheck,
+  FileText,
+} from 'lucide-react';
+import {
+  COMMUNES_ABIDJAN,
+  MATIERES_LISTE,
+  NIVEAUX_SCOLAIRES,
+  QUARTIERS_PAR_COMMUNE,
+} from '@/constants';
+import { useAuth } from '@/context/AuthContext';
+import { useAppData } from '@/context/AppDataContext';
+
+export const RegisterPage: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const initialRole = searchParams.get('role') === 'repetiteur' ? 'repetiteur' : 'parent';
+  const [mode, setMode] = useState<'parent' | 'repetiteur'>(initialRole);
+
+  const { registerParent } = useAuth();
+  const { addParentUser, registerTutorCandidate, showToast } = useAppData();
+  const navigate = useNavigate();
+
+  // Parent state
+  const [pFirst, setPFirst] = useState('');
+  const [pLast, setPLast] = useState('');
+  const [pPhone, setPPhone] = useState('');
+  const [pEmail, setPEmail] = useState('');
+  const [pCommune, setPCommune] = useState<string>('Cocody');
+  const [pQuartier, setPQuartier] = useState<string>('Riviera 2');
+  const [pPassword, setPPassword] = useState('');
+
+  // Tutor multi-step state
+  const [tutorStep, setTutorStep] = useState<1 | 2 | 3>(1);
+  const [tFirst, setTFirst] = useState('');
+  const [tLast, setTLast] = useState('');
+  const [tGender, setTGender] = useState<'M' | 'F'>('M');
+  const [tPhone, setTPhone] = useState('');
+  const [tEmail, setTEmail] = useState('');
+  const [tCommune, setTCommune] = useState<string>('Cocody');
+  const [tQuartier, setTQuartier] = useState<string>('Angré 8e Tranche');
+  const [tLanguages, setTLanguages] = useState<string[]>(['Français']);
+  const [tSubjects, setTSubjects] = useState<string[]>(['Mathématiques']);
+  const [tLevels, setTLevels] = useState<string[]>(['Collège (6ème - 3ème)', 'Lycée (2nde - Terminale)']);
+  const [tExperience, setTExperience] = useState<number>(3);
+  const [tRate, setTRate] = useState<number>(4500);
+  const [tDiplomaText, setTDiplomaText] = useState('');
+  const [tBio, setTBio] = useState('');
+  const [cvFile, setCvFile] = useState<string>('CV_Candidat_AGED_2026.pdf');
+  const [diplomaFile, setDiplomaFile] = useState<string>('Diplome_Academique.pdf');
+  const [cniFile, setCniFile] = useState<string>('CNI_Cote_Ivoire.pdf');
+  const [tutorSubmitted, setTutorSubmitted] = useState(false);
+
+  const toggleItem = (list: string[], value: string, setter: (v: string[]) => void) => {
+    setter(list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
+  };
+
+  const handleParentSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const created = await registerParent({
+      firstName: pFirst.trim(),
+      lastName: pLast.trim(),
+      email: pEmail.trim(),
+      phone: pPhone.trim(),
+      commune: pCommune,
+      quartier: pQuartier,
+      password: pPassword,
+    });
+    addParentUser(created);
+    showToast('Compte parent créé', `Bienvenue ${created.name} sur votre espace AGED.`);
+    navigate('/espace-parent');
+  };
+
+  const handleTutorSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    registerTutorCandidate({
+      firstName: tFirst.trim(),
+      lastName: tLast.trim(),
+      name: `${tGender === 'F' ? 'Mlle' : 'M.'} ${tFirst.trim()} ${tLast.trim()}`,
+      gender: tGender,
+      email: tEmail.trim(),
+      phone: tPhone.trim(),
+      shortBio: tBio.trim().slice(0, 120) || 'Candidat répétiteur AGED.',
+      bio: tBio.trim() || 'Enseignant motivé souhaitant accompagner les élèves en Côte d’Ivoire.',
+      diplomas: tDiplomaText.trim() ? [tDiplomaText.trim()] : ['Licence / Master universitaire'],
+      experienceYears: tExperience,
+      hourlyRate: tRate,
+      monthlyRateEstimate: tRate * 22,
+      city: 'Abidjan',
+      commune: tCommune,
+      quartier: tQuartier,
+      languages: tLanguages.length > 0 ? tLanguages : ['Français'],
+      subjects: tSubjects.length > 0 ? tSubjects : ['Mathématiques'],
+      gradeLevels: tLevels.length > 0 ? tLevels : ['Collège (6ème - 3ème)'],
+      availabilities: [
+        { id: Date.now() + 1, tutorId: 0, day: 'Mercredi', startTime: '15:00', endTime: '18:30' },
+        { id: Date.now() + 2, tutorId: 0, day: 'Samedi', startTime: '09:00', endTime: '13:00' },
+      ],
+      documents: [
+        { type: 'CV', fileName: cvFile, uploadedAt: new Date().toISOString().slice(0, 10), verified: false },
+        { type: 'Diplômes', fileName: diplomaFile, uploadedAt: new Date().toISOString().slice(0, 10), verified: false },
+        { type: 'CNI', fileName: cniFile, uploadedAt: new Date().toISOString().slice(0, 10), verified: false },
+      ],
+      teachesOnline: true,
+      teachesAtHome: true,
+    });
+    setTutorSubmitted(true);
+    showToast(
+      'Candidature enregistrée',
+      'Votre dossier (CV, Diplômes, CNI) est en attente de validation par AGED.',
+      'info'
+    );
+  };
+
+  return (
+    <div className="bg-[#F8FAFC] py-12 sm:py-16">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <p className="text-xs font-semibold text-[#0052CC]">Rejoindre la plateforme AGED</p>
+          <h1 className="mt-1 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F]">
+            Créer votre compte
+          </h1>
+        </div>
+
+        {/* Mode Switcher */}
+        <div className="mt-6 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setMode('parent');
+              setTutorSubmitted(false);
+            }}
+            className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-colors ${
+              mode === 'parent'
+                ? 'bg-[#0052CC] text-white'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2A5F]'
+            }`}
+          >
+            <UserPlus className="h-4 w-4" />
+            Je suis Parent d’élève
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('repetiteur')}
+            className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-colors ${
+              mode === 'repetiteur'
+                ? 'bg-[#FF9800] text-white'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2A5F]'
+            }`}
+          >
+            <GraduationCap className="h-4 w-4" />
+            Devenir Répétiteur
+          </button>
+        </div>
+
+        {/* Parent Form */}
+        {mode === 'parent' ? (
+          <form
+            onSubmit={handleParentSubmit}
+            className="mt-6 space-y-5 rounded-2xl border border-slate-200 bg-white p-7 sm:p-8"
+          >
+            <div>
+              <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+                Inscription Famille / Parent
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Créez votre espace pour enregistrer vos enfants, réserver un répétiteur certifié et
+                suivre vos paiements.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">Nom *</label>
+                <input
+                  type="text"
+                  required
+                  value={pLast}
+                  onChange={(e) => setPLast(e.target.value)}
+                  placeholder="Ex: Ouattara"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">Prénom *</label>
+                <input
+                  type="text"
+                  required
+                  value={pFirst}
+                  onChange={(e) => setPFirst(e.target.value)}
+                  placeholder="Ex: Aminata"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">Téléphone (+225) *</label>
+                <input
+                  type="tel"
+                  required
+                  value={pPhone}
+                  onChange={(e) => setPPhone(e.target.value)}
+                  placeholder="+225 07 XX XX XX XX"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">Email *</label>
+                <input
+                  type="email"
+                  required
+                  value={pEmail}
+                  onChange={(e) => setPEmail(e.target.value)}
+                  placeholder="nom@exemple.ci"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">Commune *</label>
+                <select
+                  value={pCommune}
+                  onChange={(e) => {
+                    setPCommune(e.target.value);
+                    setPQuartier(QUARTIERS_PAR_COMMUNE[e.target.value]?.[0] || '');
+                  }}
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                >
+                  {COMMUNES_ABIDJAN.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">Quartier *</label>
+                <input
+                  type="text"
+                  required
+                  value={pQuartier}
+                  onChange={(e) => setPQuartier(e.target.value)}
+                  placeholder="Ex: Riviera 2, Zone 4C, Niangon..."
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700">Mot de passe *</label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                value={pPassword}
+                onChange={(e) => setPPassword(e.target.value)}
+                placeholder="Minimum 6 caractères"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0042A6]"
+            >
+              Créer mon compte parent
+              <ArrowRight className="h-4 w-4" />
+            </button>
+
+            <p className="text-center text-xs text-slate-500">
+              Déjà inscrit ?{' '}
+              <Link to="/connexion" className="font-semibold text-[#0052CC] hover:underline">
+                Connectez-vous ici
+              </Link>
+            </p>
+          </form>
+        ) : tutorSubmitted ? (
+          <div className="mt-6 rounded-2xl border border-amber-200 bg-white p-8 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-[#F57C00]">
+              <ShieldCheck className="h-7 w-7" />
+            </div>
+            <h2 className="mt-4 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
+              Validation en attente par AGED
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
+              Merci <strong>{tFirst} {tLast}</strong>. Votre candidature ainsi que vos pièces
+              justificatives (<strong>{cvFile}</strong>, <strong>{diplomaFile}</strong>,{' '}
+              <strong>{cniFile}</strong>) ont été transmises à notre direction pédagogique. Vous
+              apparaîtrez comme répétiteur certifié dès la validation de votre dossier.
+            </p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link
+                to="/connexion"
+                className="rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+              >
+                Tester l’Espace Admin pour valider ce dossier
+              </Link>
+              <Link
+                to="/"
+                className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Retour à l’accueil
+              </Link>
+            </div>
+          </div>
+        ) : (
+          /* Guided 3-step Tutor Registration */
+          <form
+            onSubmit={handleTutorSubmit}
+            className="mt-6 space-y-6 rounded-2xl border border-slate-200 bg-white p-7 sm:p-8"
+          >
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <p className="text-xs font-semibold text-[#F57C00]">
+                  Étape {tutorStep} sur 3
+                </p>
+                <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+                  {tutorStep === 1
+                    ? 'Informations personnelles & localisation'
+                    : tutorStep === 2
+                    ? 'Matières, niveaux & expérience'
+                    : 'Dépôt des pièces obligatoires (CV, Diplômes, CNI)'}
+                </h2>
+              </div>
+              <div className="flex items-center gap-1.5">
+                {[1, 2, 3].map((s) => (
+                  <span
+                    key={s}
+                    className={`h-2 w-8 rounded-full ${
+                      s <= tutorStep ? 'bg-[#FF9800]' : 'bg-slate-200'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {tutorStep === 1 && (
+              <div className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Nom *</label>
+                    <input
+                      type="text"
+                      required
+                      value={tLast}
+                      onChange={(e) => setTLast(e.target.value)}
+                      placeholder="Ex: Kouakou"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Prénom *</label>
+                    <input
+                      type="text"
+                      required
+                      value={tFirst}
+                      onChange={(e) => setTFirst(e.target.value)}
+                      placeholder="Ex: Marc-Olivier"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Sexe</label>
+                    <select
+                      value={tGender}
+                      onChange={(e) => setTGender(e.target.value as 'M' | 'F')}
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                    >
+                      <option value="M">Masculin</option>
+                      <option value="F">Féminin</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Téléphone (+225) *</label>
+                    <input
+                      type="tel"
+                      required
+                      value={tPhone}
+                      onChange={(e) => setTPhone(e.target.value)}
+                      placeholder="+225 05 XX XX XX XX"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Email *</label>
+                    <input
+                      type="email"
+                      required
+                      value={tEmail}
+                      onChange={(e) => setTEmail(e.target.value)}
+                      placeholder="prof@exemple.ci"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Commune de résidence</label>
+                    <select
+                      value={tCommune}
+                      onChange={(e) => setTCommune(e.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                    >
+                      {COMMUNES_ABIDJAN.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Quartier</label>
+                    <input
+                      type="text"
+                      value={tQuartier}
+                      onChange={(e) => setTQuartier(e.target.value)}
+                      placeholder="Ex: Angré 8e Tranche"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Langues parlées</label>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {['Français', 'Anglais', 'Allemand', 'Espagnol'].map((lang) => (
+                      <button
+                        key={lang}
+                        type="button"
+                        onClick={() => toggleItem(tLanguages, lang, setTLanguages)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                          tLanguages.includes(lang)
+                            ? 'border-[#0052CC] bg-blue-50 text-[#0052CC]'
+                            : 'border-slate-200 bg-white text-slate-600'
+                        }`}
+                      >
+                        {lang}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {tutorStep === 2 && (
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Matières enseignées (sélection multiple)
+                  </label>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {MATIERES_LISTE.map((sub) => (
+                      <button
+                        key={sub}
+                        type="button"
+                        onClick={() => toggleItem(tSubjects, sub, setTSubjects)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                          tSubjects.includes(sub)
+                            ? 'border-[#0052CC] bg-[#0052CC] text-white'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        {sub}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Niveaux enseignés</label>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {NIVEAUX_SCOLAIRES.map((lvl) => (
+                      <button
+                        key={lvl}
+                        type="button"
+                        onClick={() => toggleItem(tLevels, lvl, setTLevels)}
+                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                          tLevels.includes(lvl)
+                            ? 'border-[#0F2A5F] bg-[#0F2A5F] text-white'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        {lvl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Années d’expérience
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={35}
+                      value={tExperience}
+                      onChange={(e) => setTExperience(Number(e.target.value))}
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tabular-nums"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Tarif horaire souhaité (FCFA / heure)
+                    </label>
+                    <input
+                      type="number"
+                      min={2500}
+                      max={15000}
+                      step={500}
+                      value={tRate}
+                      onChange={(e) => setTRate(Number(e.target.value))}
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tabular-nums"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Diplôme principal</label>
+                  <input
+                    type="text"
+                    value={tDiplomaText}
+                    onChange={(e) => setTDiplomaText(e.target.value)}
+                    placeholder="Ex: Master Mathématiques — UFHB Cocody / CAPES ENS Abidjan"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Présentation pédagogique</label>
+                  <textarea
+                    rows={3}
+                    value={tBio}
+                    onChange={(e) => setTBio(e.target.value)}
+                    placeholder="Décrivez votre approche pédagogique et vos résultats avec les élèves..."
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+              </div>
+            )}
+
+            {tutorStep === 3 && (
+              <div className="space-y-4">
+                <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 text-xs leading-relaxed text-[#0F2A5F]">
+                  <strong>Vérification obligatoire AGED :</strong> déposez vos pièces ci-dessous.
+                  Votre profil restera en statut « Validation en attente par AGED » jusqu’au contrôle
+                  par notre direction pédagogique.
+                </div>
+
+                {(
+                  [
+                    { label: 'Curriculum Vitae (CV — PDF/DOCX)', file: cvFile, setFile: setCvFile },
+                    { label: 'Copie des Diplômes académiques (PDF/JPG)', file: diplomaFile, setFile: setDiplomaFile },
+                    { label: 'Carte Nationale d’Identité (CNI / Attestation)', file: cniFile, setFile: setCniFile },
+                  ] as const
+                ).map((doc) => (
+                  <label
+                    key={doc.label}
+                    className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-4 hover:border-[#0052CC] hover:bg-blue-50/30 transition-colors"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-[#0052CC] shrink-0">
+                        <FileText className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-[#0F2A5F]">{doc.label}</p>
+                        <p className="mt-0.5 flex items-center gap-1 text-xs text-green-700 truncate">
+                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                          {doc.file}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shrink-0">
+                      <Upload className="h-3.5 w-3.5" />
+                      Choisir
+                    </span>
+                    <input
+                      type="file"
+                      className="sr-only"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) doc.setFile(f.name);
+                      }}
+                    />
+                  </label>
+                ))}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+              {tutorStep > 1 ? (
+                <button
+                  type="button"
+                  onClick={() => setTutorStep((prev) => (prev === 3 ? 2 : 1))}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Précédent
+                </button>
+              ) : (
+                <Link to="/connexion" className="text-xs font-semibold text-[#0052CC] hover:underline">
+                  Déjà un compte ? Connexion
+                </Link>
+              )}
+
+              {tutorStep < 3 ? (
+                <button
+                  type="button"
+                  onClick={() => setTutorStep((prev) => (prev === 1 ? 2 : 3))}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+                >
+                  Étape suivante
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#FF9800] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F57C00]"
+                >
+                  Soumettre mon dossier pour validation AGED
+                  <CheckCircle2 className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+};

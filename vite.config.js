@@ -1,32 +1,34 @@
 import { defineConfig } from 'vite';
-import laravel from 'laravel-vite-plugin';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import path from 'node:path';
 
 export default defineConfig({
-    build: {
-        rolldownOptions: {
-            output: {
-                manualChunks(id) {
-                    if (id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) {
-                        return 'vendor-react';
-                    }
-                    if (id.includes('node_modules/agentation')) {
-                        return 'vendor-agentation';
-                    }
-                },
-            },
-        },
+  plugins: [react(), tailwindcss()],
+  css: {
+    postcss: {
+      plugins: [],
     },
-    plugins: [
-        laravel({
-            input: [
-                'resources/css/app.css',
-                'resources/js/app.js',
-                'resources/js/agentation.jsx',
-            ],
-            refresh: true,
-        }),
-
-        react(),
-    ],
+  },
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
+    },
+  },
+  server: {
+    port: 3000,
+    host: '0.0.0.0',
+    allowedHosts: true,
+    hmr: process.env.DISABLE_HMR !== 'true',
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+      },
+    },
+  },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+  },
 });

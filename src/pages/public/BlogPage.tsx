@@ -1,0 +1,137 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, BookOpen, Clock, User } from 'lucide-react';
+import { useAppData } from '@/context/AppDataContext';
+import { Article } from '@/types';
+
+const BLOG_CATEGORIES = ['Tous', 'Actualités', 'Conseils', 'Réussite scolaire', 'Orientation'] as const;
+
+export const BlogPage: React.FC = () => {
+  const { articles } = useAppData();
+  const [category, setCategory] = useState<(typeof BLOG_CATEGORIES)[number]>('Tous');
+  const [activeArticle, setActiveArticle] = useState<Article | null>(null);
+
+  const filtered = useMemo(
+    () => (category === 'Tous' ? articles : articles.filter((a) => a.category === category)),
+    [articles, category]
+  );
+
+  if (activeArticle) {
+    return (
+      <div className="bg-[#F8FAFC] py-12 sm:py-16">
+        <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <button
+            type="button"
+            onClick={() => setActiveArticle(null)}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0052CC] hover:underline"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Retour aux articles du blog
+          </button>
+
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-7 sm:p-10">
+            <p className="text-xs font-medium text-slate-500">
+              <span className="font-semibold text-[#0052CC]">{activeArticle.category}</span>
+              <span className="mx-2">·</span>
+              <span>{activeArticle.publishedAt}</span>
+              <span className="mx-2">·</span>
+              <span>{activeArticle.readTime}</span>
+            </p>
+            <h1 className="mt-3 text-balance font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] sm:text-3xl">
+              {activeArticle.title}
+            </h1>
+
+            <div className="mt-5 flex items-center gap-3 border-y border-slate-100 py-4 text-xs text-slate-600">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F2A5F] font-semibold text-white">
+                <User className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="font-semibold text-[#0F2A5F]">{activeArticle.author}</p>
+                <p className="text-slate-500">{activeArticle.authorRole}</p>
+              </div>
+            </div>
+
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-700">
+              {activeArticle.content.map((para, index) => (
+                <p key={index}>{para}</p>
+              ))}
+            </div>
+          </div>
+        </article>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-[#F8FAFC] py-12 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold text-[#0052CC]">Blog & Ressources pédagogiques</p>
+          <h1 className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl">
+            Conseils de réussite scolaire & orientation en Côte d’Ivoire
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            Articles rédigés par la direction pédagogique AGED et nos professeurs certifiés pour
+            accompagner les parents et les élèves toute l’année.
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 w-fit">
+          {BLOG_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setCategory(cat)}
+              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                category === cat
+                  ? 'bg-[#0052CC] text-white'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F2A5F]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {filtered.map((article) => (
+            <article
+              key={article.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-[#0052CC]/35 hover:shadow-md"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <span className="font-semibold text-[#0052CC]">{article.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.publishedAt}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3.5 w-3.5" />
+                    {article.readTime}
+                  </span>
+                </div>
+
+                <h2 className="mt-3 font-['Poppins'] text-xl font-bold text-[#0F2A5F]">
+                  {article.title}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{article.excerpt}</p>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                <span className="text-xs text-slate-500">Par {article.author}</span>
+                <button
+                  type="button"
+                  onClick={() => setActiveArticle(article)}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  Lire l’article
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};

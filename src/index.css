@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0052CC;
+  --color-primary-hover: #0042A6;
+  --color-primary-deep: #0F2A5F;
+  --color-primary-soft: #EEF4FF;
+  --color-secondary: #FF9800;
+  --color-secondary-hover: #F57C00;
+  --color-secondary-soft: #FFF7ED;
+  --color-success: #16A34A;
+  --color-success-soft: #F0FDF4;
+  --color-danger: #DC2626;
+  --color-danger-soft: #FEF2F2;
+  --color-surface: #FFFFFF;
+  --color-canvas: #F8FAFC;
+  --color-canvas-alt: #F9F9FF;
+  --color-border: #E2E8F0;
+  --color-ink: #111C2D;
+  --color-ink-muted: #475569;
+
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #0052CC;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

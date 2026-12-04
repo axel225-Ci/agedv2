@@ -1,0 +1,298 @@
+import React, { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ShieldCheck,
+  MapPin,
+  Star,
+  Users,
+  GraduationCap,
+  Globe,
+  Clock,
+  Calendar,
+  Lock,
+  CheckCircle2,
+} from 'lucide-react';
+import { useAppData } from '@/context/AppDataContext';
+import { Avatar } from '@/components/Avatar';
+import { BookingModal } from '@/components/BookingModal';
+import { formatFCFA } from '@/constants';
+
+export const TutorDetailPage: React.FC = () => {
+  const { id } = useParams();
+  const { tutors, reviews } = useAppData();
+  const [bookingOpen, setBookingOpen] = useState(false);
+
+  const tutor = tutors.find((t) => t.id === Number(id));
+
+  if (!tutor) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-20 text-center">
+        <h1 className="font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">Profil introuvable</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          Ce répétiteur n’existe plus ou n’est pas encore publié.
+        </p>
+        <Link
+          to="/repetiteurs"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Retour au catalogue
+        </Link>
+      </div>
+    );
+  }
+
+  const tutorReviews = reviews.filter((r) => r.tutorId === tutor.id);
+
+  const avgCriteria =
+    tutorReviews.length > 0
+      ? {
+          punctuality:
+            tutorReviews.reduce((acc, r) => acc + r.criteria.punctuality, 0) / tutorReviews.length,
+          pedagogy:
+            tutorReviews.reduce((acc, r) => acc + r.criteria.pedagogy, 0) / tutorReviews.length,
+          respect:
+            tutorReviews.reduce((acc, r) => acc + r.criteria.respect, 0) / tutorReviews.length,
+          communication:
+            tutorReviews.reduce((acc, r) => acc + r.criteria.communication, 0) /
+            tutorReviews.length,
+        }
+      : { punctuality: 4.9, pedagogy: 4.9, respect: 5.0, communication: 4.8 };
+
+  return (
+    <div className="bg-[#F8FAFC] py-10 sm:py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Link
+          to="/repetiteurs"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0052CC] hover:underline"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Retour à la recherche de répétiteurs
+        </Link>
+
+        <div className="mt-6 grid gap-8 lg:grid-cols-12">
+          {/* Main Profile Column */}
+          <div className="space-y-6 lg:col-span-8">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <Avatar src={tutor.avatarUrl} name={tutor.name} size="xl" />
+                <div className="flex-1">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h1 className="font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F]">
+                      {tutor.name}
+                    </h1>
+                    {tutor.validationStatus === 'validated' && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#0052CC]">
+                        <ShieldCheck className="h-4 w-4" />
+                        Vérifié AGED
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-600">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-4 w-4 text-slate-400" />
+                      {tutor.city}, {tutor.commune} · {tutor.quartier}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#111C2D] tabular-nums">
+                      <Star className="h-4 w-4 fill-[#FF9800] text-[#FF9800]" />
+                      {tutor.rating > 0 ? tutor.rating.toFixed(1) : 'Nouveau'} ({tutor.reviewCount} avis)
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 tabular-nums">
+                      <Users className="h-4 w-4 text-slate-400" />
+                      {tutor.studentsCount} élèves suivis
+                    </span>
+                  </p>
+
+                  <p className="mt-4 text-sm leading-relaxed text-slate-700">{tutor.bio}</p>
+
+                  <div className="mt-5 grid gap-3 border-t border-slate-100 pt-5 text-xs sm:grid-cols-3">
+                    <div>
+                      <p className="text-slate-500">Expérience</p>
+                      <p className="mt-0.5 font-semibold text-[#0F2A5F] tabular-nums">
+                        {tutor.experienceYears} ans d’enseignement
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-slate-500">Langues parlées</p>
+                      <p className="mt-0.5 flex items-center gap-1 font-semibold text-[#0F2A5F]">
+                        <Globe className="h-3.5 w-3.5 text-slate-400" />
+                        {tutor.languages.join(', ')}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-slate-500">Modalités</p>
+                      <p className="mt-0.5 font-semibold text-[#0F2A5F]">
+                        {[tutor.teachesAtHome && 'À domicile', tutor.teachesOnline && 'En ligne']
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Diplomas, Subjects & Grade Levels */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 space-y-6">
+              <div>
+                <h2 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-[#0F2A5F]">
+                  <GraduationCap className="h-5 w-5 text-[#0052CC]" />
+                  Diplômes vérifiés par AGED
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm text-slate-700">
+                  {tutor.diplomas.map((d) => (
+                    <li key={d} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#16A34A] shrink-0" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="grid gap-5 border-t border-slate-100 pt-5 sm:grid-cols-2">
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Matières enseignées
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-[#0F2A5F]">
+                    {tutor.subjects.join(' · ')}
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Niveaux pris en charge
+                  </h3>
+                  <p className="mt-2 text-sm font-medium text-[#0F2A5F]">
+                    {tutor.gradeLevels.join(' · ')}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Weekly Availabilities */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+              <h2 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-[#0F2A5F]">
+                <Calendar className="h-5 w-5 text-[#0052CC]" />
+                Grille des disponibilités hebdomadaires
+              </h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {tutor.availabilities.map((slot) => (
+                  <div
+                    key={slot.id}
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm"
+                  >
+                    <span className="font-semibold text-[#0F2A5F]">{slot.day}</span>
+                    <span className="inline-flex items-center gap-1.5 text-slate-600 tabular-nums">
+                      <Clock className="h-3.5 w-3.5 text-[#0052CC]" />
+                      {slot.startTime} – {slot.endTime}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Detailed 4-Criteria Reviews */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+              <h2 className="font-['Poppins'] text-base font-bold text-[#0F2A5F]">
+                Avis vérifiés des parents ({tutorReviews.length})
+              </h2>
+
+              <div className="mt-4 grid gap-4 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-2">
+                {(
+                  [
+                    { label: 'Ponctualité', score: avgCriteria.punctuality },
+                    { label: 'Pédagogie', score: avgCriteria.pedagogy },
+                    { label: 'Respect & tenue', score: avgCriteria.respect },
+                    { label: 'Communication', score: avgCriteria.communication },
+                  ] as const
+                ).map((item) => (
+                  <div key={item.label}>
+                    <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                      <span>{item.label}</span>
+                      <span className="font-bold text-[#0F2A5F] tabular-nums">
+                        {item.score.toFixed(1)} / 5
+                      </span>
+                    </div>
+                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200">
+                      <div
+                        className="h-full rounded-full bg-[#0052CC]"
+                        style={{ width: `${(item.score / 5) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 space-y-4">
+                {tutorReviews.length === 0 ? (
+                  <p className="text-sm text-slate-500">
+                    Aucun avis publié pour le moment sur ce profil.
+                  </p>
+                ) : (
+                  tutorReviews.map((rev) => (
+                    <div key={rev.id} className="border-t border-slate-100 pt-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-bold text-[#0F2A5F]">{rev.parentName}</p>
+                          <p className="text-xs text-slate-500">
+                            {rev.parentCommune} · {rev.subject} · {rev.createdAt}
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F2A5F] tabular-nums">
+                          <Star className="h-3.5 w-3.5 fill-[#FF9800] text-[#FF9800]" />
+                          {rev.rating.toFixed(1)} / 5
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-700">{rev.comment}</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </section>
+          </div>
+
+          {/* Sticky Booking Card */}
+          <aside className="lg:col-span-4">
+            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <p className="text-xs font-medium text-slate-500">Tarif horaire encadré</p>
+              <p className="mt-1 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] tabular-nums">
+                {formatFCFA(tutor.hourlyRate)}
+                <span className="text-sm font-normal text-slate-500"> / heure</span>
+              </p>
+              <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                Forfait mensuel estimé (22h) : {formatFCFA(tutor.monthlyRateEstimate)}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => setBookingOpen(true)}
+                className="mt-6 w-full rounded-xl bg-[#FF9800] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#F57C00] transition-colors"
+              >
+                Réserver ce répétiteur
+              </button>
+
+              <div className="mt-5 space-y-3 border-t border-slate-100 pt-5 text-xs text-slate-600">
+                <p className="flex items-start gap-2">
+                  <Lock className="mt-0.5 h-4 w-4 text-[#16A34A] shrink-0" />
+                  <span>
+                    Paiement centralisé exclusivement auprès d’AGED (Wave, Orange Money, MTN MoMo).
+                  </span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 text-[#0052CC] shrink-0" />
+                  <span>
+                    CV, diplômes et CNI contrôlés. Remplacement gratuit sous 48h en cas d’insatisfaction.
+                  </span>
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <BookingModal tutor={bookingOpen ? tutor : null} onClose={() => setBookingOpen(false)} />
+    </div>
+  );
+};
