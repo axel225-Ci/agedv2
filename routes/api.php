@@ -1,8 +1,35 @@
 <?php
 
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\BookingController;
+use App\Http\Controllers\Api\V1\CatalogController;
+use App\Http\Controllers\Api\V1\DashboardController;
 use App\Models\TeacherProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API v1 — AGED v2 (Web React/TypeScript & Futur Mobile React Native)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('v1')->group(function () {
+    // Catalogue public
+    Route::get('/subjects', [CatalogController::class, 'subjects']);
+    Route::get('/tutors', [CatalogController::class, 'tutors']);
+    Route::get('/tutors/{id}', [CatalogController::class, 'showTutor']);
+
+    // Authentification token (Sanctum)
+    Route::post('/auth/login', [AuthController::class, 'login']);
+    Route::post('/auth/register', [AuthController::class, 'register']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::post('/auth/logout', [AuthController::class, 'logout']);
+        Route::get('/dashboard', [DashboardController::class, 'index']);
+        Route::post('/bookings', [BookingController::class, 'store']);
+    });
+});
 
 /*
 |--------------------------------------------------------------------------

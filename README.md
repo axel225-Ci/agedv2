@@ -1,92 +1,55 @@
-**# AGED — Excellence Académique à Domicile
+# AGED v2 — Excellence Académique à Domicile
 
-AGED (Excellence Académique à Domicile) est une plateforme web de mise en relation entre **parents, élèves et répétiteurs/tuteurs en Côte d'Ivoire**.
-
-L'objectif est de faciliter la recherche d'un répétiteur adapté, la mise en relation avec les parents et le suivi des activités pédagogiques.
+Plateforme web de mise en relation entre **parents, élèves et répétiteurs en Côte d'Ivoire**, modernisée avec une architecture **API REST Laravel (Sanctum) + Frontend React & TypeScript + Package partagé Web/Mobile**.
 
 ---
 
-## 🎯 Objectifs du projet
+## Architecture du projet
 
-AGED a pour ambition de proposer une plateforme simple permettant notamment :
-
-- 👨‍👩‍👧 aux parents de rechercher des répétiteurs ;
-- 👨‍🏫 aux répétiteurs de présenter leurs compétences et disponibilités ;
-- 🎓 aux élèves de bénéficier d'un accompagnement scolaire adapté ;
-- 🛡️ aux administrateurs de gérer la plateforme ;
-- 🇨🇮 de proposer une solution adaptée au contexte ivoirien.
-
----
-
-## 👥 Rôles de la plateforme
-
-La plateforme possède actuellement plusieurs espaces selon le rôle de l'utilisateur :
-
-### Parent
-
-Le parent peut notamment :
-
-- consulter les répétiteurs ;
-- rechercher des profils ;
-- consulter les informations d'un répétiteur ;
-- accéder à son tableau de bord.
-
-### Répétiteur
-
-Le répétiteur dispose d'un espace permettant notamment de :
-
-- gérer son profil ;
-- présenter ses compétences ;
-- gérer ses informations professionnelles ;
-- accéder à son tableau de bord.
-
-### Administrateur
-
-L'administrateur dispose d'un espace de gestion de la plateforme.
+- **Backend API (`/`, Laravel 13 + Sanctum)** :
+  - API REST v1 sous `/api/v1/*` (`routes/api.php`, `app/Http/Controllers/Api/V1/`)
+  - Authentification par jetons Bearer (`laravel/sanctum`) compatible Web SPA et future application mobile
+  - Base de données SQLite par défaut en local (`database/database.sqlite`), prête pour PostgreSQL en production
+- **Frontend Web (`/frontend`, React 19 + TypeScript + Tailwind CSS + Vite)** :
+  - Pages : Accueil, Annuaire des répétiteurs avec filtres & géolocalisation, Connexion, Inscription, Tableau de bord par rôle
+  - Proxy Vite `/api` -> `http://127.0.0.1:8000`
+- **Code partagé (`/packages/shared`, `@aged/shared`)** :
+  - Types TypeScript (`User`, `TeacherProfile`, `Booking`, `Student`, `Subject`), constantes (communes d'Abidjan, niveaux, palette officielle) et client API `AgedApiClient` agnostique de la plateforme — prêt à être réutilisé directement dans une future app **React Native / Expo**.
 
 ---
 
-# 🛠️ Stack technique
+## Démarrage rapide en local
 
-## Backend
-
-- PHP
-- Laravel 13
-- Laravel Blade
-- Eloquent ORM
-- PHPUnit
-
-## Frontend
-
-- Blade
-- Tailwind CSS 3
-- Vite
-- JavaScript
-- Alpine.js
-- Material Symbols
-
-## Base de données
-
-Le projet utilise les migrations Laravel afin de gérer la structure de la base de données.
-
----
-
-# 📋 Prérequis
-
-Avant d'installer le projet, il faut disposer de :
-
-- PHP 8.4 ou supérieur
-- Composer
-- Node.js 22 ou supérieur
-- npm
-- une base de données compatible avec Laravel
-- Git
-
-Vérifier les installations :
+### 1. Lancer l'API Laravel (terminal 1)
 
 ```bash
-php -v
-composer -V
-node -v
-npm -v
-git --version**
+php artisan serve
+```
+
+### 2. Lancer l'application React + TypeScript (terminal 2)
+
+```bash
+cd frontend
+npm run dev
+```
+
+L'interface web est accessible sur `http://localhost:5173` et communique avec l'API Laravel sur `http://127.0.0.1:8000`.
+
+### Comptes de démonstration (seeders)
+
+Mot de passe par défaut : `password`
+- **Parent** : `parent@aged.ci`
+- **Répétiteur** : `tutor@aged.ci`
+- **Administrateur** : `admin@aged.ci`
+
+---
+
+## Vérification & Tests
+
+```bash
+# Tests API v1 (Laravel / PHPUnit)
+php artisan test --filter=ApiV1Test
+
+# Vérification TypeScript + Build production frontend
+cd frontend && npm run build
+```

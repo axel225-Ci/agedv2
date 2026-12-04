@@ -26,8 +26,10 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# Playwright
+# Playwright & Frontend build
 node_modules/
+frontend/dist/
+database/*.sqlite
 /test-results/
 /playwright-report/
 /blob-report/
