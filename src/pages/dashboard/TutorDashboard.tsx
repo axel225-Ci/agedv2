@@ -137,12 +137,12 @@ export const TutorDashboard: React.FC = () => {
       {/* OVERVIEW */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 sm:flex-row sm:items-center">
+            <div className="flex min-w-0 items-center gap-4">
               <Avatar src={tutor.avatarUrl} name={tutor.name} size="lg" />
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
+                  <h2 className="font-['Poppins'] text-xl sm:text-2xl font-bold text-[#0F2A5F] break-words">
                     Bonjour M. Kouassi
                   </h2>
                   <StatusBadge
@@ -154,7 +154,7 @@ export const TutorDashboard: React.FC = () => {
                     variant={tutor.validationStatus === 'validated' ? 'success' : 'warning'}
                   />
                 </div>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-slate-600 break-words">
                   {tutor.subjects.join(' · ')} — {tutor.commune}, {tutor.quartier}
                 </p>
               </div>
@@ -162,7 +162,7 @@ export const TutorDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('cours')}
-              className="rounded-xl bg-[#0052CC] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6] whitespace-nowrap"
+              className="w-full sm:w-auto rounded-xl bg-[#0052CC] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6] whitespace-nowrap"
             >
               Déclarer une séance
             </button>
@@ -636,7 +636,7 @@ export const TutorDashboard: React.FC = () => {
         <div className="grid gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleSaveProfile}
-            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-8"
+            className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 lg:col-span-8"
           >
             <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
               Modifier mon profil pédagogique
@@ -773,7 +773,7 @@ export const TutorDashboard: React.FC = () => {
             </button>
           </form>
 
-          <div className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-4">
+          <div className="min-w-0 h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 lg:col-span-4">
             <h3 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-[#0F2A5F]">
               <ShieldCheck className="h-5 w-5 text-[#16A34A]" />
               Pièces justificatives (CV, Diplômes, CNI)

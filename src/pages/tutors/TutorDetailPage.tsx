@@ -73,13 +73,13 @@ export const TutorDetailPage: React.FC = () => {
 
         <div className="mt-6 grid gap-8 lg:grid-cols-12">
           {/* Main Profile Column */}
-          <div className="space-y-6 lg:col-span-8">
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="min-w-0 space-y-6 lg:col-span-8">
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-8">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
                 <Avatar src={tutor.avatarUrl} name={tutor.name} size="xl" />
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h1 className="font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F]">
+                    <h1 className="font-['Poppins'] text-xl sm:text-2xl font-extrabold text-[#0F2A5F] break-words">
                       {tutor.name}
                     </h1>
                     {tutor.validationStatus === 'validated' && (
@@ -105,7 +105,7 @@ export const TutorDetailPage: React.FC = () => {
                     </span>
                   </p>
 
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700">{tutor.bio}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-slate-700 break-words">{tutor.bio}</p>
 
                   <div className="mt-5 grid gap-3 border-t border-slate-100 pt-5 text-xs sm:grid-cols-3">
                     <div>
@@ -135,7 +135,7 @@ export const TutorDetailPage: React.FC = () => {
             </section>
 
             {/* Diplomas, Subjects & Grade Levels */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 space-y-6">
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-7 space-y-6">
               <div>
                 <h2 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-[#0F2A5F]">
                   <GraduationCap className="h-5 w-5 text-[#0052CC]" />
@@ -172,7 +172,7 @@ export const TutorDetailPage: React.FC = () => {
             </section>
 
             {/* Weekly Availabilities */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-7">
               <h2 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-[#0F2A5F]">
                 <Calendar className="h-5 w-5 text-[#0052CC]" />
                 Grille des disponibilités hebdomadaires
@@ -181,7 +181,7 @@ export const TutorDetailPage: React.FC = () => {
                 {tutor.availabilities.map((slot) => (
                   <div
                     key={slot.id}
-                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm"
                   >
                     <span className="font-semibold text-[#0F2A5F]">{slot.day}</span>
                     <span className="inline-flex items-center gap-1.5 text-slate-600 tabular-nums">
@@ -194,7 +194,7 @@ export const TutorDetailPage: React.FC = () => {
             </section>
 
             {/* Detailed 4-Criteria Reviews */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+            <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-7">
               <h2 className="font-['Poppins'] text-base font-bold text-[#0F2A5F]">
                 Avis vérifiés des parents ({tutorReviews.length})
               </h2>
@@ -254,8 +254,8 @@ export const TutorDetailPage: React.FC = () => {
           </div>
 
           {/* Sticky Booking Card */}
-          <aside className="lg:col-span-4">
-            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <aside className="min-w-0 lg:col-span-4">
+            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs">
               <p className="text-xs font-medium text-slate-500">Tarif horaire encadré</p>
               <p className="mt-1 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] tabular-nums">
                 {formatFCFA(tutor.hourlyRate)}

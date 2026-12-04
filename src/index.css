@@ -25,9 +25,18 @@
 }
 
 @layer base {
+  html, body, #root {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+  }
+
+  img, svg, video {
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, h5, h6 {

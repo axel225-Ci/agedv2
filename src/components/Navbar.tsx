@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-slate-200/80 glass-header no-print">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           className="order-2 xl:order-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] rounded-lg"
@@ -160,7 +160,7 @@ export const Navbar: React.FC = () => {
       <aside
         aria-label="Menu mobile"
         className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-white shadow-2xl transition-transform duration-200 ease-out xl:hidden no-print ${
-          mobileOpen ? 'translate-x-0' : '-translate-x-full'
+          mobileOpen ? 'translate-x-0 pointer-events-auto visible' : '-translate-x-full pointer-events-none invisible'
         }`}
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">

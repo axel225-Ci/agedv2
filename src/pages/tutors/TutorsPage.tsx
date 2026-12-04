@@ -129,7 +129,7 @@ export const TutorsPage: React.FC = () => {
         <div className="mt-8 grid gap-8 lg:grid-cols-12">
           {/* Sidebar Filters */}
           <aside
-            className={`lg:col-span-3 ${mobileFiltersOpen ? 'block' : 'hidden lg:block'}`}
+            className={`min-w-0 lg:col-span-3 ${mobileFiltersOpen ? 'block' : 'hidden lg:block'}`}
             aria-label="Filtres de recherche"
           >
             <div className="sticky top-24 space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
@@ -303,7 +303,7 @@ export const TutorsPage: React.FC = () => {
           </aside>
 
           {/* Results Grid */}
-          <div className="lg:col-span-9">
+          <div className="min-w-0 lg:col-span-9">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-slate-600 tabular-nums">
                 <strong className="text-[#0F2A5F]">{filteredTutors.length}</strong> répétiteur

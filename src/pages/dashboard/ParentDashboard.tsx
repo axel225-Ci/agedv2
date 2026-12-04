@@ -296,10 +296,10 @@ export const ParentDashboard: React.FC = () => {
       {/* OVERVIEW TAB */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center">
-            <div>
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 sm:flex-row sm:items-center">
+            <div className="min-w-0">
               <p className="text-xs font-semibold text-[#0052CC]">Bienvenue dans votre espace famille</p>
-              <h2 className="mt-1 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
+              <h2 className="mt-1 font-['Poppins'] text-xl sm:text-2xl font-bold text-[#0F2A5F] break-words">
                 Bonjour, {user?.name || 'Mme Aminata Ouattara'}
               </h2>
               <p className="mt-1 text-sm text-slate-600">
@@ -308,7 +308,7 @@ export const ParentDashboard: React.FC = () => {
             </div>
             <Link
               to="/repetiteurs"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6] whitespace-nowrap shrink-0"
+              className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6] whitespace-nowrap shrink-0"
             >
               <Search className="h-4 w-4" />
               Réserver un répétiteur
@@ -499,7 +499,7 @@ export const ParentDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700">Sexe</label>
                 <select
@@ -784,7 +784,7 @@ export const ParentDashboard: React.FC = () => {
                     <label className="block text-xs font-semibold text-slate-700">
                       Moyen de paiement Mobile Money
                     </label>
-                    <div className="mt-1.5 grid grid-cols-3 gap-2">
+                    <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
                       {MOYENS_PAIEMENT.map((m) => (
                         <button
                           key={m.id}
@@ -1265,11 +1265,11 @@ export const ParentDashboard: React.FC = () => {
       {activeTab === 'parametres' && (
         <form
           onSubmit={handleSaveProfile}
-          className="max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-7"
+          className="w-full min-w-0 max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-7"
         >
           <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
             <Avatar src={user?.avatarUrl} name={user?.name || 'Parent'} size="lg" />
-            <div>
+            <div className="min-w-0 flex-1">
               <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
                 Paramètres du compte Parent
               </h2>
@@ -1357,7 +1357,7 @@ export const ParentDashboard: React.FC = () => {
 
           <button
             type="submit"
-            className="rounded-xl bg-[#0052CC] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+            className="w-full sm:w-auto rounded-xl bg-[#0052CC] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
           >
             Enregistrer mes informations
           </button>

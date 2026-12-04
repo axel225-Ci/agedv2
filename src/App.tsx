@@ -36,7 +36,7 @@ function ScrollToTop() {
 
 function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
       <Navbar />
       <main className="flex-1">
         <Outlet />

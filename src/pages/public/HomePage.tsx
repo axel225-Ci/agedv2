@@ -54,7 +54,7 @@ export const HomePage: React.FC = () => {
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
           <div className="grid items-stretch gap-10 lg:grid-cols-12">
-            <div className="flex flex-col justify-center lg:col-span-6">
+            <div className="flex min-w-0 flex-col justify-center lg:col-span-6">
               <p className="text-sm font-semibold text-[#0052CC]">
                 Soutien scolaire encadré · Abidjan & Côte d’Ivoire
               </p>
@@ -70,14 +70,14 @@ export const HomePage: React.FC = () => {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   to="/repetiteurs"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0052CC] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0042A6] transition-colors whitespace-nowrap"
+                  className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-xl bg-[#0052CC] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#0042A6] transition-colors whitespace-nowrap"
                 >
                   Trouver un répétiteur
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/inscription?role=repetiteur"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2A5F] hover:border-[#FF9800] hover:bg-amber-50/50 transition-colors whitespace-nowrap"
+                  className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2A5F] hover:border-[#FF9800] hover:bg-amber-50/50 transition-colors whitespace-nowrap"
                 >
                   Devenir répétiteur
                 </Link>
@@ -99,7 +99,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
                 <div className="flex flex-1 items-center justify-center p-8 sm:p-10">
                   <img
