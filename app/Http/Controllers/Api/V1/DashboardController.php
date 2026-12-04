@@ -26,14 +26,14 @@ class DashboardController extends Controller
                     'en_attente' => TeacherProfile::where('validation', false)->count(),
                     'reservations' => Booking::count(),
                 ],
-                'recent_bookings' => Booking::with(['subject:id,nom'])->latest()->take(5)->get(),
+                'recent_bookings' => Booking::latest()->take(5)->get(),
             ]);
         }
 
         if ($user->role === 'repetiteur') {
             $profile = $user->teacherProfile()->with('subjects:id,nom')->first();
             $bookings = $profile
-                ? Booking::with(['subject:id,nom'])->where('teacher_profile_id', $profile->id)->latest()->take(5)->get()
+                ? Booking::where('teacher_profile_id', $profile->id)->latest()->take(5)->get()
                 : collect();
 
             return response()->json([
@@ -52,8 +52,7 @@ class DashboardController extends Controller
 
         // Parent par défaut
         $students = $user->students()->get(['id', 'user_id', 'first_name', 'last_name', 'grade_level']);
-        $bookings = Booking::with(['subject:id,nom'])
-            ->where(function ($q) use ($user) {
+        $bookings = Booking::where(function ($q) use ($user) {
                 $q->where('parent_id', $user->id)->orWhere('user_id', $user->id);
             })
             ->latest()

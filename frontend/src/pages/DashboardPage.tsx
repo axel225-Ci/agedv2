@@ -86,9 +86,11 @@ export function DashboardPage() {
                 >
                   <div>
                     <p className="font-bold text-ink">
-                      {b.subject?.nom || 'Accompagnement'} • #{b.id}
+                      {b.subject || 'Accompagnement'} • #{b.id}
                     </p>
-                    <p className="text-xs text-ink-muted">{b.frequence || 'Forfait mensuel'}</p>
+                    <p className="text-xs text-ink-muted">
+                      {b.schedule_preferences || 'Forfait mensuel'}
+                    </p>
                   </div>
                   <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-primary">
                     {b.status}

@@ -47,16 +47,14 @@ export interface Booking {
   id: number;
   parent_id: number;
   teacher_profile_id: number;
-  student_id?: number | null;
-  subject_id?: number | null;
+  student_id: number;
+  subject: string;
+  monthly_rate?: number;
   status: 'pending' | 'accepted' | 'active' | 'completed' | 'cancelled' | string;
-  montant_total?: number;
-  date_debut?: string | null;
-  frequence?: string | null;
+  schedule_preferences?: string | null;
   created_at?: string;
   tutor?: TeacherProfile;
   student?: Student;
-  subject?: Subject;
 }
 
 export interface TutorFilters {
