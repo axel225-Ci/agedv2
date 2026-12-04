@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { Agentation } from 'agentation';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { AppDataProvider } from '@/context/AppDataContext';
 import { Navbar } from '@/components/Navbar';
@@ -132,6 +133,9 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <ToastContainer />
+          {import.meta.env.DEV &&
+            typeof window !== 'undefined' &&
+            !window.location.hostname.includes('ngrok') && <Agentation />}
         </BrowserRouter>
       </AppDataProvider>
     </AuthProvider>

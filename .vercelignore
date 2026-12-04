@@ -1,0 +1,15 @@
+vendor
+storage
+database
+app
+bootstrap
+config
+resources
+routes
+tests
+frontend
+packages
+doc
+img
+public
+*.pdf

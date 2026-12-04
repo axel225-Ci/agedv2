@@ -13,7 +13,7 @@ import {
   MessageCircle,
   CheckCircle2,
 } from 'lucide-react';
-import { HERO_IMAGE } from '@/data/mockData';
+import heroBrandImg from '@/assets/images/hero-aged-brand.jpg';
 import {
   COMMUNES_ABIDJAN,
   MATIERES_LISTE,
@@ -100,14 +100,15 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[300px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                <img
-                  src={HERO_IMAGE}
-                  alt="Répétiteur certifié AGED accompagnant un lycéen en mathématiques à domicile à Abidjan"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F2A5F]/90 via-[#0F2A5F]/50 to-transparent p-6 text-white">
+              <div className="flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+                <div className="flex flex-1 items-center justify-center p-8 sm:p-10">
+                  <img
+                    src={heroBrandImg}
+                    alt="Emblème officiel AGED — Excellence Académique à Domicile"
+                    className="max-h-[260px] w-auto object-contain"
+                  />
+                </div>
+                <div className="bg-[#0F2A5F] px-6 py-4 text-white">
                   <p className="text-sm font-semibold">
                     Préparation CEPE · BEPC · BAC A, C, D à Abidjan
                   </p>

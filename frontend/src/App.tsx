@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Agentation } from 'agentation';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { Navbar } from '@/components/Navbar';
 import { HomePage } from '@/pages/HomePage';
@@ -38,6 +39,9 @@ export default function App() {
           <footer className="border-t border-slate-200/80 bg-white py-6 text-center text-xs text-ink-muted">
             © {new Date().getFullYear()} AGED v2 — Excellence Académique à Domicile (Côte d’Ivoire)
           </footer>
+          {import.meta.env.DEV &&
+            typeof window !== 'undefined' &&
+            !window.location.hostname.includes('ngrok') && <Agentation />}
         </div>
       </BrowserRouter>
     </AuthProvider>
