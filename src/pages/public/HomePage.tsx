@@ -12,8 +12,6 @@ import {
   ChevronDown,
   Phone,
   MessageCircle,
-  CheckCircle2,
-  Sparkles,
 } from 'lucide-react';
 import heroBrandImg from '@/assets/images/hero-aged-brand.jpg';
 import {
@@ -70,11 +68,7 @@ export const HomePage: React.FC = () => {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="flex min-w-0 flex-col justify-center lg:col-span-6"
             >
-              <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#0052CC]/15 bg-[#EEF4FF] px-3.5 py-1 text-xs font-semibold text-[#0052CC]">
-                <span className="h-2 w-2 rounded-full bg-[#16A34A] animate-pulse" />
-                Soutien scolaire encadré · Abidjan & Côte d’Ivoire
-              </p>
-              <h1 className="mt-4 text-balance font-['Poppins'] text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0F2A5F] sm:text-5xl">
+              <h1 className="text-balance font-['Poppins'] text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0F2A5F] sm:text-5xl">
                 L’excellence académique à domicile, encadrée de bout en bout.
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
@@ -90,7 +84,6 @@ export const HomePage: React.FC = () => {
                     className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-xl bg-[#0052CC] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0042A6] transition-colors whitespace-nowrap"
                   >
                     Trouver un répétiteur
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </motion.div>
                 <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
@@ -98,25 +91,9 @@ export const HomePage: React.FC = () => {
                     to="/choisir-profil"
                     className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2A5F] hover:border-[#FF9800] hover:bg-amber-50/50 transition-colors whitespace-nowrap"
                   >
-                    <Sparkles className="h-4 w-4 text-[#FF9800]" aria-hidden="true" />
                     Parent ou Enseignant ?
                   </Link>
                 </motion.div>
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-[#0052CC]" aria-hidden="true" />
-                  Identité & diplômes vérifiés
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Lock className="h-4 w-4 text-[#16A34A]" aria-hidden="true" />
-                  Paiement 100 % centralisé AGED
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#FF9800]" aria-hidden="true" />
-                  Remplacement garanti sous 48h
-                </span>
               </div>
             </motion.div>
 
@@ -128,10 +105,6 @@ export const HomePage: React.FC = () => {
               className="min-w-0 lg:col-span-6"
             >
               <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(15,42,95,0.10)]">
-                <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Abidjan · 12 communes actives
-                </span>
                 <div className="flex flex-1 items-center justify-center p-8 sm:p-10">
                   <img
                     src={heroBrandImg}
