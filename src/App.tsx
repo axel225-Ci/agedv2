@@ -1,11 +1,13 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Agentation } from 'agentation';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { AppDataProvider } from '@/context/AppDataContext';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ToastContainer } from '@/components/ToastContainer';
+import { PageTransition } from '@/components/MotionPrimitives';
 
 import { HomePage } from '@/pages/public/HomePage';
 import { AboutPage } from '@/pages/public/AboutPage';
@@ -17,6 +19,7 @@ import { ContactPage } from '@/pages/public/ContactPage';
 
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { RegisterPage } from '@/pages/auth/RegisterPage';
+import { RoleSelectionPage } from '@/pages/auth/RoleSelectionPage';
 
 import { TutorsPage } from '@/pages/tutors/TutorsPage';
 import { TutorDetailPage } from '@/pages/tutors/TutorDetailPage';
@@ -35,11 +38,14 @@ function ScrollToTop() {
 }
 
 function PublicLayout() {
+  const { pathname } = useLocation();
   return (
     <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
       <Navbar />
       <main className="flex-1">
-        <Outlet />
+        <PageTransition key={pathname}>
+          <Outlet />
+        </PageTransition>
       </main>
       <Footer />
     </div>
@@ -78,29 +84,32 @@ function DashboardRedirect() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <AppDataProvider>
-        <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
-            {/* Public Site & Marketplace */}
-            <Route element={<PublicLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/a-propos" element={<AboutPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/repetiteurs" element={<TutorsPage />} />
-              <Route path="/repetiteurs/:id" element={<TutorDetailPage />} />
-              <Route path="/tarifs" element={<PricingPage />} />
-              <Route path="/faq" element={<FaqPage />} />
-              <Route path="/blog" element={<BlogPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/connexion" element={<LoginPage />} />
-              <Route path="/inscription" element={<RegisterPage />} />
-              {/* Friendly aliases */}
-              <Route path="/tutors" element={<Navigate to="/repetiteurs" replace />} />
-              <Route path="/login" element={<Navigate to="/connexion" replace />} />
-              <Route path="/register" element={<Navigate to="/inscription" replace />} />
-            </Route>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <AppDataProvider>
+          <BrowserRouter>
+            <ScrollToTop />
+            <Routes>
+              {/* Public Site & Marketplace */}
+              <Route element={<PublicLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/a-propos" element={<AboutPage />} />
+                <Route path="/services" element={<ServicesPage />} />
+                <Route path="/repetiteurs" element={<TutorsPage />} />
+                <Route path="/repetiteurs/:id" element={<TutorDetailPage />} />
+                <Route path="/tarifs" element={<PricingPage />} />
+                <Route path="/faq" element={<FaqPage />} />
+                <Route path="/blog" element={<BlogPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/connexion" element={<LoginPage />} />
+                <Route path="/inscription" element={<RegisterPage />} />
+                <Route path="/choisir-profil" element={<RoleSelectionPage />} />
+                <Route path="/commencer" element={<Navigate to="/choisir-profil" replace />} />
+                {/* Friendly aliases */}
+                <Route path="/tutors" element={<Navigate to="/repetiteurs" replace />} />
+                <Route path="/login" element={<Navigate to="/connexion" replace />} />
+                <Route path="/register" element={<Navigate to="/inscription" replace />} />
+              </Route>
 
             {/* Role Dashboards */}
             <Route path="/dashboard" element={<DashboardRedirect />} />
@@ -136,8 +145,9 @@ export default function App() {
           {import.meta.env.DEV &&
             typeof window !== 'undefined' &&
             !window.location.hostname.includes('ngrok') && <Agentation />}
-        </BrowserRouter>
-      </AppDataProvider>
-    </AuthProvider>
+          </BrowserRouter>
+        </AppDataProvider>
+      </AuthProvider>
+    </MotionConfig>
   );
 }

@@ -27,6 +27,7 @@
     "@alpinejs/intersect": "^3.16.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "framer-motion": "^15.0.3",
     "lucide": "^1.16.0",
     "lucide-react": "^1.87.0",
     "react": "^19.2.8",

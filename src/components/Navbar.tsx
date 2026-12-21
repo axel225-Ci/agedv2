@@ -115,10 +115,10 @@ export const Navbar: React.FC = () => {
                 Connexion
               </Link>
               <Link
-                to="/inscription"
+                to="/choisir-profil"
                 className="rounded-lg bg-[#0052CC] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0042A6] transition-colors whitespace-nowrap shrink-0"
               >
-                Inscription
+                Commencer
               </Link>
             </>
           )}
@@ -243,11 +243,11 @@ export const Navbar: React.FC = () => {
                 Connexion
               </Link>
               <Link
-                to="/inscription"
+                to="/choisir-profil"
                 onClick={() => setMobileOpen(false)}
                 className="rounded-xl bg-[#0052CC] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#0042A6]"
               >
-                Inscription
+                Commencer
               </Link>
             </div>
           )}

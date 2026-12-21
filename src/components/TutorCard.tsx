@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Star, ShieldCheck, MapPin, Users, ArrowRight } from 'lucide-react';
 import { TeacherProfile } from '@/types';
 import { Avatar } from '@/components/Avatar';
@@ -12,7 +13,11 @@ interface TutorCardProps {
 
 export const TutorCard: React.FC<TutorCardProps> = ({ tutor, onBook }) => {
   return (
-    <article className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 transition-all duration-200 hover:border-[#0052CC]/35 hover:shadow-[0_12px_28px_rgba(0,82,204,0.08)]">
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+      className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 transition-shadow duration-200 hover:border-[#0052CC]/35 hover:shadow-[0_12px_28px_rgba(0,82,204,0.08)]"
+    >
       <div>
         <div className="flex items-start gap-4">
           <Avatar src={tutor.avatarUrl} name={tutor.name} size="lg" />
@@ -91,6 +96,6 @@ export const TutorCard: React.FC<TutorCardProps> = ({ tutor, onBook }) => {
           </button>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 };
