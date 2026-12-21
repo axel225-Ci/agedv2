@@ -6,7 +6,7 @@ import { Avatar } from '@/components/Avatar';
 import { useAuth } from '@/context/AuthContext';
 
 const PUBLIC_LINKS = [
-  { to: '/', label: 'Accueil' },
+  { to: '/accueil', label: 'Accueil' },
   { to: '/a-propos', label: 'À propos' },
   { to: '/services', label: 'Nos services' },
   { to: '/repetiteurs', label: 'Trouver un répétiteur' },
@@ -56,7 +56,7 @@ export const Navbar: React.FC = () => {
       <header className="sticky top-0 z-40 border-b border-slate-200/80 glass-header no-print">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8">
         <Link
-          to="/"
+          to="/accueil"
           className="order-2 xl:order-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC] rounded-lg"
           aria-label="AGED — Accueil"
         >
@@ -71,7 +71,7 @@ export const Navbar: React.FC = () => {
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.to === '/'}
+              end={item.to === '/accueil'}
               className={({ isActive }) =>
                 `whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
                   isActive
@@ -165,7 +165,7 @@ export const Navbar: React.FC = () => {
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
           <Link
-            to="/"
+            to="/accueil"
             onClick={() => setMobileOpen(false)}
             className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0052CC]"
             aria-label="AGED — Accueil"
@@ -187,7 +187,7 @@ export const Navbar: React.FC = () => {
             <NavLink
               key={item.to}
               to={item.to}
-              end={item.to === '/'}
+              end={item.to === '/accueil'}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 `block rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${

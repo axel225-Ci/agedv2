@@ -79,7 +79,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         }`}
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
-          <Link to="/" aria-label="Retour au site public AGED">
+          <Link to="/accueil" aria-label="Retour au site public AGED">
             <BrandLogo compact />
           </Link>
           <button
@@ -166,7 +166,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
           <div className="mt-3 flex items-center justify-between gap-2 px-1">
             <Link
-              to="/"
+              to="/accueil"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0052CC]"
             >
               <ExternalLink className="h-3.5 w-3.5" />

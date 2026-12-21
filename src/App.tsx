@@ -10,6 +10,7 @@ import { ToastContainer } from '@/components/ToastContainer';
 import { PageTransition } from '@/components/MotionPrimitives';
 
 import { HomePage } from '@/pages/public/HomePage';
+import { WelcomeGatePage } from '@/pages/public/WelcomeGatePage';
 import { AboutPage } from '@/pages/public/AboutPage';
 import { ServicesPage } from '@/pages/public/ServicesPage';
 import { PricingPage } from '@/pages/public/PricingPage';
@@ -90,9 +91,12 @@ export default function App() {
           <BrowserRouter>
             <ScrollToTop />
             <Routes>
+              {/* Entry Role Gate before visitor page */}
+              <Route path="/" element={<WelcomeGatePage />} />
+
               {/* Public Site & Marketplace */}
               <Route element={<PublicLayout />}>
-                <Route path="/" element={<HomePage />} />
+                <Route path="/accueil" element={<HomePage />} />
                 <Route path="/a-propos" element={<AboutPage />} />
                 <Route path="/services" element={<ServicesPage />} />
                 <Route path="/repetiteurs" element={<TutorsPage />} />

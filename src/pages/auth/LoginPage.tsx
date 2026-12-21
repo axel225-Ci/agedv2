@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Lock,
   Mail,
@@ -19,6 +19,8 @@ export const LoginPage: React.FC = () => {
   const { login, loginAsDemoRole } = useAuth();
   const { showToast } = useAppData();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isTeacherMode = searchParams.get('role') === 'repetiteur';
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -144,12 +146,22 @@ export const LoginPage: React.FC = () => {
               </div>
             ) : (
               <div>
-                <p className="text-xs font-semibold text-[#0052CC]">Espace membre AGED</p>
+                <p
+                  className={`text-xs font-semibold ${
+                    isTeacherMode ? 'text-[#F57C00]' : 'text-[#0052CC]'
+                  }`}
+                >
+                  {isTeacherMode ? 'Espace Enseignant / Répétiteur AGED' : 'Espace membre AGED'}
+                </p>
                 <h1 className="mt-1 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
-                  Connexion à votre compte
+                  {isTeacherMode
+                    ? 'Connexion à votre espace Enseignant'
+                    : 'Connexion à votre compte'}
                 </h1>
                 <p className="mt-2 text-sm text-slate-600">
-                  Accédez à votre suivi pédagogique, vos plannings et vos paiements sécurisés.
+                  {isTeacherMode
+                    ? 'Accédez à vos élèves, votre planning, vos séances déclarées et vos revenus.'
+                    : 'Accédez à votre suivi pédagogique, vos plannings et vos paiements sécurisés.'}
                 </p>
 
                 {error && (
@@ -170,7 +182,11 @@ export const LoginPage: React.FC = () => {
                         type="text"
                         value={identifier}
                         onChange={(e) => setIdentifier(e.target.value)}
-                        placeholder="ex: aminata.ouattara@aged-ci.example ou +225 07..."
+                        placeholder={
+                          isTeacherMode
+                            ? 'ex: kouassi.yao@aged-ci.example ou +225 07...'
+                            : 'ex: aminata.ouattara@aged-ci.example ou +225 07...'
+                        }
                         className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm"
                       />
                     </div>
@@ -213,10 +229,24 @@ export const LoginPage: React.FC = () => {
                 </form>
 
                 <p className="mt-6 text-center text-sm text-slate-600">
-                  Nouveau sur AGED ?{' '}
-                  <Link to="/inscription" className="font-semibold text-[#0052CC] hover:underline">
-                    Créer un compte parent ou répétiteur
-                  </Link>
+                  {isTeacherMode ? (
+                    <>
+                      Pas encore inscrit comme répétiteur ?{' '}
+                      <Link
+                        to="/inscription?role=repetiteur"
+                        className="font-semibold text-[#F57C00] hover:underline"
+                      >
+                        Déposer ma candidature enseignant
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      Nouveau sur AGED ?{' '}
+                      <Link to="/inscription" className="font-semibold text-[#0052CC] hover:underline">
+                        Créer un compte parent ou répétiteur
+                      </Link>
+                    </>
+                  )}
                 </p>
               </div>
             )}
@@ -258,7 +288,11 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleDemoAccess('repetiteur')}
-                  className="flex w-full items-center justify-between rounded-xl border border-white/15 bg-white/10 p-4 text-left hover:bg-white/15 transition-colors"
+                  className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors ${
+                    isTeacherMode
+                      ? 'border-[#FF9800] bg-white/15 ring-2 ring-[#FF9800]/60'
+                      : 'border-white/15 bg-white/10 hover:bg-white/15'
+                  }`}
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FF9800] text-white shrink-0">
