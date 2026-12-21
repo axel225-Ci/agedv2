@@ -142,8 +142,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <ToastContainer />
-          {import.meta.env.DEV &&
-            typeof window !== 'undefined' &&
+          {typeof window !== 'undefined' &&
             !window.location.hostname.includes('ngrok') && <Agentation />}
           </BrowserRouter>
         </AppDataProvider>
