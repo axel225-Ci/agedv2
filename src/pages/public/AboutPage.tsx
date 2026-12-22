@@ -108,7 +108,7 @@ export const AboutPage: React.FC = () => {
               </div>
             </div>
             <Link
-              to="/contact"
+              to="/choisir-profil"
               className="aged-focus btn-primary inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-5 py-3 text-sm font-medium"
             >
               Contacter notre équipe
