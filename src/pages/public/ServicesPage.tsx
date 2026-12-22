@@ -73,7 +73,7 @@ export const ServicesPage: React.FC = () => {
             </div>
           </div>
           <Link
-            to="/contact"
+            to="/choisir-profil"
             className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-3 text-sm font-semibold text-white hover:bg-interactive-hover whitespace-nowrap"
           >
             Nous contacter
