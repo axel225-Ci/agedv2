@@ -12,12 +12,17 @@ import {
 } from 'lucide-react';
 import {
   COMMUNES_ABIDJAN,
-  MATIERES_LISTE,
-  NIVEAUX_SCOLAIRES,
   QUARTIERS_PAR_COMMUNE,
 } from '@/constants';
 import { useAuth } from '@/context/AuthContext';
 import { useAppData } from '@/context/AppDataContext';
+
+const SUBJECT_CATEGORIES = ['Scientifique', 'Littéraire', 'Général'] as const;
+const TUTOR_LEVEL_OPTIONS = [
+  'Primaire (CP1 - CM2)',
+  'Collège (6ème - 3ème)',
+  'Lycée (2nde - Terminale)',
+] as const;
 
 export const RegisterPage: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -49,10 +54,9 @@ export const RegisterPage: React.FC = () => {
   const [tCommune, setTCommune] = useState<string>('Cocody');
   const [tQuartier, setTQuartier] = useState<string>('Angré 8e Tranche');
   const [tLanguages, setTLanguages] = useState<string[]>(['Français']);
-  const [tSubjects, setTSubjects] = useState<string[]>(['Mathématiques']);
+  const [tSubjects, setTSubjects] = useState<string[]>(['Scientifique']);
   const [tLevels, setTLevels] = useState<string[]>(['Collège (6ème - 3ème)', 'Lycée (2nde - Terminale)']);
   const [tExperience, setTExperience] = useState<number>(3);
-  const [tRate, setTRate] = useState<number>(4500);
   const [tDiplomaText, setTDiplomaText] = useState('');
   const [tBio, setTBio] = useState('');
   const [cvFile, setCvFile] = useState<string>('CV_Candidat_AGED_2026.pdf');
@@ -88,16 +92,13 @@ export const RegisterPage: React.FC = () => {
 
     if (step === 2) {
       if (tSubjects.length === 0) {
-        return 'Veuillez sélectionner au moins une matière enseignée.';
+        return 'Veuillez sélectionner au moins une catégorie de matières.';
       }
       if (tLevels.length === 0) {
         return 'Veuillez sélectionner au moins un niveau enseigné.';
       }
       if (!Number.isFinite(tExperience) || tExperience < 1) {
         return 'Veuillez indiquer vos années d’expérience (minimum 1 an).';
-      }
-      if (!Number.isFinite(tRate) || tRate < 2500) {
-        return 'Veuillez indiquer un tarif horaire valide (minimum 2 500 FCFA).';
       }
       if (!tDiplomaText.trim()) {
         return 'Veuillez renseigner votre diplôme principal.';
@@ -192,13 +193,13 @@ export const RegisterPage: React.FC = () => {
       bio: tBio.trim() || 'Enseignant motivé souhaitant accompagner les élèves en Côte d’Ivoire.',
       diplomas: tDiplomaText.trim() ? [tDiplomaText.trim()] : ['Licence / Master universitaire'],
       experienceYears: tExperience,
-      hourlyRate: tRate,
-      monthlyRateEstimate: tRate * 22,
+      hourlyRate: 4500,
+      monthlyRateEstimate: 4500 * 22,
       city: 'Abidjan',
       commune: tCommune,
       quartier: tQuartier,
       languages: tLanguages.length > 0 ? tLanguages : ['Français'],
-      subjects: tSubjects.length > 0 ? tSubjects : ['Mathématiques'],
+      subjects: tSubjects.length > 0 ? tSubjects : ['Scientifique'],
       gradeLevels: tLevels.length > 0 ? tLevels : ['Collège (6ème - 3ème)'],
       availabilities: [
         { id: Date.now() + 1, tutorId: 0, day: 'Mercredi', startTime: '15:00', endTime: '18:30' },
@@ -580,30 +581,30 @@ export const RegisterPage: React.FC = () => {
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-text-secondary">
-                    Matières enseignées (sélection multiple)
+                    Catégories de matières enseignées (sélection multiple) *
                   </label>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {MATIERES_LISTE.map((sub) => (
+                    {SUBJECT_CATEGORIES.map((cat) => (
                       <button
-                        key={sub}
+                        key={cat}
                         type="button"
-                        onClick={() => toggleItem(tSubjects, sub, setTSubjects)}
-                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-                          tSubjects.includes(sub)
+                        onClick={() => toggleItem(tSubjects, cat, setTSubjects)}
+                        className={`rounded-lg border px-4 py-2 text-xs font-medium transition-colors ${
+                          tSubjects.includes(cat)
                             ? 'border-interactive bg-interactive text-white'
                             : 'border-border bg-white text-text-secondary hover:bg-surface-muted'
                         }`}
                       >
-                        {sub}
+                        {cat}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-text-secondary">Niveaux enseignés</label>
+                  <label className="block text-xs font-semibold text-text-secondary">Niveaux enseignés *</label>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {NIVEAUX_SCOLAIRES.map((lvl) => (
+                    {TUTOR_LEVEL_OPTIONS.map((lvl) => (
                       <button
                         key={lvl}
                         type="button"
@@ -620,34 +621,19 @@ export const RegisterPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-semibold text-text-secondary">
-                      Années d’expérience
-                    </label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={35}
-                      value={tExperience}
-                      onChange={(e) => setTExperience(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm tabular-nums"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-text-secondary">
-                      Tarif horaire souhaité (FCFA / heure)
-                    </label>
-                    <input
-                      type="number"
-                      min={2500}
-                      max={15000}
-                      step={500}
-                      value={tRate}
-                      onChange={(e) => setTRate(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm tabular-nums"
-                    />
-                  </div>
+                <div>
+                  <label className="block text-xs font-semibold text-text-secondary">
+                    Années d’expérience *
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={35}
+                    required
+                    value={tExperience}
+                    onChange={(e) => setTExperience(Number(e.target.value))}
+                    className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm tabular-nums sm:max-w-xs"
+                  />
                 </div>
 
                 <div>
