@@ -25,14 +25,11 @@ export const WelcomeGatePage: React.FC = () => {
       {/* Zone centrale de sélection */}
       <main className="mx-auto my-auto flex w-full max-w-5xl flex-col items-center py-12 sm:py-16">
         <div className="max-w-2xl text-center">
-          <MaskedSectionReveal trigger="mount" delay={0.04} y={8} duration={0.4}>
-            <p className="eyebrow text-brand">Plateforme éducative encadrée · Côte d’Ivoire</p>
-          </MaskedSectionReveal>
           <MaskedTextReveal
             as="h1"
             trigger="mount"
             delay={0.08}
-            className="mt-4 text-balance font-serif text-4xl font-medium leading-tight text-text-primary sm:text-5xl"
+            className="text-balance font-serif text-4xl font-medium leading-tight text-text-primary sm:text-5xl"
           >
             Bienvenue sur AGED
           </MaskedTextReveal>
