@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Clock, User } from 'lucide-react';
 import { useAppData } from '@/context/AppDataContext';
 import { Article } from '@/types';
+import { MaskedTextReveal } from '@/components/MotionPrimitives';
 
 const BLOG_CATEGORIES = ['Tous', 'Actualités', 'Conseils', 'Réussite scolaire', 'Orientation'] as const;
 
@@ -36,9 +37,13 @@ export const BlogPage: React.FC = () => {
               <span className="mx-2">·</span>
               <span>{activeArticle.readTime}</span>
             </p>
-            <h1 className="mt-3 text-balance font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] sm:text-3xl">
+            <MaskedTextReveal
+              as="h1"
+              trigger="mount"
+              className="mt-3 text-balance font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] sm:text-3xl"
+            >
               {activeArticle.title}
-            </h1>
+            </MaskedTextReveal>
 
             <div className="mt-5 flex items-center gap-3 border-y border-slate-100 py-4 text-xs text-slate-600">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F2A5F] font-semibold text-white">
@@ -66,9 +71,13 @@ export const BlogPage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold text-[#0052CC]">Blog & Ressources pédagogiques</p>
-          <h1 className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl">
-            Conseils de réussite scolaire & orientation en Côte d’Ivoire
-          </h1>
+          <MaskedTextReveal
+            as="h1"
+            trigger="mount"
+            className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+          >
+            Conseils de réussite scolaire &amp; orientation en Côte d’Ivoire
+          </MaskedTextReveal>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             Articles rédigés par la direction pédagogique AGED et nos professeurs certifiés pour
             accompagner les parents et les élèves toute l’année.

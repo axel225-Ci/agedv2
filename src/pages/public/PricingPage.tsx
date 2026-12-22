@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Lock, ShieldCheck, ArrowRight, Calculator } from 'lucide-react';
 import { MOYENS_PAIEMENT, TARIFS_FORFAITS, formatFCFA } from '@/constants';
+import { MaskedTextReveal } from '@/components/MotionPrimitives';
 
 export const PricingPage: React.FC = () => {
   const [simCycle, setSimCycle] = useState<'primaire' | 'college' | 'lycee'>('college');
@@ -17,9 +18,13 @@ export const PricingPage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold text-[#0052CC]">Tarifs transparents en FCFA</p>
-          <h1 className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl">
+          <MaskedTextReveal
+            as="h1"
+            trigger="mount"
+            className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+          >
             Des forfaits clairs, sans frais cachés ni paiement informel
-          </h1>
+          </MaskedTextReveal>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
             Tous les règlements sont centralisés auprès d’AGED via Wave, Orange Money ou MTN MoMo.
             Vous recevez automatiquement une facture officielle et un reçu téléchargeable.

@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAppData } from '@/context/AppDataContext';
 import { Avatar } from '@/components/Avatar';
+import { MaskedImageReveal, MaskedTextReveal } from '@/components/MotionPrimitives';
 import { BookingModal } from '@/components/BookingModal';
 import { formatFCFA } from '@/constants';
 
@@ -76,12 +77,18 @@ export const TutorDetailPage: React.FC = () => {
           <div className="min-w-0 space-y-6 lg:col-span-8">
             <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-8">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                <Avatar src={tutor.avatarUrl} name={tutor.name} size="xl" />
+                <MaskedImageReveal trigger="mount" delay={0.08} className="w-fit shrink-0 overflow-hidden rounded-xl">
+                  <Avatar src={tutor.avatarUrl} name={tutor.name} size="xl" />
+                </MaskedImageReveal>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h1 className="font-['Poppins'] text-xl sm:text-2xl font-extrabold text-[#0F2A5F] break-words">
+                    <MaskedTextReveal
+                      as="h1"
+                      trigger="mount"
+                      className="font-['Poppins'] text-xl sm:text-2xl font-extrabold text-[#0F2A5F] break-words"
+                    >
                       {tutor.name}
-                    </h1>
+                    </MaskedTextReveal>
                     {tutor.validationStatus === 'validated' && (
                       <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#0052CC]">
                         <ShieldCheck className="h-4 w-4" />

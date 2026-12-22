@@ -14,6 +14,7 @@ import { TeacherProfile, TutorFilters } from '@/types';
 import { useAppData } from '@/context/AppDataContext';
 import { TutorCard } from '@/components/TutorCard';
 import { BookingModal } from '@/components/BookingModal';
+import { MaskedTextReveal } from '@/components/MotionPrimitives';
 
 const DEFAULT_FILTERS: TutorFilters = {
   search: '',
@@ -98,9 +99,13 @@ export const TutorsPage: React.FC = () => {
               <ShieldCheck className="h-4 w-4" />
               Catalogue des répétiteurs certifiés AGED
             </p>
-            <h1 className="mt-1 font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] sm:text-3xl">
+            <MaskedTextReveal
+              as="h1"
+              trigger="mount"
+              className="mt-1 font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] sm:text-3xl"
+            >
               Trouver un répétiteur qualifié à Abidjan
-            </h1>
+            </MaskedTextReveal>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

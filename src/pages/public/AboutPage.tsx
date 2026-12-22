@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Award, Users, Compass, ArrowRight } from 'lucide-react';
 import { EQUIPE_AGED } from '@/constants';
+import { MaskedTextReveal } from '@/components/MotionPrimitives';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -9,9 +10,13 @@ export const AboutPage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold text-[#0052CC]">À propos d’AGED</p>
-          <h1 className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl">
+          <MaskedTextReveal
+            as="h1"
+            trigger="mount"
+            className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+          >
             Professionnaliser le soutien scolaire à domicile en Côte d’Ivoire
-          </h1>
+          </MaskedTextReveal>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
             Fondée à Abidjan par des enseignants et cadres éducatifs ivoiriens, AGED (Excellence
             Académique à Domicile) est née d’un constat simple : trouver un répétiteur fiable,
@@ -49,7 +54,9 @@ export const AboutPage: React.FC = () => {
 
         {/* Values */}
         <div className="mt-14">
-          <h2 className="font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">Nos valeurs fondamentales</h2>
+          <MaskedTextReveal as="h2" className="font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
+            Nos valeurs fondamentales
+          </MaskedTextReveal>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { title: 'Professionnalisme', desc: 'Processus de recrutement strict avec vérification des diplômes, CNI et entretien pédagogique.' },
@@ -70,7 +77,9 @@ export const AboutPage: React.FC = () => {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold text-[#0052CC]">Gouvernance & Pédagogie</p>
-              <h2 className="mt-1 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">L’équipe dirigeante AGED</h2>
+              <MaskedTextReveal as="h2" className="mt-1 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
+            L’équipe dirigeante AGED
+          </MaskedTextReveal>
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
               <Users className="h-4 w-4 text-[#0052CC]" />

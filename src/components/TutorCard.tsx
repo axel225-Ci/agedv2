@@ -3,30 +3,49 @@ import { Link } from 'react-router-dom';
 import { Star, ShieldCheck, ArrowRight } from 'lucide-react';
 import { TeacherProfile } from '@/types';
 import { Avatar } from '@/components/Avatar';
+import { MaskedImageReveal } from '@/components/MotionPrimitives';
 import { formatFCFA } from '@/constants';
 
 interface TutorCardProps {
   tutor: TeacherProfile;
   onBook: (tutor: TeacherProfile) => void;
+  /** Active le Masked Reveal horizontal sur le portrait (réservé aux cartes phares). */
+  maskedPhoto?: boolean;
+  photoDelay?: number;
 }
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2';
 
-export const TutorCard: React.FC<TutorCardProps> = ({ tutor, onBook }) => {
+export const TutorCard: React.FC<TutorCardProps> = ({
+  tutor,
+  onBook,
+  maskedPhoto = false,
+  photoDelay = 0,
+}) => {
   const isVerified = tutor.validationStatus === 'validated';
+
+  const portrait = (
+    <Avatar
+      src={tutor.avatarUrl}
+      name={tutor.name}
+      size="xl"
+      className="h-20! w-20! rounded-none! border-0! transition-transform duration-500 ease-premium group-hover:scale-102 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+    />
+  );
 
   return (
     <article className="group flex h-full min-w-0 flex-col rounded-xl border border-line bg-white transition duration-300 ease-premium hover:-translate-y-1 hover:border-line-strong hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {/* En-tête : portrait + identité */}
       <div className="flex gap-4 p-5 sm:p-6">
         <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-ivory-deep">
-          <Avatar
-            src={tutor.avatarUrl}
-            name={tutor.name}
-            size="xl"
-            className="h-20! w-20! rounded-none! border-0! transition-transform duration-500 ease-premium group-hover:scale-102 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
+          {maskedPhoto ? (
+            <MaskedImageReveal delay={photoDelay} duration={0.85} className="h-full w-full">
+              {portrait}
+            </MaskedImageReveal>
+          ) : (
+            portrait
+          )}
         </div>
 
         <div className="min-w-0 flex-1">

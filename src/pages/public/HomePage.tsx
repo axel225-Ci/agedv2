@@ -26,21 +26,17 @@ import { TutorCard } from '@/components/TutorCard';
 import { BookingModal } from '@/components/BookingModal';
 import {
   AnimatedCounter,
-  FadeInView,
-  SMOOTH_EASE,
+  MaskedImageReveal,
+  MaskedSectionReveal,
+  MaskedTextReveal,
+  MOTION_DURATION,
+  MOTION_EASE,
   StaggerContainer,
   StaggerItem,
 } from '@/components/MotionPrimitives';
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2';
-
-/** Séquence d'entrée du Hero : chaque élément arrive légèrement après le précédent. */
-const heroIn = (delay: number, y = 12) => ({
-  initial: { opacity: 0, y },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, delay, ease: SMOOTH_EASE },
-});
 
 const KEY_FIGURES: { target: number; suffix: string; unit?: string; decimals: number; label: string }[] = [
   { target: 1480, suffix: '+', decimals: 0, label: 'Élèves accompagnés depuis 2023' },
@@ -98,22 +94,35 @@ const STEPS = [
 interface SectionHeaderProps {
   eyebrow: string;
   title: string;
+  lines?: readonly string[];
   id: string;
   inverted?: boolean;
   children?: React.ReactNode;
 }
 
-const SectionHeader: React.FC<SectionHeaderProps> = ({ eyebrow, title, id, inverted = false, children }) => (
+const SectionHeader: React.FC<SectionHeaderProps> = ({
+  eyebrow,
+  title,
+  lines,
+  id,
+  inverted = false,
+  children,
+}) => (
   <div className="max-w-2xl">
-    <p className={`eyebrow ${inverted ? 'text-accent' : 'text-accent-ink'}`}>{eyebrow}</p>
-    <h2
+    <MaskedSectionReveal y={8} duration={0.4}>
+      <p className={`eyebrow ${inverted ? 'text-accent' : 'text-accent-ink'}`}>{eyebrow}</p>
+    </MaskedSectionReveal>
+    <MaskedTextReveal
+      as="h2"
       id={id}
+      lines={lines}
+      delay={0.05}
       className={`mt-4 text-balance font-serif text-3xl font-medium leading-tight sm:text-4xl ${
         inverted ? 'text-white' : 'text-navy'
       }`}
     >
       {title}
-    </h2>
+    </MaskedTextReveal>
     {children}
   </div>
 );
@@ -179,29 +188,31 @@ export const HomePage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pt-20">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="min-w-0 lg:col-span-6">
-              <motion.p {...heroIn(0, 8)} className="eyebrow text-accent-ink">
-                Excellence Académique à Domicile
-              </motion.p>
+              <MaskedSectionReveal trigger="mount" y={8} duration={0.42}>
+                <p className="eyebrow text-accent-ink">Excellence Académique à Domicile</p>
+              </MaskedSectionReveal>
 
-              <motion.h1
+              <MaskedTextReveal
+                as="h1"
                 id="hero-title"
-                {...heroIn(0.08, 14)}
-                className="mt-5 text-balance font-serif text-4xl font-medium leading-tight text-navy sm:text-5xl xl:text-6xl"
-              >
-                L’excellence académique à domicile, encadrée de bout en bout.
-              </motion.h1>
+                trigger="mount"
+                delay={0.06}
+                lines={['L’excellence académique', 'à domicile, encadrée', 'de bout en bout.']}
+                className="mt-5 font-serif text-4xl font-medium leading-tight text-navy sm:text-5xl xl:text-6xl"
+              />
 
-              <motion.p
-                {...heroIn(0.18, 12)}
-                className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft"
-              >
-                AGED met en relation les familles ivoiriennes avec des répétiteurs vérifiés (CV,
-                diplômes et CNI contrôlés), avec suivi pédagogique continu et paiements centralisés
-                par Wave, Orange Money et MTN MoMo.
-              </motion.p>
+              <MaskedSectionReveal trigger="mount" delay={0.26} y={10}>
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+                  AGED met en relation les familles ivoiriennes avec des répétiteurs vérifiés (CV,
+                  diplômes et CNI contrôlés), avec suivi pédagogique continu et paiements centralisés
+                  par Wave, Orange Money et MTN MoMo.
+                </p>
+              </MaskedSectionReveal>
 
-              <motion.div
-                {...heroIn(0.28, 10)}
+              <MaskedSectionReveal
+                trigger="mount"
+                delay={0.34}
+                y={10}
                 className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
                 <Link
@@ -217,81 +228,82 @@ export const HomePage: React.FC = () => {
                 >
                   Choisir mon espace
                 </Link>
-              </motion.div>
+              </MaskedSectionReveal>
             </div>
 
-            <motion.figure
-              initial={{ opacity: 0, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.12, ease: SMOOTH_EASE }}
-              className="relative min-w-0 lg:col-span-6"
-            >
-              <div className="flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-card">
-                <div className="flex aspect-4/3 items-center justify-center p-8 sm:p-10">
-                  <img
-                    src={heroBrandImg}
-                    alt="Emblème officiel AGED — Excellence Académique à Domicile"
-                    className="max-h-64 w-auto object-contain sm:max-h-72"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
+            <figure className="relative min-w-0 lg:col-span-6">
+              <MaskedImageReveal
+                trigger="mount"
+                delay={0.14}
+                duration={MOTION_DURATION.media}
+                className="overflow-hidden rounded-xl border border-line bg-white shadow-card"
+              >
+                <div className="flex flex-col">
+                  <div className="flex aspect-4/3 items-center justify-center p-8 sm:p-10">
+                    <img
+                      src={heroBrandImg}
+                      alt="Emblème officiel AGED — Excellence Académique à Domicile"
+                      className="max-h-64 w-auto object-contain sm:max-h-72"
+                      fetchPriority="high"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption className="border-t border-line bg-navy px-6 py-4 text-white">
+                    <p className="text-sm font-medium">
+                      Préparation CEPE · BEPC · BAC A, C, D à Abidjan
+                    </p>
+                    <p className="mt-1 text-xs text-white/75">
+                      Cours à domicile dans 12 communes ou en ligne · Factures et reçus officiels
+                    </p>
+                  </figcaption>
                 </div>
-                <figcaption className="border-t border-line bg-navy px-6 py-4 text-white">
-                  <p className="text-sm font-medium">
-                    Préparation CEPE · BEPC · BAC A, C, D à Abidjan
-                  </p>
-                  <p className="mt-1 text-xs text-white/75">
-                    Cours à domicile dans 12 communes ou en ligne · Factures et reçus officiels
-                  </p>
-                </figcaption>
-              </div>
-            </motion.figure>
+              </MaskedImageReveal>
+            </figure>
           </div>
 
           {/* ─────────────── 3. RECHERCHE ─────────────── */}
-          <motion.form
-            onSubmit={handleQuickSearch}
-            role="search"
-            aria-label="Rechercher un répétiteur"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.42, ease: SMOOTH_EASE }}
-            className="relative z-10 mt-12 -mb-16 flex flex-col gap-1 rounded-xl border border-line bg-white p-2 shadow-float md:flex-row md:items-stretch md:divide-x md:divide-line lg:mt-16"
-          >
-            <SearchField
-              id="hero-subject"
-              label="Matière"
-              value={subject}
-              onChange={setSubject}
-              placeholder="Toutes les matières"
-              options={MATIERES_LISTE}
-            />
-            <SearchField
-              id="hero-commune"
-              label="Commune"
-              value={commune}
-              onChange={setCommune}
-              placeholder="Toutes les communes"
-              options={COMMUNES_ABIDJAN}
-            />
-            <SearchField
-              id="hero-level"
-              label="Niveau scolaire"
-              value={level}
-              onChange={setLevel}
-              placeholder="Tous les niveaux"
-              options={NIVEAUX_SCOLAIRES}
-            />
-            <div className="p-1">
-              <button
-                type="submit"
-                className={`inline-flex h-full w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-7 py-4 text-sm font-semibold text-navy transition duration-150 hover:bg-accent-deep active:scale-98 ${focusRing}`}
-              >
-                <Search className="h-4 w-4" aria-hidden="true" />
-                Rechercher
-              </button>
-            </div>
-          </motion.form>
+          <MaskedSectionReveal trigger="mount" delay={0.4} y={10}>
+            <form
+              onSubmit={handleQuickSearch}
+              role="search"
+              aria-label="Rechercher un répétiteur"
+              className="relative z-10 mt-12 -mb-16 flex flex-col gap-1 rounded-xl border border-line bg-white p-2 shadow-float md:flex-row md:items-stretch md:divide-x md:divide-line lg:mt-16"
+            >
+              <SearchField
+                id="hero-subject"
+                label="Matière"
+                value={subject}
+                onChange={setSubject}
+                placeholder="Toutes les matières"
+                options={MATIERES_LISTE}
+              />
+              <SearchField
+                id="hero-commune"
+                label="Commune"
+                value={commune}
+                onChange={setCommune}
+                placeholder="Toutes les communes"
+                options={COMMUNES_ABIDJAN}
+              />
+              <SearchField
+                id="hero-level"
+                label="Niveau scolaire"
+                value={level}
+                onChange={setLevel}
+                placeholder="Tous les niveaux"
+                options={NIVEAUX_SCOLAIRES}
+              />
+              <div className="p-1">
+                <button
+                  type="submit"
+                  className={`inline-flex h-full w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-7 py-4 text-sm font-semibold text-navy transition duration-150 hover:bg-accent-deep active:scale-98 ${focusRing}`}
+                >
+                  <Search className="h-4 w-4" aria-hidden="true" />
+                  Rechercher
+                </button>
+              </div>
+            </form>
+          </MaskedSectionReveal>
         </div>
       </section>
 
@@ -318,18 +330,21 @@ export const HomePage: React.FC = () => {
       {/* ─────────────── 5. GARANTIES ─────────────── */}
       <section aria-labelledby="guarantees-title" className="py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-          <FadeInView className="lg:col-span-4">
+          <div className="lg:col-span-4">
             <SectionHeader
               id="guarantees-title"
               eyebrow="Pourquoi choisir AGED"
               title="Une organisation structurée qui remplace l’informel"
+              lines={['Une organisation', 'structurée qui', 'remplace l’informel']}
             >
-              <p className="mt-5 text-base leading-relaxed text-ink-soft">
-                Fini les recherches incertaines par WhatsApp et les règlements sans garantie. AGED
-                encadre chaque étape pour protéger les familles comme les enseignants.
-              </p>
+              <MaskedSectionReveal delay={0.18}>
+                <p className="mt-5 text-base leading-relaxed text-ink-soft">
+                  Fini les recherches incertaines par WhatsApp et les règlements sans garantie. AGED
+                  encadre chaque étape pour protéger les familles comme les enseignants.
+                </p>
+              </MaskedSectionReveal>
             </SectionHeader>
-          </FadeInView>
+          </div>
 
           <StaggerContainer className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:col-span-8">
             {GUARANTEES.map((item) => {
@@ -349,20 +364,22 @@ export const HomePage: React.FC = () => {
       {/* ─────────────── 6. FONCTIONNEMENT ─────────────── */}
       <section aria-labelledby="steps-title" className="border-y border-line bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeader
               id="steps-title"
               eyebrow="Comment ça fonctionne"
               title="Démarrez les cours en 4 étapes simples"
             />
-            <Link
-              to="/repetiteurs"
-              className={`group inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
-            >
-              Explorer les répétiteurs disponibles
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          </FadeInView>
+            <MaskedSectionReveal delay={0.14}>
+              <Link
+                to="/repetiteurs"
+                className={`group inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
+              >
+                Explorer les répétiteurs disponibles
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </MaskedSectionReveal>
+          </div>
 
           <StaggerContainer className="mt-14 grid lg:grid-cols-4">
             {STEPS.map((item, idx) => (
@@ -388,21 +405,28 @@ export const HomePage: React.FC = () => {
       {/* ─────────────── 7. RÉPÉTITEURS RECOMMANDÉS ─────────────── */}
       <section aria-labelledby="tutors-title" className="py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeader id="tutors-title" eyebrow="Répétiteurs certifiés" title="Profils recommandés à Abidjan" />
-            <Link
-              to="/repetiteurs"
-              className={`group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
-            >
-              Voir tout le catalogue ({validatedTutors.length})
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          </FadeInView>
+            <MaskedSectionReveal delay={0.14}>
+              <Link
+                to="/repetiteurs"
+                className={`group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
+              >
+                Voir tout le catalogue ({validatedTutors.length})
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </MaskedSectionReveal>
+          </div>
 
           <StaggerContainer className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {recommendedTutors.map((tutor) => (
+            {recommendedTutors.map((tutor, idx) => (
               <StaggerItem key={tutor.id} className="min-w-0">
-                <TutorCard tutor={tutor} onBook={(t) => setBookingTutor(t)} />
+                <TutorCard
+                  tutor={tutor}
+                  onBook={(t) => setBookingTutor(t)}
+                  maskedPhoto
+                  photoDelay={0.08 + idx * 0.09}
+                />
               </StaggerItem>
             ))}
           </StaggerContainer>
@@ -412,25 +436,28 @@ export const HomePage: React.FC = () => {
       {/* ─────────────── 8. PROGRAMMES (bande institutionnelle) ─────────────── */}
       <section aria-labelledby="programs-title" className="bg-navy py-20 text-white lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeader
               id="programs-title"
               inverted
               eyebrow="Nos programmes"
               title="Du CP1 jusqu’aux séries scientifiques et littéraires du BAC"
+              lines={['Du CP1 jusqu’aux séries', 'scientifiques et littéraires du BAC']}
             />
-            <Link
-              to="/services"
-              className="group inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
-            >
-              Découvrir tous nos services
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          </FadeInView>
+            <MaskedSectionReveal delay={0.14}>
+              <Link
+                to="/services"
+                className="group inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+              >
+                Découvrir tous nos services
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </MaskedSectionReveal>
+          </div>
 
-          <FadeInView delay={0.1} className="mt-14 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerContainer className="mt-14 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES_AGED.slice(0, 4).map((svc, idx) => (
-              <article
+              <StaggerItem
                 key={svc.id}
                 className={`flex flex-col border-b border-white/15 py-8 sm:px-6 lg:border-b-0 lg:py-10 ${
                   [
@@ -453,18 +480,16 @@ export const HomePage: React.FC = () => {
                   <span className="sr-only"> sur {svc.title}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-              </article>
+              </StaggerItem>
             ))}
-          </FadeInView>
+          </StaggerContainer>
         </div>
       </section>
 
       {/* ─────────────── 9. TÉMOIGNAGES ─────────────── */}
       <section aria-labelledby="testimonials-title" className="py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView>
-            <SectionHeader id="testimonials-title" eyebrow="Témoignages vérifiés" title="La parole aux parents d’Abidjan" />
-          </FadeInView>
+          <SectionHeader id="testimonials-title" eyebrow="Témoignages vérifiés" title="La parole aux parents d’Abidjan" />
 
           <StaggerContainer className="mt-14 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
             {testimonials.slice(0, 3).map((item) => (
@@ -497,16 +522,23 @@ export const HomePage: React.FC = () => {
       {/* ─────────────── 10. FAQ ─────────────── */}
       <section aria-labelledby="faq-title" className="border-y border-line bg-white py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-          <FadeInView className="lg:col-span-4">
-            <SectionHeader id="faq-title" eyebrow="Questions fréquentes" title="Tout savoir sur le fonctionnement d’AGED" />
-            <Link
-              to="/faq"
-              className={`group mt-8 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
-            >
-              Voir toutes les questions
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-            </Link>
-          </FadeInView>
+          <div className="lg:col-span-4">
+            <SectionHeader
+              id="faq-title"
+              eyebrow="Questions fréquentes"
+              title="Tout savoir sur le fonctionnement d’AGED"
+              lines={['Tout savoir sur', 'le fonctionnement', 'd’AGED']}
+            />
+            <MaskedSectionReveal delay={0.18}>
+              <Link
+                to="/faq"
+                className={`group mt-8 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
+              >
+                Voir toutes les questions
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </MaskedSectionReveal>
+          </div>
 
           <div className="divide-y divide-line border-y border-line lg:col-span-8">
             {faqs.slice(0, 5).map((item) => {
@@ -542,7 +574,7 @@ export const HomePage: React.FC = () => {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: SMOOTH_EASE }}
+                        transition={{ duration: 0.3, ease: MOTION_EASE.ui }}
                         className="overflow-hidden"
                       >
                         <p className="max-w-2xl pb-6 text-sm leading-relaxed text-ink-soft">{item.answer}</p>
@@ -559,14 +591,18 @@ export const HomePage: React.FC = () => {
       {/* ─────────────── 11. CONTACT ─────────────── */}
       <section aria-labelledby="contact-title" className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView>
+          <MaskedSectionReveal>
             <div className="relative grid gap-10 overflow-hidden rounded-xl bg-navy p-8 text-white sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14">
               <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-accent" />
               <div className="lg:col-span-7">
                 <p className="eyebrow text-accent">Conseil pédagogique</p>
-                <h2 id="contact-title" className="mt-4 text-balance font-serif text-3xl font-medium leading-tight sm:text-4xl">
-                  Besoin d’un conseil pédagogique pour choisir le bon répétiteur ?
-                </h2>
+                <MaskedTextReveal
+                  as="h2"
+                  id="contact-title"
+                  delay={0.08}
+                  lines={['Besoin d’un conseil pédagogique', 'pour choisir le bon répétiteur ?']}
+                  className="mt-4 text-balance font-serif text-3xl font-medium leading-tight sm:text-4xl"
+                />
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75">
                   Notre équipe basée à Cocody Deux-Plateaux vous accompagne du lundi au samedi pour
                   établir un bilan gratuit adapté à la classe de votre enfant.
@@ -593,7 +629,7 @@ export const HomePage: React.FC = () => {
                 </a>
               </div>
             </div>
-          </FadeInView>
+          </MaskedSectionReveal>
         </div>
       </section>
 

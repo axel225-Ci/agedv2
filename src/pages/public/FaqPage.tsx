@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Search, MessageCircle } from 'lucide-react';
 import { useAppData } from '@/context/AppDataContext';
+import { MaskedTextReveal } from '@/components/MotionPrimitives';
 
 const CATEGORIES = ['Toutes', 'Parents', 'Répétiteurs', 'Paiements & Règles AGED'] as const;
 
@@ -27,9 +28,13 @@ export const FaqPage: React.FC = () => {
     <div className="bg-[#F8FAFC] py-12 sm:py-16">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-semibold text-[#0052CC]">Centre d’aide AGED</p>
-        <h1 className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl">
+        <MaskedTextReveal
+          as="h1"
+          trigger="mount"
+          className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+        >
           Foire aux questions
-        </h1>
+        </MaskedTextReveal>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
           Retrouvez toutes les réponses sur la sélection des répétiteurs, les paiements centralisés
           et le suivi pédagogique.

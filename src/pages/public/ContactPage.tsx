@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Send, CheckCircle2, Clock } from 'lucide-react';
 import { useAppData } from '@/context/AppDataContext';
+import { MaskedTextReveal } from '@/components/MotionPrimitives';
 
 export const ContactPage: React.FC = () => {
   const { siteSettings, showToast } = useAppData();
@@ -26,9 +27,13 @@ export const ContactPage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold text-[#0052CC]">Contact & Médiation</p>
-          <h1 className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl">
+          <MaskedTextReveal
+            as="h1"
+            trigger="mount"
+            className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+          >
             Échangez directement avec l’équipe AGED à Abidjan
-          </h1>
+          </MaskedTextReveal>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             Une question sur nos forfaits, le choix d’un répétiteur ou le suivi de votre enfant ?
             Nous sommes joignables par téléphone, WhatsApp ou formulaire.

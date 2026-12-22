@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, BookOpen, ShieldCheck } from 'lucide-react';
 import { SERVICES_AGED } from '@/constants';
+import { MaskedTextReveal } from '@/components/MotionPrimitives';
 
 export const ServicesPage: React.FC = () => {
   return (
@@ -9,9 +10,13 @@ export const ServicesPage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold text-[#0052CC]">Nos services pédagogiques</p>
-          <h1 className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl">
+          <MaskedTextReveal
+            as="h1"
+            trigger="mount"
+            className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+          >
             Un accompagnement sur-mesure du CP1 jusqu’aux examens nationaux
-          </h1>
+          </MaskedTextReveal>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
             Toutes nos formules respectent le programme officiel du Ministère de l’Éducation Nationale
             de Côte d’Ivoire et bénéficient de la garantie qualité AGED.

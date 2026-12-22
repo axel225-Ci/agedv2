@@ -13,7 +13,12 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useAppData } from '@/context/AppDataContext';
-import { SMOOTH_EASE } from '@/components/MotionPrimitives';
+import {
+  MaskedSectionReveal,
+  MaskedTextReveal,
+  MOTION_DURATION,
+  MOTION_EASE,
+} from '@/components/MotionPrimitives';
 
 type SelectableRole = 'parent' | 'repetiteur';
 
@@ -147,21 +152,25 @@ export const RoleSelectionPage: React.FC = () => {
     <div className="bg-ivory py-12 text-navy sm:py-16 lg:py-20">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* En-tête éditorial */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: SMOOTH_EASE }}
-          className="mx-auto max-w-2xl text-center"
-        >
-          <p className="eyebrow text-accent-ink">Création de compte &amp; accès personnel</p>
-          <h1 className="mt-4 text-balance font-serif text-3xl font-medium leading-tight text-navy sm:text-5xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <MaskedSectionReveal trigger="mount" y={8} duration={0.4}>
+            <p className="eyebrow text-accent-ink">Création de compte &amp; accès personnel</p>
+          </MaskedSectionReveal>
+          <MaskedTextReveal
+            as="h1"
+            trigger="mount"
+            delay={0.06}
+            className="mt-4 text-balance font-serif text-3xl font-medium leading-tight text-navy sm:text-5xl"
+          >
             Choisissez votre espace AGED
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink-soft">
-            Sélectionnez le profil qui correspond à votre démarche pour créer votre compte ou
-            découvrir l’interface en mode démonstration.
-          </p>
-        </motion.div>
+          </MaskedTextReveal>
+          <MaskedSectionReveal trigger="mount" delay={0.18} y={10}>
+            <p className="mt-4 text-base leading-relaxed text-ink-soft">
+              Sélectionnez le profil qui correspond à votre démarche pour créer votre compte ou
+              découvrir l’interface en mode démonstration.
+            </p>
+          </MaskedSectionReveal>
+        </div>
 
         {/* Cartes de sélection de profil */}
         <div className="mt-12 grid gap-6 md:grid-cols-2" role="group" aria-label="Choix du profil AGED">
@@ -179,9 +188,9 @@ export const RoleSelectionPage: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.55,
-                  delay: 0.08 + idx * 0.08,
-                  ease: SMOOTH_EASE,
+                  duration: MOTION_DURATION.secondary,
+                  delay: 0.16 + idx * 0.08,
+                  ease: MOTION_EASE.reveal,
                 }}
                 className={`group relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-white p-7 text-left transition duration-200 ease-premium sm:p-8 ${focusRing} ${
                   isSelected
@@ -193,7 +202,7 @@ export const RoleSelectionPage: React.FC = () => {
                 {isSelected && (
                   <motion.span
                     layoutId="aged-role-top-accent"
-                    transition={{ duration: 0.3, ease: SMOOTH_EASE }}
+                    transition={{ duration: 0.28, ease: MOTION_EASE.ui }}
                     className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${cfg.accentTopClass}`}
                     aria-hidden="true"
                   />
@@ -209,9 +218,15 @@ export const RoleSelectionPage: React.FC = () => {
                   />
                 </div>
 
-                <h2 className="mt-4 font-serif text-2xl font-medium text-navy sm:text-3xl">
+                <MaskedTextReveal
+                  as="h2"
+                  trigger="mount"
+                  delay={0.22 + idx * 0.08}
+                  duration={0.68}
+                  className="mt-4 font-serif text-2xl font-medium text-navy sm:text-3xl"
+                >
                   {cfg.title}
-                </h2>
+                </MaskedTextReveal>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{cfg.subtitle}</p>
 
                 <ul className="mt-6 space-y-2.5 border-t border-line pt-5 text-sm text-ink-soft">
@@ -257,7 +272,7 @@ export const RoleSelectionPage: React.FC = () => {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.24, ease: SMOOTH_EASE }}
+              transition={{ duration: 0.24, ease: MOTION_EASE.ui }}
             >
               <div className="flex flex-col justify-between gap-2 border-b border-line pb-6 sm:flex-row sm:items-end">
                 <div>
