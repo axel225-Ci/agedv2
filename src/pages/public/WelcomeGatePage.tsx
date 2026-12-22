@@ -1,168 +1,356 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, GraduationCap, Users } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, GraduationCap, Users, type LucideIcon } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
-import { MaskedSectionReveal, MaskedTextReveal } from '@/components/MotionPrimitives';
+import {
+  MOTION_DURATION,
+  MOTION_EASE,
+  MOTION_STAGGER,
+  MaskedTextReveal,
+} from '@/components/MotionPrimitives';
+
+interface RoleChoice {
+  id: 'parent' | 'enseignant';
+  title: string;
+  subtitle: string;
+  to: string;
+  icon: LucideIcon;
+  ariaLabel: string;
+}
+
+const ROLE_CHOICES: readonly RoleChoice[] = [
+  {
+    id: 'parent',
+    title: 'Parent',
+    subtitle: 'Trouver un répétiteur certifié',
+    to: '/accueil',
+    icon: Users,
+    ariaLabel: 'Je suis Parent — Accéder au site AGED',
+  },
+  {
+    id: 'enseignant',
+    title: 'Enseignant',
+    subtitle: 'Accéder à votre espace dédié',
+    to: '/connexion?role=repetiteur',
+    icon: GraduationCap,
+    ariaLabel: 'Je suis Enseignant — Accéder à la connexion enseignant',
+  },
+];
+
+const PANEL_REVEAL_DURATION = 1.35;
+const PANEL_BASE_DELAY = 0.56;
+const EXIT_TRANSITION_MS = 280;
 
 export const WelcomeGatePage: React.FC = () => {
-  return (
-    <div className="flex min-h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-canvas px-4 py-8 text-text-primary sm:px-6 sm:py-12">
-      {/* En-tête de marque */}
-      <MaskedSectionReveal trigger="mount" y={6}>
-        <header className="mx-auto flex w-full max-w-5xl items-center justify-between">
-          <Link to="/accueil" className="aged-focus rounded-md" aria-label="AGED — Accéder au site">
-            <BrandLogo />
-          </Link>
-          <Link
-            to="/connexion"
-            className="aged-focus btn-secondary hidden rounded-lg px-4 py-2 text-sm font-medium sm:inline-flex"
-          >
-            Connexion directe
-          </Link>
-        </header>
-      </MaskedSectionReveal>
+  const navigate = useNavigate();
+  const prefersReduced = useReducedMotion();
+  const [selectedId, setSelectedId] = useState<RoleChoice['id'] | null>(null);
+  const [hoveredId, setHoveredId] = useState<RoleChoice['id'] | null>(null);
+  const navTimeoutRef = useRef<number | null>(null);
 
-      {/* Zone centrale de sélection */}
-      <main className="mx-auto my-auto flex w-full max-w-5xl flex-col items-center py-12 sm:py-16">
-        <div className="max-w-2xl text-center">
+  useEffect(() => {
+    return () => {
+      if (navTimeoutRef.current !== null) {
+        window.clearTimeout(navTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleSelect = (choice: RoleChoice) => {
+    if (selectedId) return;
+    if (prefersReduced) {
+      navigate(choice.to);
+      return;
+    }
+    setSelectedId(choice.id);
+    navTimeoutRef.current = window.setTimeout(() => {
+      navigate(choice.to);
+    }, EXIT_TRANSITION_MS);
+  };
+
+  const isExiting = selectedId !== null;
+
+  return (
+    <motion.div
+      animate={
+        isExiting && !prefersReduced
+          ? { opacity: 0, y: -8 }
+          : { opacity: 1, y: 0 }
+      }
+      transition={{ duration: 0.28, ease: MOTION_EASE.ui }}
+      className="relative isolate flex min-h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-canvas px-4 py-8 text-text-primary sm:px-6 sm:py-10 lg:px-10 lg:py-12"
+    >
+      {/* Formes géométriques abstraites en arrière-plan (mouvement très lent et discret) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  x: [0, 18, -10, 0],
+                  y: [0, -14, 12, 0],
+                  rotate: [0, 6, -4, 0],
+                }
+          }
+          transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -left-28 -top-24 h-80 w-80 rounded-full border border-border/70 bg-surface-muted/55 sm:h-[26rem] sm:w-[26rem]"
+        />
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  x: [0, -20, 12, 0],
+                  y: [0, 16, -12, 0],
+                  rotate: [0, -5, 4, 0],
+                }
+          }
+          transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-32 -right-24 h-96 w-96 rounded-full border border-brand-border/50 bg-brand-soft/45 sm:h-[30rem] sm:w-[30rem]"
+        />
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  y: [0, -12, 10, 0],
+                  x: [0, 10, -8, 0],
+                }
+          }
+          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute right-[12%] top-[18%] hidden h-44 w-44 rounded-3xl border border-border/60 bg-surface-muted/40 lg:block"
+        />
+      </div>
+
+      {/* 1. Logo AGED — Masked Reveal 1 200 ms */}
+      <header className="mx-auto flex w-full max-w-4xl justify-center">
+        <div className="overflow-hidden py-1">
+          <motion.div
+            initial={prefersReduced ? false : { y: '110%', opacity: 0.01 }}
+            animate={{ y: '0%', opacity: 1 }}
+            transition={{
+              duration: MOTION_DURATION.section,
+              delay: 0.05,
+              ease: MOTION_EASE.reveal,
+            }}
+          >
+            <BrandLogo compact />
+          </motion.div>
+        </div>
+      </header>
+
+      {/* 2–5. Composition centrale : Titre, « Vous êtes… » et deux grands panneaux */}
+      <main className="mx-auto my-auto flex w-full max-w-4xl flex-col items-center py-10 sm:py-12">
+        <div className="w-full text-center">
           <MaskedTextReveal
             as="h1"
             trigger="mount"
-            delay={0.08}
-            className="text-balance font-serif text-4xl font-medium leading-tight text-text-primary sm:text-5xl"
+            delay={0.18}
+            duration={MOTION_DURATION.heading}
+            className="text-balance font-serif text-4xl font-medium tracking-tight text-text-primary sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12]"
           >
             Bienvenue sur AGED
           </MaskedTextReveal>
-          <MaskedSectionReveal trigger="mount" delay={0.18} y={10}>
-            <p className="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg">
-              Sélectionnez votre profil pour découvrir notre accompagnement scolaire à domicile ou
-              rejoindre directement votre espace personnel.
-            </p>
-          </MaskedSectionReveal>
+
+          <MaskedTextReveal
+            as="p"
+            trigger="mount"
+            delay={0.42}
+            duration={MOTION_DURATION.section}
+            className="mt-4 text-base font-medium tracking-wide text-text-secondary sm:mt-5 sm:text-lg"
+          >
+            Vous êtes…
+          </MaskedTextReveal>
         </div>
 
-        <div className="mt-12 grid w-full gap-6 md:grid-cols-2 lg:gap-8">
-          {/* Panneau 1 : Espace Familles -> Découverte de la plateforme */}
-          <MaskedSectionReveal trigger="mount" delay={0.22} y={14} className="flex min-w-0">
-            <article className="flex w-full min-w-0 flex-col justify-between rounded-xl border border-border bg-surface p-7 transition duration-300 ease-premium hover:-translate-y-0.5 hover:border-brand-border hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9">
-              <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="eyebrow text-brand">Parents &amp; Élèves</span>
-                  <Users className="h-5 w-5 text-brand" strokeWidth={1.75} aria-hidden="true" />
-                </div>
+        {/* Deux grands panneaux interactifs dominants */}
+        <div className="mt-10 grid w-full grid-cols-1 gap-5 sm:mt-12 md:grid-cols-2 md:gap-7 lg:gap-8">
+          {ROLE_CHOICES.map((choice, index) => {
+            const Icon = choice.icon;
+            const panelDelay = PANEL_BASE_DELAY + index * MOTION_STAGGER.lines;
+            const isHovered = hoveredId === choice.id;
+            const isSelected = selectedId === choice.id;
+            const isOtherSelected = selectedId !== null && !isSelected;
 
-                <MaskedTextReveal
-                  as="h2"
-                  trigger="mount"
-                  delay={0.28}
-                  className="mt-5 font-serif text-2xl font-medium text-text-primary sm:text-3xl"
+            return (
+              <motion.div
+                key={choice.id}
+                initial={
+                  prefersReduced
+                    ? false
+                    : { clipPath: 'inset(0% 100% 0% 0%)' }
+                }
+                animate={
+                  prefersReduced
+                    ? undefined
+                    : {
+                        clipPath: 'inset(0% 0% 0% 0%)',
+                        transitionEnd: { clipPath: 'none' },
+                      }
+                }
+                transition={{
+                  duration: PANEL_REVEAL_DURATION,
+                  delay: panelDelay,
+                  ease: MOTION_EASE.reveal,
+                }}
+                className="flex min-w-0"
+              >
+                <motion.button
+                  type="button"
+                  onClick={() => handleSelect(choice)}
+                  onMouseEnter={() => setHoveredId(choice.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  onFocus={() => setHoveredId(choice.id)}
+                  onBlur={() => setHoveredId(null)}
+                  aria-label={choice.ariaLabel}
+                  animate={
+                    prefersReduced
+                      ? undefined
+                      : isSelected
+                        ? { scale: 1.01, y: -2, opacity: 1 }
+                        : isOtherSelected
+                          ? { scale: 0.98, opacity: 0.35 }
+                          : { scale: 1, y: 0, opacity: 1 }
+                  }
+                  transition={{ duration: 0.28, ease: MOTION_EASE.ui }}
+                  className={`aged-focus group relative flex min-h-[240px] w-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border bg-surface p-8 text-left transition-[transform,box-shadow,border-color,background-color] duration-300 ease-premium hover:-translate-y-1 hover:shadow-float motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:min-h-[300px] sm:p-10 lg:min-h-[340px] lg:p-12 ${
+                    isSelected
+                      ? 'border-brand shadow-float'
+                      : 'border-border shadow-card hover:border-brand'
+                  }`}
                 >
-                  Espace Familles
-                </MaskedTextReveal>
-                <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
-                  Découvrez les programmes scolaires AGED, consultez les profils de nos répétiteurs
-                  vérifiés à Abidjan (CV, diplômes et CNI contrôlés) et planifiez un accompagnement
-                  encadré.
-                </p>
+                  {/* Bordure supérieure bleue progressive au survol / focus */}
+                  <motion.span
+                    aria-hidden="true"
+                    initial={false}
+                    animate={{
+                      scaleX: isHovered || isSelected ? 1 : 0,
+                      opacity: isHovered || isSelected ? 1 : 0,
+                    }}
+                    transition={{ duration: 0.32, ease: MOTION_EASE.reveal }}
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left bg-brand"
+                  />
 
-                <ul className="mt-6 space-y-2 rounded-lg bg-surface-muted p-4 text-sm text-text-secondary">
-                  <li className="flex items-center gap-2.5">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                    <span>Recherche par matière, commune et niveau scolaire</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                    <span>Paiements sécurisés centralisés et suivi pédagogique continu</span>
-                  </li>
-                </ul>
-              </div>
+                  {/* Voile discret de fond au survol */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -z-10 bg-surface-muted/45 opacity-0 transition-opacity duration-300 ease-premium group-hover:opacity-100 group-focus-visible:opacity-100"
+                  />
 
-              <div className="mt-8 border-t border-border pt-6">
-                <Link
-                  to="/accueil"
-                  className="aged-focus btn-primary inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm font-medium"
-                >
-                  Découvrir le site AGED
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <p className="mt-3.5 text-center text-xs text-text-muted">
-                  Déjà parent inscrit ?{' '}
-                  <Link
-                    to="/connexion"
-                    className="aged-focus font-medium text-interactive underline decoration-brand-border underline-offset-4 transition-colors hover:text-interactive-hover hover:decoration-interactive"
-                  >
-                    Se connecter à mon espace parent
-                  </Link>
-                </p>
-              </div>
-            </article>
-          </MaskedSectionReveal>
+                  {/* En-tête du panneau : Icône animée */}
+                  <div className="flex items-start justify-between">
+                    <motion.div
+                      initial={
+                        prefersReduced
+                          ? false
+                          : { opacity: 0, scale: 0.88, y: 10 }
+                      }
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      transition={{
+                        duration: MOTION_DURATION.secondary,
+                        delay: panelDelay + 0.32,
+                        ease: MOTION_EASE.reveal,
+                      }}
+                    >
+                      <motion.div
+                        animate={
+                          prefersReduced
+                            ? undefined
+                            : {
+                                scale: isHovered || isSelected ? 1.06 : 1,
+                                y: isHovered || isSelected ? -2 : 0,
+                              }
+                        }
+                        transition={{ duration: 0.3, ease: MOTION_EASE.ui }}
+                        className={`flex h-14 w-14 items-center justify-center rounded-xl border transition-colors duration-300 ease-premium sm:h-16 sm:w-16 ${
+                          isHovered || isSelected
+                            ? 'border-brand-border bg-brand-soft text-brand'
+                            : 'border-border bg-surface-muted text-brand'
+                        }`}
+                      >
+                        <Icon
+                          className="h-7 w-7 sm:h-8 sm:w-8"
+                          strokeWidth={1.65}
+                          aria-hidden="true"
+                        />
+                      </motion.div>
+                    </motion.div>
+                  </div>
 
-          {/* Panneau 2 : Espace Répétiteurs -> Connexion espace personnel */}
-          <MaskedSectionReveal trigger="mount" delay={0.3} y={14} className="flex min-w-0">
-            <article className="flex w-full min-w-0 flex-col justify-between rounded-xl border border-border bg-surface p-7 transition duration-300 ease-premium hover:-translate-y-0.5 hover:border-brand-border hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9">
-              <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="eyebrow text-brand">Corps Enseignant</span>
-                  <GraduationCap className="h-5 w-5 text-brand" strokeWidth={1.75} aria-hidden="true" />
-                </div>
+                  {/* Contenu central : Intitulé + phrase très courte + flèche */}
+                  <div className="mt-10 flex items-end justify-between gap-4 sm:mt-12">
+                    <div className="min-w-0">
+                      <span className="mask-line">
+                        <motion.span
+                          initial={prefersReduced ? false : { y: '108%' }}
+                          animate={{ y: '0%' }}
+                          transition={{
+                            duration: MOTION_DURATION.section,
+                            delay: panelDelay + 0.2,
+                            ease: MOTION_EASE.reveal,
+                          }}
+                          className="block font-serif text-3xl font-medium tracking-tight text-text-primary transition-colors duration-300 group-hover:text-brand sm:text-4xl"
+                        >
+                          {choice.title}
+                        </motion.span>
+                      </span>
 
-                <MaskedTextReveal
-                  as="h2"
-                  trigger="mount"
-                  delay={0.36}
-                  className="mt-5 font-serif text-2xl font-medium text-text-primary sm:text-3xl"
-                >
-                  Espace Répétiteurs
-                </MaskedTextReveal>
-                <p className="mt-3 text-sm leading-relaxed text-text-secondary sm:text-base">
-                  Accédez directement à votre espace personnel enseignant pour suivre vos élèves,
-                  actualiser vos disponibilités, déclarer vos séances effectuées et consulter vos
-                  revenus.
-                </p>
+                      <motion.p
+                        initial={
+                          prefersReduced ? false : { opacity: 0, y: 8 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: MOTION_DURATION.secondary,
+                          delay: panelDelay + 0.38,
+                          ease: MOTION_EASE.reveal,
+                        }}
+                        className="mt-2.5 text-sm text-text-secondary sm:text-base"
+                      >
+                        {choice.subtitle}
+                      </motion.p>
+                    </div>
 
-                <ul className="mt-6 space-y-2 rounded-lg bg-surface-muted p-4 text-sm text-text-secondary">
-                  <li className="flex items-center gap-2.5">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                    <span>Gestion du planning, des élèves et des séances réalisées</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                    <span>Versements ponctuels garantis par AGED via Mobile Money</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="mt-8 border-t border-border pt-6">
-                <Link
-                  to="/connexion?role=repetiteur"
-                  className="aged-focus btn-secondary inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3.5 text-sm font-medium"
-                >
-                  Connexion Espace Répétiteur
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <p className="mt-3.5 text-center text-xs text-text-muted">
-                  Nouveau répétiteur ?{' '}
-                  <Link
-                    to="/inscription?role=repetiteur"
-                    className="aged-focus font-medium text-interactive underline decoration-brand-border underline-offset-4 transition-colors hover:text-interactive-hover hover:decoration-interactive"
-                  >
-                    Déposer une candidature
-                  </Link>
-                </p>
-              </div>
-            </article>
-          </MaskedSectionReveal>
+                    <motion.span
+                      aria-hidden="true"
+                      animate={
+                        prefersReduced
+                          ? undefined
+                          : { x: isHovered || isSelected ? 5 : 0 }
+                      }
+                      transition={{ duration: 0.28, ease: MOTION_EASE.ui }}
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ease-premium ${
+                        isHovered || isSelected
+                          ? 'border-brand bg-brand text-white'
+                          : 'border-border bg-canvas text-brand'
+                      }`}
+                    >
+                      <ArrowRight className="h-5 w-5" strokeWidth={1.85} />
+                    </motion.span>
+                  </div>
+                </motion.button>
+              </motion.div>
+            );
+          })}
         </div>
       </main>
 
-      {/* Pied de page discret */}
-      <MaskedSectionReveal trigger="mount" delay={0.38} y={0}>
-        <footer className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-text-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} AGED — Excellence Académique à Domicile · Côte d’Ivoire</p>
-          <p className="font-medium text-brand">Wave · Orange Money · MTN MoMo</p>
-        </footer>
-      </MaskedSectionReveal>
-    </div>
+      {/* 6. Phrase finale discrète — Apparition finale en Masked Reveal */}
+      <footer className="mx-auto flex w-full max-w-4xl justify-center pt-4">
+        <MaskedTextReveal
+          as="p"
+          trigger="mount"
+          delay={1.08}
+          duration={MOTION_DURATION.section}
+          className="text-center text-xs font-medium tracking-wide text-text-muted sm:text-sm"
+        >
+          Une plateforme. Deux espaces.
+        </MaskedTextReveal>
+      </footer>
+    </motion.div>
   );
 };
