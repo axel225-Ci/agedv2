@@ -12,6 +12,8 @@ interface TutorCardProps {
   /** Active le Masked Reveal horizontal sur le portrait (réservé aux cartes phares). */
   maskedPhoto?: boolean;
   photoDelay?: number;
+  /** Affiche le tarif horaire dans le pied de carte (par défaut true). */
+  showRate?: boolean;
 }
 
 export const TutorCard: React.FC<TutorCardProps> = ({
@@ -19,6 +21,7 @@ export const TutorCard: React.FC<TutorCardProps> = ({
   onBook,
   maskedPhoto = false,
   photoDelay = 0,
+  showRate = true,
 }) => {
   const isVerified = tutor.validationStatus === 'validated';
 
@@ -92,17 +95,23 @@ export const TutorCard: React.FC<TutorCardProps> = ({
         {tutor.gradeLevels.slice(0, 3).join(' / ')}
       </p>
 
-      {/* Pied : tarif + actions */}
-      <div className="mt-auto flex flex-col gap-3 p-5 pt-5 sm:flex-row sm:items-end sm:justify-between sm:p-6 sm:pt-5">
-        <div className="shrink-0">
-          <p className="text-xs text-text-muted">Tarif horaire</p>
-          <p className="mt-0.5 whitespace-nowrap text-base font-semibold text-text-primary tabular-nums">
-            {formatFCFA(tutor.hourlyRate)}
-            <span className="text-xs font-normal text-text-muted"> /h</span>
-          </p>
-        </div>
+      {/* Pied : tarif (optionnel) + actions */}
+      <div
+        className={`mt-auto flex flex-col gap-3 p-5 pt-5 sm:p-6 sm:pt-5 ${
+          showRate ? 'sm:flex-row sm:items-end sm:justify-between' : ''
+        }`}
+      >
+        {showRate && (
+          <div className="shrink-0">
+            <p className="text-xs text-text-muted">Tarif horaire</p>
+            <p className="mt-0.5 whitespace-nowrap text-base font-semibold text-text-primary tabular-nums">
+              {formatFCFA(tutor.hourlyRate)}
+              <span className="text-xs font-normal text-text-muted"> /h</span>
+            </p>
+          </div>
+        )}
 
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+        <div className={showRate ? 'grid grid-cols-2 gap-2 sm:flex sm:shrink-0' : 'grid w-full grid-cols-2 gap-2.5'}>
           <Link
             to={`/repetiteurs/${tutor.id}`}
             className="aged-focus btn-secondary inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium"

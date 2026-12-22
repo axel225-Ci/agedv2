@@ -183,17 +183,13 @@ export const HomePage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pt-20">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="min-w-0 lg:col-span-6">
-              <MaskedSectionReveal trigger="mount" y={8}>
-                <p className="eyebrow text-brand">Excellence Académique à Domicile</p>
-              </MaskedSectionReveal>
-
               <MaskedTextReveal
                 as="h1"
                 id="hero-title"
                 trigger="mount"
                 delay={0.06}
                 lines={['L’excellence académique', 'à domicile, encadrée', 'de bout en bout.']}
-                className="mt-5 font-serif text-4xl font-medium leading-tight text-text-primary sm:text-5xl xl:text-6xl"
+                className="font-serif text-4xl font-medium leading-tight text-text-primary sm:text-5xl xl:text-6xl"
               />
 
               <MaskedSectionReveal trigger="mount" delay={0.26} y={10}>
@@ -212,10 +208,9 @@ export const HomePage: React.FC = () => {
               >
                 <Link
                   to="/repetiteurs"
-                  className="aged-focus btn-primary inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-3.5 text-sm font-medium"
+                  className="aged-focus btn-primary inline-flex items-center justify-center whitespace-nowrap rounded-lg px-6 py-3.5 text-sm font-medium"
                 >
                   Trouver un répétiteur
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/choisir-profil"
@@ -424,6 +419,7 @@ export const HomePage: React.FC = () => {
                   onBook={(t) => setBookingTutor(t)}
                   maskedPhoto
                   photoDelay={0.08 + idx * 0.09}
+                  showRate={false}
                 />
               </StaggerItem>
             ))}
@@ -473,10 +469,9 @@ export const HomePage: React.FC = () => {
                   {svc.title}
                 </h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-text-secondary">{svc.summary}</p>
-                <p className="mt-6 text-sm font-semibold text-text-primary tabular-nums">{svc.rate}</p>
                 <Link
                   to="/services"
-                  className="aged-focus mt-3 inline-flex w-fit items-center gap-1 rounded-sm text-sm font-medium text-interactive-hover transition-colors hover:text-interactive hover:underline underline-offset-4"
+                  className="aged-focus mt-6 inline-flex w-fit items-center gap-1 rounded-sm text-sm font-medium text-interactive-hover transition-colors hover:text-interactive hover:underline underline-offset-4"
                 >
                   En savoir plus
                   <span className="sr-only"> sur {svc.title}</span>
@@ -497,7 +492,7 @@ export const HomePage: React.FC = () => {
             {testimonials.slice(0, 3).map((item) => (
               <StaggerItem key={item.id} className="min-w-0 md:px-8 md:first:pl-0 md:last:pr-0">
                 <figure className="flex h-full flex-col">
-                  <p className="border-l-2 border-brand pl-3 text-sm font-semibold text-text-primary">
+                  <p className="text-sm font-semibold text-text-primary">
                     {item.studentOutcome}
                   </p>
                   <blockquote className="mt-6 flex-1 font-serif text-lg leading-relaxed text-text-primary">
@@ -598,7 +593,6 @@ export const HomePage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MaskedSectionReveal>
             <div className="relative grid gap-10 overflow-hidden rounded-xl border border-border bg-surface-muted p-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14">
-              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-brand" />
               <div className="lg:col-span-7">
                 <p className="eyebrow text-interactive-hover">Conseil pédagogique</p>
                 <MaskedTextReveal
