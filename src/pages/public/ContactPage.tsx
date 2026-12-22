@@ -26,11 +26,10 @@ export const ContactPage: React.FC = () => {
     <div className="bg-surface-muted py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold text-interactive">Contact & Médiation</p>
           <MaskedTextReveal
             as="h1"
             trigger="mount"
-            className="mt-2 font-['Poppins'] text-3xl font-extrabold text-text-primary sm:text-4xl"
+            className="text-balance font-serif text-3xl font-medium leading-tight text-text-primary sm:text-4xl lg:text-5xl"
           >
             Échangez directement avec l’équipe AGED à Abidjan
           </MaskedTextReveal>
