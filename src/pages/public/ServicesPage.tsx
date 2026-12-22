@@ -9,11 +9,10 @@ export const ServicesPage: React.FC = () => {
     <div className="bg-surface-muted py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold text-interactive">Nos services pédagogiques</p>
           <MaskedTextReveal
             as="h1"
             trigger="mount"
-            className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-text-primary sm:text-4xl"
+            className="text-balance font-serif text-3xl font-medium leading-tight text-text-primary sm:text-4xl lg:text-5xl"
           >
             Un accompagnement sur-mesure du CP1 jusqu’aux examens nationaux
           </MaskedTextReveal>
@@ -30,9 +29,8 @@ export const ServicesPage: React.FC = () => {
               className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 transition-all hover:border-interactive/35 hover:shadow-md"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-text-muted">
+                <div className="flex items-center text-xs text-text-muted">
                   <span className="font-semibold text-interactive">{service.level}</span>
-                  <span className="font-medium text-text-secondary tabular-nums">{service.rate}</span>
                 </div>
                 <h2 className="mt-3 font-['Poppins'] text-lg font-bold text-text-primary">
                   {service.title}
