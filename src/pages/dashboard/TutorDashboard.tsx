@@ -142,7 +142,7 @@ export const TutorDashboard: React.FC = () => {
               <Avatar src={tutor.avatarUrl} name={tutor.name} size="lg" />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-['Poppins'] text-xl sm:text-2xl font-bold text-[#0F2A5F] break-words">
+                  <h2 className="font-['Poppins'] text-xl sm:text-2xl font-bold text-text-primary break-words">
                     Bonjour M. Kouassi
                   </h2>
                   <StatusBadge
@@ -162,7 +162,7 @@ export const TutorDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('cours')}
-              className="w-full sm:w-auto rounded-xl bg-[#0052CC] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6] whitespace-nowrap"
+              className="w-full sm:w-auto rounded-xl bg-interactive px-4 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover whitespace-nowrap"
             >
               Déclarer une séance
             </button>
@@ -189,7 +189,7 @@ export const TutorDashboard: React.FC = () => {
             ].map((kpi) => (
               <div key={kpi.label} className="rounded-2xl border border-slate-200 bg-white p-5">
                 <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
-                <p className="mt-2 font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] tabular-nums">
+                <p className="mt-2 font-['Poppins'] text-2xl font-extrabold text-text-primary tabular-nums">
                   {kpi.value}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">{kpi.sub}</p>
@@ -199,7 +199,7 @@ export const TutorDashboard: React.FC = () => {
 
           {/* Pending Requests */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h3 className="text-base font-bold text-[#0F2A5F]">
+            <h3 className="text-base font-bold text-text-primary">
               Demandes de cours en attente ({pendingRequests.length})
             </h3>
             {pendingRequests.length === 0 ? (
@@ -214,8 +214,8 @@ export const TutorDashboard: React.FC = () => {
                     className="flex flex-col justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50/50 p-4 sm:flex-row sm:items-center"
                   >
                     <div>
-                      <p className="text-xs font-mono font-semibold text-[#0052CC]">{req.reference}</p>
-                      <p className="text-sm font-bold text-[#0F2A5F]">
+                      <p className="text-xs font-mono font-semibold text-interactive">{req.reference}</p>
+                      <p className="text-sm font-bold text-text-primary">
                         {req.studentName} ({req.studentLevel}) — {req.subject}
                       </p>
                       <p className="text-xs text-slate-600">
@@ -259,7 +259,7 @@ export const TutorDashboard: React.FC = () => {
       {/* STUDENTS & SESSIONS */}
       {activeTab === 'cours' && (
         <div className="space-y-4">
-          <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+          <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
             Mes élèves suivis & actions de séance ({myBookings.length})
           </h2>
 
@@ -270,7 +270,7 @@ export const TutorDashboard: React.FC = () => {
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#0052CC]">{b.reference}</span>
+                  <span className="font-mono text-xs font-semibold text-interactive">{b.reference}</span>
                   <StatusBadge
                     label={
                       b.status === 'active'
@@ -292,13 +292,13 @@ export const TutorDashboard: React.FC = () => {
                     }
                   />
                 </div>
-                <p className="text-base font-bold text-[#0F2A5F]">
+                <p className="text-base font-bold text-text-primary">
                   {b.studentName} ({b.studentLevel}) — {b.subject}
                 </p>
                 <p className="text-xs text-slate-600">
                   Famille : {b.parentName} · {b.commune} · {b.frequency}
                 </p>
-                <p className="text-xs font-semibold text-[#0F2A5F] tabular-nums">
+                <p className="text-xs font-semibold text-text-primary tabular-nums">
                   Avancement : {b.completedSessions} / {b.sessionsCount} séances effectuées ({b.completedSessions * b.hoursPerSession}h)
                 </p>
               </div>
@@ -329,7 +329,7 @@ export const TutorDashboard: React.FC = () => {
                       type="button"
                       disabled={b.completedSessions >= b.sessionsCount}
                       onClick={() => declareSessionCompleted(b.id, tutor.name)}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#0052CC] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0042A6] disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-interactive px-3.5 py-2 text-xs font-semibold text-white hover:bg-interactive-hover disabled:opacity-40"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Déclarer un cours effectué
@@ -350,7 +350,7 @@ export const TutorDashboard: React.FC = () => {
 
           {absenceBookingId !== null && (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2A5F]/60 p-4"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-text-primary/45 p-4"
               role="dialog"
               aria-modal="true"
             >
@@ -368,7 +368,7 @@ export const TutorDashboard: React.FC = () => {
                 }}
                 className="w-full max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl"
               >
-                <h3 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+                <h3 className="font-['Poppins'] text-lg font-bold text-text-primary">
                   Signaler une absence à AGED
                 </h3>
                 <div>
@@ -402,7 +402,7 @@ export const TutorDashboard: React.FC = () => {
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-[#FF9800] px-4 py-2 text-xs font-semibold text-white hover:bg-[#F57C00]"
+                    className="rounded-lg bg-interactive px-4 py-2 text-xs font-semibold text-white hover:bg-interactive-hover"
                   >
                     Notifier AGED
                   </button>
@@ -417,16 +417,16 @@ export const TutorDashboard: React.FC = () => {
       {activeTab === 'disponibilites' && (
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7">
-            <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+            <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
               Mes créneaux hebdomadaires ({tutor.availabilities.length})
             </h2>
             {tutor.availabilities.map((slot) => (
               <div
                 key={slot.id}
-                className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm"
+                className="flex items-center justify-between rounded-xl border border-slate-200 bg-surface-muted px-4 py-3 text-sm"
               >
                 <div>
-                  <p className="font-semibold text-[#0F2A5F]">{slot.day}</p>
+                  <p className="font-semibold text-text-primary">{slot.day}</p>
                   <p className="text-xs text-slate-500 tabular-nums">
                     De {slot.startTime} à {slot.endTime}
                   </p>
@@ -454,7 +454,7 @@ export const TutorDashboard: React.FC = () => {
             }}
             className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5"
           >
-            <h3 className="font-['Poppins'] text-base font-bold text-[#0F2A5F]">
+            <h3 className="font-['Poppins'] text-base font-bold text-text-primary">
               Ajouter un créneau
             </h3>
             <div>
@@ -491,7 +491,7 @@ export const TutorDashboard: React.FC = () => {
             </div>
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-interactive px-4 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
             >
               <Plus className="h-4 w-4" />
               Ajouter cette disponibilité
@@ -503,7 +503,7 @@ export const TutorDashboard: React.FC = () => {
       {/* PAYOUTS / REVENUES */}
       {activeTab === 'revenus' && (
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+          <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
             Historique de mes revenus versés par AGED
           </h2>
           <p className="mt-1 text-xs text-slate-500">
@@ -526,7 +526,7 @@ export const TutorDashboard: React.FC = () => {
                 {myPayouts.map((p) => (
                   <tr key={p.id}>
                     <td className="py-3.5 pr-4">
-                      <p className="font-semibold text-[#0F2A5F]">{p.period}</p>
+                      <p className="font-semibold text-text-primary">{p.period}</p>
                       <p className="font-mono text-xs text-slate-500">{p.reference} · {p.paidAt}</p>
                     </td>
                     <td className="py-3.5 pr-4 text-right">
@@ -566,7 +566,7 @@ export const TutorDashboard: React.FC = () => {
                               'Fiche récapitulative émise par la direction financière AGED Côte d’Ivoire.',
                           })
                         }
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-[#0052CC] hover:bg-blue-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-interactive hover:bg-brand-soft"
                       >
                         <FileText className="h-3.5 w-3.5" />
                         PDF
@@ -583,15 +583,15 @@ export const TutorDashboard: React.FC = () => {
       {/* MESSAGING */}
       {activeTab === 'messagerie' && (
         <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-          <div className="border-b border-slate-200 bg-blue-50/70 px-6 py-4">
-            <p className="text-sm font-bold text-[#0F2A5F]">
+          <div className="border-b border-slate-200 bg-brand-soft/70 px-6 py-4">
+            <p className="text-sm font-bold text-text-primary">
               Messagerie officielle : Coordination AGED ↔ Répétiteur
             </p>
             <p className="mt-1 text-xs text-slate-600">
               Échangez avec la coordination AGED pour vos plannings, reports de séances et paiements.
             </p>
           </div>
-          <div className="max-h-[420px] space-y-3 overflow-y-auto p-6 bg-[#F8FAFC]">
+          <div className="max-h-[420px] space-y-3 overflow-y-auto p-6 bg-surface-muted">
             {myMessages.map((m) => {
               const isMe = m.senderRole === 'repetiteur';
               return (
@@ -599,11 +599,11 @@ export const TutorDashboard: React.FC = () => {
                   <div
                     className={`max-w-lg rounded-2xl px-4 py-3 text-sm ${
                       isMe
-                        ? 'bg-[#0F2A5F] text-white'
-                        : 'border border-slate-200 bg-white text-[#111C2D]'
+                        ? 'bg-interactive text-white'
+                        : 'border border-slate-200 bg-white text-text-primary'
                     }`}
                   >
-                    <p className={`text-[11px] font-semibold ${isMe ? 'text-blue-200' : 'text-[#0052CC]'}`}>
+                    <p className={`text-[11px] font-semibold ${isMe ? 'text-blue-200' : 'text-interactive'}`}>
                       {m.senderName} · {m.createdAt}
                     </p>
                     <p className="mt-1 leading-relaxed">{m.content}</p>
@@ -622,7 +622,7 @@ export const TutorDashboard: React.FC = () => {
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+              className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
             >
               <Send className="h-4 w-4" />
               Envoyer
@@ -638,7 +638,7 @@ export const TutorDashboard: React.FC = () => {
             onSubmit={handleSaveProfile}
             className="min-w-0 space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 lg:col-span-8"
           >
-            <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+            <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
               Modifier mon profil pédagogique
             </h2>
 
@@ -721,7 +721,7 @@ export const TutorDashboard: React.FC = () => {
                     }
                     className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
                       selectedSubjects.includes(sub)
-                        ? 'border-[#0052CC] bg-[#0052CC] text-white'
+                        ? 'border-interactive bg-interactive text-white'
                         : 'border-slate-200 bg-white text-slate-600'
                     }`}
                   >
@@ -745,7 +745,7 @@ export const TutorDashboard: React.FC = () => {
                     }
                     className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
                       selectedLevels.includes(lvl)
-                        ? 'border-[#0F2A5F] bg-[#0F2A5F] text-white'
+                        ? 'border-interactive bg-interactive text-white'
                         : 'border-slate-200 bg-white text-slate-600'
                     }`}
                   >
@@ -767,22 +767,22 @@ export const TutorDashboard: React.FC = () => {
 
             <button
               type="submit"
-              className="rounded-xl bg-[#0052CC] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+              className="rounded-xl bg-interactive px-6 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
             >
               Enregistrer mon profil
             </button>
           </form>
 
           <div className="min-w-0 h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 lg:col-span-4">
-            <h3 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-[#0F2A5F]">
+            <h3 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-text-primary">
               <ShieldCheck className="h-5 w-5 text-[#16A34A]" />
               Pièces justificatives (CV, Diplômes, CNI)
             </h3>
             <div className="space-y-3">
               {tutor.documents.map((doc) => (
-                <div key={doc.type} className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 text-xs">
+                <div key={doc.type} className="rounded-xl border border-slate-200 bg-surface-muted p-3.5 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#0F2A5F]">{doc.type}</span>
+                    <span className="font-bold text-text-primary">{doc.type}</span>
                     <StatusBadge
                       label={doc.verified ? 'Vérifié' : 'En attente'}
                       variant={doc.verified ? 'success' : 'warning'}

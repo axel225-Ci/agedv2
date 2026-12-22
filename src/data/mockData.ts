@@ -1107,8 +1107,8 @@ export const INITIAL_ACTIVITY_LOGS: ActivityLog[] = [
 export const INITIAL_SITE_SETTINGS: SiteSettings = {
   siteName: 'AGED — Excellence Académique à Domicile',
   tagline: 'La référence du soutien scolaire encadré et sécurisé en Côte d’Ivoire',
-  primaryColor: '#0052CC',
-  secondaryColor: '#FF9800',
+  primaryColor: '#0070E0',
+  secondaryColor: '#EEF1F5',
   supportPhone: '+225 27 22 44 80 10',
   whatsappNumber: '+225 07 08 44 80 10',
   supportEmail: 'contact@aged-ci.org',

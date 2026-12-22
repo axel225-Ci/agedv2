@@ -90,19 +90,19 @@ export const TutorsPage: React.FC = () => {
   const resetFilters = () => setFilters(DEFAULT_FILTERS);
 
   return (
-    <div className="bg-[#F8FAFC] py-10 sm:py-12">
+    <div className="bg-surface-muted py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header & Search */}
         <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-6 lg:flex-row lg:items-end">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0052CC]">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-interactive">
               <ShieldCheck className="h-4 w-4" />
               Catalogue des répétiteurs certifiés AGED
             </p>
             <MaskedTextReveal
               as="h1"
               trigger="mount"
-              className="mt-1 font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] sm:text-3xl"
+              className="mt-1 font-['Poppins'] text-2xl font-extrabold text-text-primary sm:text-3xl"
             >
               Trouver un répétiteur qualifié à Abidjan
             </MaskedTextReveal>
@@ -123,7 +123,7 @@ export const TutorsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F2A5F] lg:hidden"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-text-primary lg:hidden"
             >
               <SlidersHorizontal className="h-4 w-4" />
               Filtres
@@ -139,11 +139,11 @@ export const TutorsPage: React.FC = () => {
           >
             <div className="sticky top-24 space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h2 className="text-sm font-bold text-[#0F2A5F]">Affiner la recherche</h2>
+                <h2 className="text-sm font-bold text-text-primary">Affiner la recherche</h2>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052CC] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-interactive hover:underline"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Réinitialiser
@@ -259,7 +259,7 @@ export const TutorsPage: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-700">Tarif horaire max</span>
-                  <span className="font-bold text-[#0052CC] tabular-nums">
+                  <span className="font-bold text-interactive tabular-nums">
                     {formatFCFA(filters.maxRate)}
                   </span>
                 </div>
@@ -270,7 +270,7 @@ export const TutorsPage: React.FC = () => {
                   step={500}
                   value={filters.maxRate}
                   onChange={(e) => setFilters((f) => ({ ...f, maxRate: Number(e.target.value) }))}
-                  className="mt-2 w-full accent-[#0052CC]"
+                  className="mt-2 w-full accent-interactive"
                 />
               </div>
 
@@ -311,7 +311,7 @@ export const TutorsPage: React.FC = () => {
           <div className="min-w-0 lg:col-span-9">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-slate-600 tabular-nums">
-                <strong className="text-[#0F2A5F]">{filteredTutors.length}</strong> répétiteur
+                <strong className="text-text-primary">{filteredTutors.length}</strong> répétiteur
                 {filteredTutors.length > 1 ? 's' : ''} vérifié
                 {filteredTutors.length > 1 ? 's' : ''} disponible
                 {filteredTutors.length > 1 ? 's' : ''}
@@ -323,7 +323,7 @@ export const TutorsPage: React.FC = () => {
                   id="sort-tutors"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as 'rating' | 'rate_asc' | 'experience')}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-[#0F2A5F]"
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-text-primary"
                 >
                   <option value="rating">Meilleure note</option>
                   <option value="rate_asc">Tarif croissant</option>
@@ -334,7 +334,7 @@ export const TutorsPage: React.FC = () => {
 
             {filteredTutors.length === 0 ? (
               <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
-                <h2 className="text-base font-bold text-[#0F2A5F]">
+                <h2 className="text-base font-bold text-text-primary">
                   Aucun répétiteur ne correspond exactement à ces critères
                 </h2>
                 <p className="mt-2 text-sm text-slate-600">
@@ -343,7 +343,7 @@ export const TutorsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-5 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+                  className="mt-5 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
                 >
                   Afficher tous les répétiteurs vérifiés
                 </button>

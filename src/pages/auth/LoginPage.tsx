@@ -74,11 +74,11 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC] py-12 sm:py-16">
+    <div className="bg-canvas py-12 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Login Form Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 sm:p-8 lg:col-span-7">
+          <div className="rounded-xl border border-border bg-surface p-7 sm:p-8 lg:col-span-7">
             {forgotMode ? (
               <div>
                 <button
@@ -87,14 +87,14 @@ export const LoginPage: React.FC = () => {
                     setForgotMode(false);
                     setForgotSent(false);
                   }}
-                  className="text-xs font-semibold text-[#0052CC] hover:underline"
+                  className="aged-focus rounded-sm text-xs font-semibold text-interactive hover:underline"
                 >
                   ← Retour à la connexion
                 </button>
-                <h1 className="mt-4 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
+                <h1 className="mt-4 font-serif text-2xl font-medium text-text-primary sm:text-3xl">
                   Réinitialisation du mot de passe
                 </h1>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-text-secondary">
                   Indiquez votre adresse email ou numéro de téléphone ivoirien pour recevoir un lien
                   ou code SMS sécurisé.
                 </p>
@@ -137,7 +137,7 @@ export const LoginPage: React.FC = () => {
                     </div>
                     <button
                       type="submit"
-                      className="w-full rounded-xl bg-[#0052CC] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0042A6]"
+                      className="w-full rounded-xl bg-interactive px-4 py-3 text-sm font-semibold text-white hover:bg-interactive-hover"
                     >
                       Envoyer le code de réinitialisation
                     </button>
@@ -148,35 +148,35 @@ export const LoginPage: React.FC = () => {
               <div>
                 <p
                   className={`text-xs font-semibold ${
-                    isTeacherMode ? 'text-[#F57C00]' : 'text-[#0052CC]'
+                    isTeacherMode ? 'text-interactive' : 'text-interactive'
                   }`}
                 >
                   {isTeacherMode ? 'Espace Enseignant / Répétiteur AGED' : 'Espace membre AGED'}
                 </p>
-                <h1 className="mt-1 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
+                <h1 className="mt-1 font-serif text-2xl font-medium text-text-primary sm:text-3xl">
                   {isTeacherMode
                     ? 'Connexion à votre espace Enseignant'
                     : 'Connexion à votre compte'}
                 </h1>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-text-secondary">
                   {isTeacherMode
                     ? 'Accédez à vos élèves, votre planning, vos séances déclarées et vos revenus.'
                     : 'Accédez à votre suivi pédagogique, vos plannings et vos paiements sécurisés.'}
                 </p>
 
                 {error && (
-                  <div className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  <div className="mt-4 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
                     {error}
                   </div>
                 )}
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                   <div>
-                    <label htmlFor="login-id" className="block text-xs font-semibold text-slate-700">
+                    <label htmlFor="login-id" className="block text-xs font-semibold text-text-secondary">
                       Adresse email ou téléphone (+225)
                     </label>
                     <div className="relative mt-1.5">
-                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
                       <input
                         id="login-id"
                         type="text"
@@ -187,33 +187,33 @@ export const LoginPage: React.FC = () => {
                             ? 'ex: kouassi.yao@aged-ci.example ou +225 07...'
                             : 'ex: aminata.ouattara@aged-ci.example ou +225 07...'
                         }
-                        className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm"
+                        className="field-control w-full rounded-lg py-2.5 pl-10 pr-3.5 text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between">
-                      <label htmlFor="login-pw" className="block text-xs font-semibold text-slate-700">
+                      <label htmlFor="login-pw" className="block text-xs font-semibold text-text-secondary">
                         Mot de passe
                       </label>
                       <button
                         type="button"
                         onClick={() => setForgotMode(true)}
-                        className="text-xs font-semibold text-[#0052CC] hover:underline"
+                        className="aged-focus rounded-sm text-xs font-semibold text-interactive hover:underline"
                       >
                         Mot de passe oublié ?
                       </button>
                     </div>
                     <div className="relative mt-1.5">
-                      <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
                       <input
                         id="login-pw"
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Votre mot de passe"
-                        className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3.5 text-sm"
+                        className="field-control w-full rounded-lg py-2.5 pl-10 pr-3.5 text-sm"
                       />
                     </div>
                   </div>
@@ -221,7 +221,7 @@ export const LoginPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0042A6] disabled:opacity-60 transition-colors"
+                    className="aged-focus btn-primary inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium"
                   >
                     {submitting ? 'Connexion en cours...' : 'Se connecter'}
                     <ArrowRight className="h-4 w-4" />
@@ -234,7 +234,7 @@ export const LoginPage: React.FC = () => {
                       Pas encore inscrit comme répétiteur ?{' '}
                       <Link
                         to="/inscription?role=repetiteur"
-                        className="font-semibold text-[#F57C00] hover:underline"
+                        className="font-semibold text-interactive hover:underline"
                       >
                         Déposer ma candidature enseignant
                       </Link>
@@ -242,7 +242,7 @@ export const LoginPage: React.FC = () => {
                   ) : (
                     <>
                       Nouveau sur AGED ?{' '}
-                      <Link to="/inscription" className="font-semibold text-[#0052CC] hover:underline">
+                      <Link to="/inscription" className="font-semibold text-interactive hover:underline">
                         Créer un compte parent ou répétiteur
                       </Link>
                     </>
@@ -253,16 +253,16 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {/* Quick Demo Switcher Panel */}
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#0F2A5F] p-7 text-white lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-xl border border-border bg-surface-muted p-7 text-text-primary lg:col-span-5">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#FF9800]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-interactive-hover">
                 <ShieldCheck className="h-4 w-4" />
                 Accès Démo Rapide (3 tableaux de bord)
               </div>
-              <h2 className="mt-2 font-['Poppins'] text-xl font-bold">
+              <h2 className="mt-2 font-serif text-2xl font-medium text-text-primary">
                 Testez immédiatement chaque espace AGED
               </h2>
-              <p className="mt-2 text-xs leading-relaxed text-blue-100/80">
+              <p className="mt-2 text-xs leading-relaxed text-text-secondary">
                 Cliquez sur un profil ci-dessous pour explorer toutes les fonctionnalités en mode
                 démo interactif (prêt pour connexion au backend Laravel + Sanctum).
               </p>
@@ -271,61 +271,61 @@ export const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleDemoAccess('parent')}
-                  className="flex w-full items-center justify-between rounded-xl border border-white/15 bg-white/10 p-4 text-left hover:bg-white/15 transition-colors"
+                  className="aged-focus flex w-full items-center justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-brand-border hover:bg-interactive-soft/40"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0052CC] text-white shrink-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
                       <UserCheck className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold">Espace Parent</p>
-                      <p className="text-xs text-blue-200">Mme Aminata Ouattara · Cocody</p>
+                      <p className="text-sm font-semibold text-text-primary">Espace Parent</p>
+                      <p className="text-xs text-text-muted">Mme Aminata Ouattara · Cocody</p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-blue-200" />
+                  <ArrowRight className="h-4 w-4 text-interactive" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleDemoAccess('repetiteur')}
-                  className={`flex w-full items-center justify-between rounded-xl border p-4 text-left transition-colors ${
+                  className={`aged-focus flex w-full items-center justify-between rounded-xl border bg-surface p-4 text-left transition-colors ${
                     isTeacherMode
-                      ? 'border-[#FF9800] bg-white/15 ring-2 ring-[#FF9800]/60'
-                      : 'border-white/15 bg-white/10 hover:bg-white/15'
+                      ? 'border-interactive ring-2 ring-focus-ring/25'
+                      : 'border-border hover:border-brand-border hover:bg-interactive-soft/40'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FF9800] text-white shrink-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
                       <GraduationCap className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold">Espace Répétiteur</p>
-                      <p className="text-xs text-blue-200">M. Kouassi Yao Patrick · Maths/PC</p>
+                      <p className="text-sm font-semibold text-text-primary">Espace Répétiteur</p>
+                      <p className="text-xs text-text-muted">M. Kouassi Yao Patrick · Maths/PC</p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-blue-200" />
+                  <ArrowRight className="h-4 w-4 text-interactive" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleDemoAccess('admin')}
-                  className="flex w-full items-center justify-between rounded-xl border border-white/15 bg-white/10 p-4 text-left hover:bg-white/15 transition-colors"
+                  className="aged-focus flex w-full items-center justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-brand-border hover:bg-interactive-soft/40"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#16A34A] text-white shrink-0">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
                       <Settings2 className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold">Espace Administrateur AGED</p>
-                      <p className="text-xs text-blue-200">Validation, paiements, logs & réglages</p>
+                      <p className="text-sm font-semibold text-text-primary">Espace Administrateur AGED</p>
+                      <p className="text-xs text-text-muted">Validation, paiements, logs &amp; réglages</p>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-blue-200" />
+                  <ArrowRight className="h-4 w-4 text-interactive" />
                 </button>
               </div>
             </div>
 
-            <p className="mt-6 border-t border-white/10 pt-4 text-[11px] text-blue-200/75">
+            <p className="mt-6 border-t border-border pt-4 text-[11px] text-text-muted">
               Sécurité : authentification par jeton Bearer Sanctum, vérification email/SMS et
               journalisation complète des connexions.
             </p>
@@ -336,21 +336,21 @@ export const LoginPage: React.FC = () => {
       {/* Simulated Email/Phone Verification Modal */}
       {otpModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2A5F]/60 p-4"
+          className="aged-overlay-in fixed inset-0 z-50 flex items-center justify-center bg-text-primary/45 p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleVerifyOtp}
-            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="aged-dialog-in w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-float"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#0052CC]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-soft text-brand">
               <KeyRound className="h-5 w-5" />
             </div>
-            <h2 className="mt-4 font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+            <h2 className="mt-4 font-serif text-xl font-medium text-text-primary">
               Vérification sécurisée (Email / SMS)
             </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+            <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
               Un code à 6 chiffres a été envoyé à <strong>{identifier}</strong>. En mode démo,
               saisissez n’importe quel code (ex: <strong>482910</strong>).
             </p>
@@ -359,19 +359,19 @@ export const LoginPage: React.FC = () => {
               value={otpCode}
               onChange={(e) => setOtpCode(e.target.value)}
               placeholder="482910"
-              className="mt-4 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-center font-mono text-lg tracking-widest"
+              className="field-control mt-4 w-full rounded-lg px-4 py-2.5 text-center font-mono text-lg tracking-widest"
             />
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setOtpModalOpen(false)}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600"
+                className="aged-focus btn-secondary rounded-lg px-4 py-2 text-xs font-semibold"
               >
                 Annuler
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#0052CC] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0042A6]"
+                className="aged-focus btn-primary rounded-lg px-4 py-2 text-xs font-semibold"
               >
                 Valider et accéder
               </button>

@@ -11,7 +11,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ inverted = false, compact 
   return (
     <span className="inline-flex shrink-0 select-none items-center gap-2.5 whitespace-nowrap">
       {inverted ? (
-        <span className="inline-flex shrink-0 items-center justify-center rounded-md bg-white px-1.5 py-1">
+        <span className="inline-flex shrink-0 items-center justify-center rounded-md bg-surface px-1.5 py-1">
           <img src={agedLogo} alt="" aria-hidden="true" className="h-8 w-auto object-contain" />
         </span>
       ) : (
@@ -24,14 +24,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ inverted = false, compact 
       )}
       <span className="flex flex-col leading-none">
         <span
-          className={`text-lg font-semibold tracking-wide ${inverted ? 'text-white' : 'text-navy'}`}
+          className={`text-lg font-semibold tracking-wide ${inverted ? 'text-white' : 'text-text-primary'}`}
         >
           AGED
         </span>
         {!compact && (
           <span
             className={`mt-1 text-xs font-medium tracking-wide ${
-              inverted ? 'text-white/70' : 'text-ink-soft'
+              inverted ? 'text-white/75' : 'text-text-secondary'
             }`}
           >
             Excellence académique à domicile

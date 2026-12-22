@@ -18,12 +18,12 @@ export const BlogPage: React.FC = () => {
 
   if (activeArticle) {
     return (
-      <div className="bg-[#F8FAFC] py-12 sm:py-16">
+      <div className="bg-surface-muted py-12 sm:py-16">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => setActiveArticle(null)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0052CC] hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-interactive hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             Retour aux articles du blog
@@ -31,7 +31,7 @@ export const BlogPage: React.FC = () => {
 
           <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-7 sm:p-10">
             <p className="text-xs font-medium text-slate-500">
-              <span className="font-semibold text-[#0052CC]">{activeArticle.category}</span>
+              <span className="font-semibold text-interactive">{activeArticle.category}</span>
               <span className="mx-2">·</span>
               <span>{activeArticle.publishedAt}</span>
               <span className="mx-2">·</span>
@@ -40,17 +40,17 @@ export const BlogPage: React.FC = () => {
             <MaskedTextReveal
               as="h1"
               trigger="mount"
-              className="mt-3 text-balance font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] sm:text-3xl"
+              className="mt-3 text-balance font-['Poppins'] text-2xl font-extrabold text-text-primary sm:text-3xl"
             >
               {activeArticle.title}
             </MaskedTextReveal>
 
             <div className="mt-5 flex items-center gap-3 border-y border-slate-100 py-4 text-xs text-slate-600">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F2A5F] font-semibold text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-interactive font-semibold text-white">
                 <User className="h-4 w-4" />
               </div>
               <div>
-                <p className="font-semibold text-[#0F2A5F]">{activeArticle.author}</p>
+                <p className="font-semibold text-text-primary">{activeArticle.author}</p>
                 <p className="text-slate-500">{activeArticle.authorRole}</p>
               </div>
             </div>
@@ -67,14 +67,14 @@ export const BlogPage: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F8FAFC] py-12 sm:py-16">
+    <div className="bg-surface-muted py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold text-[#0052CC]">Blog & Ressources pédagogiques</p>
+          <p className="text-xs font-semibold text-interactive">Blog & Ressources pédagogiques</p>
           <MaskedTextReveal
             as="h1"
             trigger="mount"
-            className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+            className="mt-2 font-['Poppins'] text-3xl font-extrabold text-text-primary sm:text-4xl"
           >
             Conseils de réussite scolaire &amp; orientation en Côte d’Ivoire
           </MaskedTextReveal>
@@ -92,8 +92,8 @@ export const BlogPage: React.FC = () => {
               onClick={() => setCategory(cat)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 category === cat
-                  ? 'bg-[#0052CC] text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F2A5F]'
+                  ? 'bg-interactive text-white'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-text-primary'
               }`}
             >
               {cat}
@@ -105,11 +105,11 @@ export const BlogPage: React.FC = () => {
           {filtered.map((article) => (
             <article
               key={article.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-[#0052CC]/35 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-interactive/35 hover:shadow-md"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  <span className="font-semibold text-[#0052CC]">{article.category}</span>
+                  <span className="font-semibold text-interactive">{article.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{article.publishedAt}</span>
                   <span aria-hidden="true">·</span>
@@ -119,7 +119,7 @@ export const BlogPage: React.FC = () => {
                   </span>
                 </div>
 
-                <h2 className="mt-3 font-['Poppins'] text-xl font-bold text-[#0F2A5F]">
+                <h2 className="mt-3 font-['Poppins'] text-xl font-bold text-text-primary">
                   {article.title}
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{article.excerpt}</p>
@@ -130,7 +130,7 @@ export const BlogPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveArticle(article)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-interactive hover:underline"
                 >
                   <BookOpen className="h-4 w-4" />
                   Lire l’article

@@ -32,7 +32,7 @@ export const Avatar: React.FC<AvatarProps> = ({ src, name, size = 'md', classNam
         alt={`Portrait de ${name}`}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`${SIZE_CLASSES[size]} rounded-xl object-cover shrink-0 border border-slate-200 bg-slate-100 ${className}`}
+        className={`${SIZE_CLASSES[size]} rounded-xl object-cover shrink-0 border border-border bg-surface-muted ${className}`}
       />
     );
   }
@@ -40,7 +40,7 @@ export const Avatar: React.FC<AvatarProps> = ({ src, name, size = 'md', classNam
   return (
     <div
       aria-label={`Initiales de ${name}`}
-      className={`${SIZE_CLASSES[size]} rounded-xl shrink-0 bg-[#0F2A5F] text-white font-semibold flex items-center justify-center border border-[#0052CC]/20 ${className}`}
+      className={`${SIZE_CLASSES[size]} rounded-xl shrink-0 bg-brand-soft text-brand font-semibold flex items-center justify-center border border-brand-border ${className}`}
     >
       {getInitials(name)}
     </div>

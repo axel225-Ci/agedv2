@@ -23,14 +23,14 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC] py-12 sm:py-16">
+    <div className="bg-surface-muted py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold text-[#0052CC]">Contact & Médiation</p>
+          <p className="text-xs font-semibold text-interactive">Contact & Médiation</p>
           <MaskedTextReveal
             as="h1"
             trigger="mount"
-            className="mt-2 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+            className="mt-2 font-['Poppins'] text-3xl font-extrabold text-text-primary sm:text-4xl"
           >
             Échangez directement avec l’équipe AGED à Abidjan
           </MaskedTextReveal>
@@ -48,7 +48,7 @@ export const ContactPage: React.FC = () => {
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-green-50 text-[#16A34A]">
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
-                <h2 className="mt-4 font-['Poppins'] text-xl font-bold text-[#0F2A5F]">
+                <h2 className="mt-4 font-['Poppins'] text-xl font-bold text-text-primary">
                   Merci {name}, votre message a bien été reçu !
                 </h2>
                 <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
@@ -64,14 +64,14 @@ export const ContactPage: React.FC = () => {
                     setPhone('');
                     setMessage('');
                   }}
-                  className="mt-6 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-[#0F2A5F] hover:bg-slate-50"
+                  className="mt-6 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-text-primary hover:bg-slate-50"
                 >
                   Envoyer un autre message
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+                <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                   Envoyer un message à AGED
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -139,7 +139,7 @@ export const ContactPage: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0052CC] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0042A6] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl bg-interactive px-6 py-3 text-sm font-semibold text-white hover:bg-interactive-hover transition-colors"
                 >
                   <Send className="h-4 w-4" />
                   Envoyer le message
@@ -151,7 +151,7 @@ export const ContactPage: React.FC = () => {
           {/* Direct Channels + Abidjan Map */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
-              <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+              <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                 Coordonnées directes
               </h2>
 
@@ -170,19 +170,19 @@ export const ContactPage: React.FC = () => {
 
               <div className="space-y-3 pt-2 text-sm text-slate-700">
                 <p className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 text-[#0052CC] shrink-0" />
+                  <Phone className="h-4 w-4 text-interactive shrink-0" />
                   <span className="tabular-nums">{siteSettings.supportPhone}</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-[#0052CC] shrink-0" />
+                  <Mail className="h-4 w-4 text-interactive shrink-0" />
                   <span>{siteSettings.supportEmail}</span>
                 </p>
                 <p className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 text-[#0052CC] shrink-0" />
+                  <MapPin className="mt-0.5 h-4 w-4 text-interactive shrink-0" />
                   <span>Boulevard Latrille, Cocody Deux-Plateaux Vallon, Abidjan, Côte d’Ivoire</span>
                 </p>
                 <p className="flex items-center gap-3">
-                  <Clock className="h-4 w-4 text-[#0052CC] shrink-0" />
+                  <Clock className="h-4 w-4 text-interactive shrink-0" />
                   <span>{siteSettings.openingHours}</span>
                 </p>
               </div>
@@ -190,7 +190,7 @@ export const ContactPage: React.FC = () => {
 
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
               <div className="border-b border-slate-100 px-5 py-3">
-                <p className="text-xs font-semibold text-[#0F2A5F]">
+                <p className="text-xs font-semibold text-text-primary">
                   Localisation — Siège AGED Abidjan (Cocody Deux-Plateaux)
                 </p>
               </div>

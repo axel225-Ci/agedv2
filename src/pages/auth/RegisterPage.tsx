@@ -120,11 +120,11 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC] py-12 sm:py-16">
+    <div className="bg-surface-muted py-12 sm:py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-semibold text-[#0052CC]">Rejoindre la plateforme AGED</p>
-          <h1 className="mt-1 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F]">
+          <p className="text-xs font-semibold text-interactive">Rejoindre la plateforme AGED</p>
+          <h1 className="mt-1 font-['Poppins'] text-3xl font-extrabold text-text-primary">
             Créer votre compte
           </h1>
         </div>
@@ -139,8 +139,8 @@ export const RegisterPage: React.FC = () => {
             }}
             className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-colors ${
               mode === 'parent'
-                ? 'bg-[#0052CC] text-white'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2A5F]'
+                ? 'bg-interactive text-white'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-text-primary'
             }`}
           >
             <UserPlus className="h-4 w-4" />
@@ -151,8 +151,8 @@ export const RegisterPage: React.FC = () => {
             onClick={() => setMode('repetiteur')}
             className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-colors ${
               mode === 'repetiteur'
-                ? 'bg-[#FF9800] text-white'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-[#0F2A5F]'
+                ? 'bg-interactive text-white'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-text-primary'
             }`}
           >
             <GraduationCap className="h-4 w-4" />
@@ -167,7 +167,7 @@ export const RegisterPage: React.FC = () => {
             className="mt-6 space-y-5 rounded-2xl border border-slate-200 bg-white p-7 sm:p-8"
           >
             <div>
-              <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+              <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                 Inscription Famille / Parent
               </h2>
               <p className="mt-1 text-xs text-slate-500">
@@ -272,7 +272,7 @@ export const RegisterPage: React.FC = () => {
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0042A6]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-interactive px-5 py-3 text-sm font-semibold text-white hover:bg-interactive-hover"
             >
               Créer mon compte parent
               <ArrowRight className="h-4 w-4" />
@@ -280,17 +280,17 @@ export const RegisterPage: React.FC = () => {
 
             <p className="text-center text-xs text-slate-500">
               Déjà inscrit ?{' '}
-              <Link to="/connexion" className="font-semibold text-[#0052CC] hover:underline">
+              <Link to="/connexion" className="font-semibold text-interactive hover:underline">
                 Connectez-vous ici
               </Link>
             </p>
           </form>
         ) : tutorSubmitted ? (
-          <div className="mt-6 rounded-2xl border border-amber-200 bg-white p-8 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-[#F57C00]">
+          <div className="mt-6 rounded-2xl border border-brand-border bg-white p-8 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-interactive">
               <ShieldCheck className="h-7 w-7" />
             </div>
-            <h2 className="mt-4 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
+            <h2 className="mt-4 font-['Poppins'] text-2xl font-bold text-text-primary">
               Validation en attente par AGED
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
@@ -302,7 +302,7 @@ export const RegisterPage: React.FC = () => {
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/connexion"
-                className="rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+                className="rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
               >
                 Tester l’Espace Admin pour valider ce dossier
               </Link>
@@ -322,10 +322,10 @@ export const RegisterPage: React.FC = () => {
           >
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
-                <p className="text-xs font-semibold text-[#F57C00]">
+                <p className="text-xs font-semibold text-interactive">
                   Étape {tutorStep} sur 3
                 </p>
-                <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+                <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                   {tutorStep === 1
                     ? 'Informations personnelles & localisation'
                     : tutorStep === 2
@@ -338,7 +338,7 @@ export const RegisterPage: React.FC = () => {
                   <span
                     key={s}
                     className={`h-2 w-8 rounded-full ${
-                      s <= tutorStep ? 'bg-[#FF9800]' : 'bg-slate-200'
+                      s <= tutorStep ? 'bg-interactive' : 'bg-slate-200'
                     }`}
                   />
                 ))}
@@ -445,7 +445,7 @@ export const RegisterPage: React.FC = () => {
                         onClick={() => toggleItem(tLanguages, lang, setTLanguages)}
                         className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                           tLanguages.includes(lang)
-                            ? 'border-[#0052CC] bg-blue-50 text-[#0052CC]'
+                            ? 'border-interactive bg-brand-soft text-interactive'
                             : 'border-slate-200 bg-white text-slate-600'
                         }`}
                       >
@@ -471,7 +471,7 @@ export const RegisterPage: React.FC = () => {
                         onClick={() => toggleItem(tSubjects, sub, setTSubjects)}
                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                           tSubjects.includes(sub)
-                            ? 'border-[#0052CC] bg-[#0052CC] text-white'
+                            ? 'border-interactive bg-interactive text-white'
                             : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                         }`}
                       >
@@ -491,7 +491,7 @@ export const RegisterPage: React.FC = () => {
                         onClick={() => toggleItem(tLevels, lvl, setTLevels)}
                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                           tLevels.includes(lvl)
-                            ? 'border-[#0F2A5F] bg-[#0F2A5F] text-white'
+                            ? 'border-interactive bg-interactive text-white'
                             : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                         }`}
                       >
@@ -557,7 +557,7 @@ export const RegisterPage: React.FC = () => {
 
             {tutorStep === 3 && (
               <div className="space-y-4">
-                <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 text-xs leading-relaxed text-[#0F2A5F]">
+                <div className="rounded-xl border border-brand-border bg-brand-soft p-4 text-xs leading-relaxed text-text-primary">
                   <strong>Vérification obligatoire AGED :</strong> déposez vos pièces ci-dessous.
                   Votre profil restera en statut « Validation en attente par AGED » jusqu’au contrôle
                   par notre direction pédagogique.
@@ -572,14 +572,14 @@ export const RegisterPage: React.FC = () => {
                 ).map((doc) => (
                   <label
                     key={doc.label}
-                    className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-4 hover:border-[#0052CC] hover:bg-blue-50/30 transition-colors"
+                    className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-4 hover:border-interactive hover:bg-brand-soft/60 transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-[#0052CC] shrink-0">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-interactive shrink-0">
                         <FileText className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#0F2A5F]">{doc.label}</p>
+                        <p className="text-xs font-semibold text-text-primary">{doc.label}</p>
                         <p className="mt-0.5 flex items-center gap-1 text-xs text-green-700 truncate">
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                           {doc.file}
@@ -614,7 +614,7 @@ export const RegisterPage: React.FC = () => {
                   Précédent
                 </button>
               ) : (
-                <Link to="/connexion" className="text-xs font-semibold text-[#0052CC] hover:underline">
+                <Link to="/connexion" className="text-xs font-semibold text-interactive hover:underline">
                   Déjà un compte ? Connexion
                 </Link>
               )}
@@ -623,7 +623,7 @@ export const RegisterPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTutorStep((prev) => (prev === 1 ? 2 : 3))}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
                 >
                   Étape suivante
                   <ArrowRight className="h-4 w-4" />
@@ -631,7 +631,7 @@ export const RegisterPage: React.FC = () => {
               ) : (
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#FF9800] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F57C00]"
+                  className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
                 >
                   Soumettre mon dossier pour validation AGED
                   <CheckCircle2 className="h-4 w-4" />

@@ -5,7 +5,7 @@ import { Menu, X, LayoutDashboard, LogOut } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Avatar } from '@/components/Avatar';
 import { useAuth } from '@/context/AuthContext';
-import { SMOOTH_EASE } from '@/components/MotionPrimitives';
+import { MOTION_EASE } from '@/components/MotionPrimitives';
 
 const PUBLIC_LINKS = [
   { to: '/accueil', label: 'Accueil' },
@@ -16,9 +16,6 @@ const PUBLIC_LINKS = [
   { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
 ];
-
-const focusRing =
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory';
 
 export const Navbar: React.FC = () => {
   const { user, logout } = useAuth();
@@ -39,7 +36,6 @@ export const Navbar: React.FC = () => {
     navigate('/');
   };
 
-  // Changement d'apparence discret au défilement (aucune variation de hauteur → zéro décalage).
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -70,14 +66,14 @@ export const Navbar: React.FC = () => {
       <header
         className={`no-print sticky top-0 z-40 border-b transition duration-300 ease-premium ${
           scrolled
-            ? 'border-line bg-ivory/90 shadow-card backdrop-blur-md'
-            : 'border-transparent bg-ivory'
+            ? 'border-border bg-surface/95 shadow-card backdrop-blur-md'
+            : 'border-border/80 bg-surface'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-18 sm:px-6 lg:px-8">
           <Link
             to="/accueil"
-            className={`order-2 rounded-md xl:order-none ${focusRing}`}
+            className="aged-focus order-2 rounded-md xl:order-none"
             aria-label="AGED — Accueil"
           >
             <BrandLogo compact />
@@ -90,8 +86,10 @@ export const Navbar: React.FC = () => {
                 to={item.to}
                 end={item.to === '/accueil'}
                 className={({ isActive }) =>
-                  `relative shrink-0 whitespace-nowrap rounded-sm py-2 text-sm transition-colors duration-200 ${focusRing} ${
-                    isActive ? 'font-medium text-navy' : 'text-ink-soft hover:text-navy'
+                  `aged-focus relative shrink-0 whitespace-nowrap rounded-sm py-2 text-sm transition-colors duration-150 ${
+                    isActive
+                      ? 'font-medium text-interactive'
+                      : 'text-text-secondary hover:text-interactive'
                   }`
                 }
               >
@@ -101,8 +99,8 @@ export const Navbar: React.FC = () => {
                     {isActive && (
                       <motion.span
                         layoutId="aged-nav-active"
-                        transition={{ duration: 0.35, ease: SMOOTH_EASE }}
-                        className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-accent"
+                        transition={{ duration: 0.3, ease: MOTION_EASE.ui }}
+                        className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-interactive"
                         aria-hidden="true"
                       />
                     )}
@@ -112,23 +110,23 @@ export const Navbar: React.FC = () => {
             ))}
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-2 xl:flex">
+          <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
             {user ? (
               <>
                 <Link
                   to={dashboardPath}
-                  className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-line bg-white px-3 py-1.5 text-sm font-medium text-navy transition-colors duration-200 hover:border-line-strong ${focusRing}`}
+                  className="aged-focus btn-secondary inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium"
                 >
                   <Avatar src={user.avatarUrl} name={user.name} size="sm" className="h-7! w-7! rounded-md!" />
-                  <span className="max-w-36 truncate">{user.firstName}</span>
-                  <LayoutDashboard className="h-4 w-4 text-ink-soft" aria-hidden="true" />
+                  <span className="max-w-36 truncate text-text-primary">{user.firstName}</span>
+                  <LayoutDashboard className="h-4 w-4 text-interactive" aria-hidden="true" />
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
                   title="Déconnexion"
                   aria-label="Se déconnecter"
-                  className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-soft transition-colors duration-200 hover:border-red-200 hover:bg-red-50 hover:text-red-700 ${focusRing}`}
+                  className="aged-focus inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-text-secondary transition-colors duration-150 hover:border-danger/30 hover:bg-danger-soft hover:text-danger"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -137,13 +135,13 @@ export const Navbar: React.FC = () => {
               <>
                 <Link
                   to="/connexion"
-                  className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium text-navy transition-colors duration-200 hover:bg-ivory-deep ${focusRing}`}
+                  className="aged-focus btn-secondary shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium"
                 >
                   Connexion
                 </Link>
                 <Link
                   to="/choisir-profil"
-                  className={`shrink-0 whitespace-nowrap rounded-lg bg-navy px-4 py-2 text-sm font-medium text-white transition duration-150 hover:bg-navy-deep active:scale-98 ${focusRing}`}
+                  className="aged-focus btn-primary shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium"
                 >
                   Commencer
                 </Link>
@@ -158,7 +156,7 @@ export const Navbar: React.FC = () => {
               aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={mobileOpen}
               aria-controls="aged-mobile-menu"
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-navy transition-colors duration-200 hover:bg-ivory-deep ${focusRing}`}
+              className="aged-focus inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-interactive transition-colors duration-150 hover:border-brand-border hover:bg-interactive-soft"
             >
               {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
@@ -168,7 +166,7 @@ export const Navbar: React.FC = () => {
             {user ? (
               <Link
                 to={dashboardPath}
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-navy px-3 py-2 text-xs font-medium text-white ${focusRing}`}
+                className="aged-focus btn-primary inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-medium"
               >
                 <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
                 Mon espace
@@ -176,7 +174,7 @@ export const Navbar: React.FC = () => {
             ) : (
               <Link
                 to="/connexion"
-                className={`inline-flex items-center whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-navy ${focusRing}`}
+                className="aged-focus inline-flex items-center whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-interactive transition-colors hover:bg-interactive-soft"
               >
                 Connexion
               </Link>
@@ -185,7 +183,7 @@ export const Navbar: React.FC = () => {
         </div>
       </header>
 
-      {/* Fond du menu mobile — fondu */}
+      {/* Fond du menu mobile */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -194,26 +192,26 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed inset-0 z-40 bg-navy/40 xl:hidden"
+            className="fixed inset-0 z-40 bg-text-primary/35 xl:hidden"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
         )}
       </AnimatePresence>
 
-      {/* Tiroir mobile — translation GPU (transform uniquement) */}
+      {/* Tiroir mobile */}
       <aside
         id="aged-mobile-menu"
         aria-label="Menu mobile"
-        className={`no-print fixed inset-y-0 left-0 z-50 flex w-80 max-w-[86vw] flex-col border-r border-line bg-ivory shadow-float transition-[transform,visibility] duration-300 ease-premium xl:hidden ${
+        className={`no-print fixed inset-y-0 left-0 z-50 flex w-80 max-w-[86vw] flex-col border-r border-border bg-surface shadow-float transition-[transform,visibility] duration-300 ease-premium xl:hidden ${
           mobileOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'
         }`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-line px-5">
+        <div className="flex h-16 items-center justify-between border-b border-border px-5">
           <Link
             to="/accueil"
             onClick={() => setMobileOpen(false)}
-            className={`rounded-md ${focusRing}`}
+            className="aged-focus rounded-md"
             aria-label="AGED — Accueil"
           >
             <BrandLogo compact />
@@ -222,7 +220,7 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Fermer le menu"
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-navy hover:bg-ivory-deep ${focusRing}`}
+            className="aged-focus inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-interactive hover:bg-interactive-soft"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -236,28 +234,30 @@ export const Navbar: React.FC = () => {
               end={item.to === '/accueil'}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `flex items-center justify-between border-b border-line/70 px-3 py-3.5 text-base transition-colors duration-200 ${focusRing} ${
-                  isActive ? 'font-medium text-navy' : 'text-ink-soft hover:text-navy'
+                `aged-focus flex items-center justify-between border-b border-border/70 px-3 py-3.5 text-base transition-colors duration-150 ${
+                  isActive
+                    ? 'font-medium text-interactive'
+                    : 'text-text-secondary hover:text-interactive'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
                   <span>{item.label}</span>
-                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />}
+                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-interactive" aria-hidden="true" />}
                 </>
               )}
             </NavLink>
           ))}
         </nav>
 
-        <div className="flex flex-col gap-2 border-t border-line p-4">
+        <div className="flex flex-col gap-2 border-t border-border bg-surface-muted p-4">
           {user ? (
             <>
               <Link
                 to={dashboardPath}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-navy-deep ${focusRing}`}
+                className="aged-focus btn-primary flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium"
               >
                 <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
                 Mon tableau de bord ({user.firstName})
@@ -265,7 +265,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={handleLogout}
-                className={`flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-3 text-sm font-medium text-ink-soft transition-colors hover:bg-red-50 hover:text-red-700 ${focusRing}`}
+                className="aged-focus flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-3 text-sm font-medium text-text-secondary transition-colors hover:bg-danger-soft hover:text-danger"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 Déconnexion
@@ -276,14 +276,14 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/connexion"
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-lg border border-line bg-white px-4 py-3 text-center text-sm font-medium text-navy hover:border-line-strong ${focusRing}`}
+                className="aged-focus btn-secondary rounded-lg px-4 py-3 text-center text-sm font-medium"
               >
                 Connexion
               </Link>
               <Link
                 to="/choisir-profil"
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-lg bg-navy px-4 py-3 text-center text-sm font-medium text-white hover:bg-navy-deep ${focusRing}`}
+                className="aged-focus btn-primary rounded-lg px-4 py-3 text-center text-sm font-medium"
               >
                 Commencer
               </Link>

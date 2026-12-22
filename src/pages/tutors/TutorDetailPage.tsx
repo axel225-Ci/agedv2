@@ -29,13 +29,13 @@ export const TutorDetailPage: React.FC = () => {
   if (!tutor) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
-        <h1 className="font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">Profil introuvable</h1>
+        <h1 className="font-['Poppins'] text-2xl font-bold text-text-primary">Profil introuvable</h1>
         <p className="mt-2 text-sm text-slate-600">
           Ce répétiteur n’existe plus ou n’est pas encore publié.
         </p>
         <Link
           to="/repetiteurs"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
           Retour au catalogue
@@ -62,11 +62,11 @@ export const TutorDetailPage: React.FC = () => {
       : { punctuality: 4.9, pedagogy: 4.9, respect: 5.0, communication: 4.8 };
 
   return (
-    <div className="bg-[#F8FAFC] py-10 sm:py-14">
+    <div className="bg-surface-muted py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
           to="/repetiteurs"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0052CC] hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-interactive hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           Retour à la recherche de répétiteurs
@@ -85,12 +85,12 @@ export const TutorDetailPage: React.FC = () => {
                     <MaskedTextReveal
                       as="h1"
                       trigger="mount"
-                      className="font-['Poppins'] text-xl sm:text-2xl font-extrabold text-[#0F2A5F] break-words"
+                      className="font-['Poppins'] text-xl sm:text-2xl font-extrabold text-text-primary break-words"
                     >
                       {tutor.name}
                     </MaskedTextReveal>
                     {tutor.validationStatus === 'validated' && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#0052CC]">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-brand-soft px-2.5 py-1 text-xs font-semibold text-interactive">
                         <ShieldCheck className="h-4 w-4" />
                         Vérifié AGED
                       </span>
@@ -102,8 +102,8 @@ export const TutorDetailPage: React.FC = () => {
                       <MapPin className="h-4 w-4 text-slate-400" />
                       {tutor.city}, {tutor.commune} · {tutor.quartier}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#111C2D] tabular-nums">
-                      <Star className="h-4 w-4 fill-[#FF9800] text-[#FF9800]" />
+                    <span className="inline-flex items-center gap-1 font-semibold text-text-primary tabular-nums">
+                      <Star className="h-4 w-4 fill-brand text-brand" />
                       {tutor.rating > 0 ? tutor.rating.toFixed(1) : 'Nouveau'} ({tutor.reviewCount} avis)
                     </span>
                     <span className="inline-flex items-center gap-1.5 tabular-nums">
@@ -117,20 +117,20 @@ export const TutorDetailPage: React.FC = () => {
                   <div className="mt-5 grid gap-3 border-t border-slate-100 pt-5 text-xs sm:grid-cols-3">
                     <div>
                       <p className="text-slate-500">Expérience</p>
-                      <p className="mt-0.5 font-semibold text-[#0F2A5F] tabular-nums">
+                      <p className="mt-0.5 font-semibold text-text-primary tabular-nums">
                         {tutor.experienceYears} ans d’enseignement
                       </p>
                     </div>
                     <div>
                       <p className="text-slate-500">Langues parlées</p>
-                      <p className="mt-0.5 flex items-center gap-1 font-semibold text-[#0F2A5F]">
+                      <p className="mt-0.5 flex items-center gap-1 font-semibold text-text-primary">
                         <Globe className="h-3.5 w-3.5 text-slate-400" />
                         {tutor.languages.join(', ')}
                       </p>
                     </div>
                     <div>
                       <p className="text-slate-500">Modalités</p>
-                      <p className="mt-0.5 font-semibold text-[#0F2A5F]">
+                      <p className="mt-0.5 font-semibold text-text-primary">
                         {[tutor.teachesAtHome && 'À domicile', tutor.teachesOnline && 'En ligne']
                           .filter(Boolean)
                           .join(' · ')}
@@ -144,8 +144,8 @@ export const TutorDetailPage: React.FC = () => {
             {/* Diplomas, Subjects & Grade Levels */}
             <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-7 space-y-6">
               <div>
-                <h2 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-[#0F2A5F]">
-                  <GraduationCap className="h-5 w-5 text-[#0052CC]" />
+                <h2 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-text-primary">
+                  <GraduationCap className="h-5 w-5 text-interactive" />
                   Diplômes vérifiés par AGED
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm text-slate-700">
@@ -163,7 +163,7 @@ export const TutorDetailPage: React.FC = () => {
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Matières enseignées
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-[#0F2A5F]">
+                  <p className="mt-2 text-sm font-medium text-text-primary">
                     {tutor.subjects.join(' · ')}
                   </p>
                 </div>
@@ -171,7 +171,7 @@ export const TutorDetailPage: React.FC = () => {
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Niveaux pris en charge
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-[#0F2A5F]">
+                  <p className="mt-2 text-sm font-medium text-text-primary">
                     {tutor.gradeLevels.join(' · ')}
                   </p>
                 </div>
@@ -180,19 +180,19 @@ export const TutorDetailPage: React.FC = () => {
 
             {/* Weekly Availabilities */}
             <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-7">
-              <h2 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-[#0F2A5F]">
-                <Calendar className="h-5 w-5 text-[#0052CC]" />
+              <h2 className="flex items-center gap-2 font-['Poppins'] text-base font-bold text-text-primary">
+                <Calendar className="h-5 w-5 text-interactive" />
                 Grille des disponibilités hebdomadaires
               </h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {tutor.availabilities.map((slot) => (
                   <div
                     key={slot.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-3 text-sm"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-surface-muted px-4 py-3 text-sm"
                   >
-                    <span className="font-semibold text-[#0F2A5F]">{slot.day}</span>
+                    <span className="font-semibold text-text-primary">{slot.day}</span>
                     <span className="inline-flex items-center gap-1.5 text-slate-600 tabular-nums">
-                      <Clock className="h-3.5 w-3.5 text-[#0052CC]" />
+                      <Clock className="h-3.5 w-3.5 text-interactive" />
                       {slot.startTime} – {slot.endTime}
                     </span>
                   </div>
@@ -202,11 +202,11 @@ export const TutorDetailPage: React.FC = () => {
 
             {/* Detailed 4-Criteria Reviews */}
             <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-7">
-              <h2 className="font-['Poppins'] text-base font-bold text-[#0F2A5F]">
+              <h2 className="font-['Poppins'] text-base font-bold text-text-primary">
                 Avis vérifiés des parents ({tutorReviews.length})
               </h2>
 
-              <div className="mt-4 grid gap-4 rounded-xl bg-[#F8FAFC] p-4 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 rounded-xl bg-surface-muted p-4 sm:grid-cols-2">
                 {(
                   [
                     { label: 'Ponctualité', score: avgCriteria.punctuality },
@@ -218,13 +218,13 @@ export const TutorDetailPage: React.FC = () => {
                   <div key={item.label}>
                     <div className="flex items-center justify-between text-xs font-medium text-slate-700">
                       <span>{item.label}</span>
-                      <span className="font-bold text-[#0F2A5F] tabular-nums">
+                      <span className="font-bold text-text-primary tabular-nums">
                         {item.score.toFixed(1)} / 5
                       </span>
                     </div>
                     <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200">
                       <div
-                        className="h-full rounded-full bg-[#0052CC]"
+                        className="h-full rounded-full bg-interactive"
                         style={{ width: `${(item.score / 5) * 100}%` }}
                       />
                     </div>
@@ -242,13 +242,13 @@ export const TutorDetailPage: React.FC = () => {
                     <div key={rev.id} className="border-t border-slate-100 pt-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="text-sm font-bold text-[#0F2A5F]">{rev.parentName}</p>
+                          <p className="text-sm font-bold text-text-primary">{rev.parentName}</p>
                           <p className="text-xs text-slate-500">
                             {rev.parentCommune} · {rev.subject} · {rev.createdAt}
                           </p>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F2A5F] tabular-nums">
-                          <Star className="h-3.5 w-3.5 fill-[#FF9800] text-[#FF9800]" />
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-text-primary tabular-nums">
+                          <Star className="h-3.5 w-3.5 fill-brand text-brand" />
                           {rev.rating.toFixed(1)} / 5
                         </span>
                       </div>
@@ -264,7 +264,7 @@ export const TutorDetailPage: React.FC = () => {
           <aside className="min-w-0 lg:col-span-4">
             <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs">
               <p className="text-xs font-medium text-slate-500">Tarif horaire encadré</p>
-              <p className="mt-1 font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] tabular-nums">
+              <p className="mt-1 font-['Poppins'] text-3xl font-extrabold text-text-primary tabular-nums">
                 {formatFCFA(tutor.hourlyRate)}
                 <span className="text-sm font-normal text-slate-500"> / heure</span>
               </p>
@@ -275,7 +275,7 @@ export const TutorDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setBookingOpen(true)}
-                className="mt-6 w-full rounded-xl bg-[#FF9800] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#F57C00] transition-colors"
+                className="aged-focus btn-primary mt-6 w-full rounded-lg px-5 py-3.5 text-sm font-medium"
               >
                 Réserver ce répétiteur
               </button>
@@ -288,7 +288,7 @@ export const TutorDetailPage: React.FC = () => {
                   </span>
                 </p>
                 <p className="flex items-start gap-2">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 text-[#0052CC] shrink-0" />
+                  <ShieldCheck className="mt-0.5 h-4 w-4 text-interactive shrink-0" />
                   <span>
                     CV, diplômes et CNI contrôlés. Remplacement gratuit sous 48h en cas d’insatisfaction.
                   </span>

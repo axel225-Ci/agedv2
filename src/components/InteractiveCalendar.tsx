@@ -13,8 +13,8 @@ const EVENT_STYLES: Record<
 > = {
   course: {
     label: 'Cours',
-    badge: 'bg-blue-50 text-[#0052CC] border-blue-200',
-    border: 'border-blue-200 bg-blue-50/60 text-[#0F2A5F]',
+    badge: 'bg-brand-soft text-brand border-brand-border',
+    border: 'border-brand-border bg-brand-soft text-text-primary',
   },
   availability: {
     label: 'Disponibilité',
@@ -101,11 +101,11 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
   });
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <div className="flex flex-col gap-4 border-b border-slate-100 pb-4 lg:flex-row lg:items-center lg:justify-between">
+    <div className="rounded-xl border border-border bg-surface p-5">
+      <div className="flex flex-col gap-4 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h3 className="text-base font-bold text-[#0F2A5F]">{title}</h3>
-          <p className="mt-0.5 text-xs text-slate-500 capitalize">
+          <h3 className="text-base font-semibold text-text-primary">{title}</h3>
+          <p className="mt-0.5 text-xs text-text-muted capitalize">
             {view === 'day'
               ? anchorDate.toLocaleDateString('fr-FR', {
                   weekday: 'long',
@@ -118,16 +118,16 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+          <div className="inline-flex items-center rounded-lg border border-border bg-surface-muted p-0.5">
             {(['day', 'week', 'month'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => setView(mode)}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`aged-focus rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   view === mode
-                    ? 'bg-white text-[#0052CC] shadow-xs'
-                    : 'text-slate-600 hover:text-[#0F2A5F]'
+                    ? 'bg-surface text-interactive shadow-xs'
+                    : 'text-text-secondary hover:text-interactive'
                 }`}
               >
                 {mode === 'day' ? 'Jour' : mode === 'week' ? 'Semaine' : 'Mois'}
@@ -140,14 +140,14 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
               type="button"
               onClick={() => shiftDate(-1)}
               aria-label="Période précédente"
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+              className="aged-focus btn-secondary rounded-lg p-2"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => setAnchorDate(new Date(2026, 11, 4))}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="aged-focus btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium"
             >
               Aujourd’hui
             </button>
@@ -155,7 +155,7 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
               type="button"
               onClick={() => shiftDate(1)}
               aria-label="Période suivante"
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+              className="aged-focus btn-secondary rounded-lg p-2"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -168,10 +168,10 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
         <button
           type="button"
           onClick={() => setActiveFilter('all')}
-          className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+          className={`aged-focus rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
             activeFilter === 'all'
-              ? 'border-[#0052CC] bg-[#0052CC] text-white'
-              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+              ? 'border-interactive bg-interactive text-white'
+              : 'border-border bg-surface text-text-secondary hover:border-brand-border hover:text-interactive'
           }`}
         >
           Tout ({events.length})
@@ -220,7 +220,7 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
                       <div className="flex items-center justify-between">
                         <span
                           className={`inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-semibold tabular-nums ${
-                            isToday ? 'bg-[#0052CC] text-white' : 'text-slate-700'
+                            isToday ? 'bg-interactive text-white' : 'text-text-primary'
                           }`}
                         >
                           {cell.date.getDate()}
@@ -263,7 +263,7 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
                   key={day.iso}
                   className="rounded-xl border border-slate-200 bg-slate-50/40 p-3 min-h-[160px]"
                 >
-                  <p className="text-xs font-semibold text-[#0F2A5F] capitalize">
+                  <p className="text-xs font-semibold text-text-primary capitalize">
                     {day.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}
                   </p>
                   <div className="mt-2.5 space-y-2">
@@ -328,7 +328,7 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
               <span className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${EVENT_STYLES[selectedEvent.type].badge}`}>
                 {EVENT_STYLES[selectedEvent.type].label}
               </span>
-              <span className="text-sm font-bold text-[#0F2A5F]">{selectedEvent.title}</span>
+              <span className="text-sm font-semibold text-text-primary">{selectedEvent.title}</span>
             </div>
             <p className="flex flex-wrap items-center gap-3 text-xs text-slate-600 tabular-nums">
               <span className="inline-flex items-center gap-1">

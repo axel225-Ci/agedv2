@@ -6,14 +6,14 @@ import { MaskedTextReveal } from '@/components/MotionPrimitives';
 
 export const ServicesPage: React.FC = () => {
   return (
-    <div className="bg-[#F8FAFC] py-12 sm:py-16">
+    <div className="bg-surface-muted py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold text-[#0052CC]">Nos services pédagogiques</p>
+          <p className="text-xs font-semibold text-interactive">Nos services pédagogiques</p>
           <MaskedTextReveal
             as="h1"
             trigger="mount"
-            className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+            className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-text-primary sm:text-4xl"
           >
             Un accompagnement sur-mesure du CP1 jusqu’aux examens nationaux
           </MaskedTextReveal>
@@ -27,14 +27,14 @@ export const ServicesPage: React.FC = () => {
           {SERVICES_AGED.map((service) => (
             <article
               key={service.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-[#0052CC]/35 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-interactive/35 hover:shadow-md"
             >
               <div>
                 <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span className="font-semibold text-[#0052CC]">{service.level}</span>
+                  <span className="font-semibold text-interactive">{service.level}</span>
                   <span className="font-medium text-slate-700 tabular-nums">{service.rate}</span>
                 </div>
-                <h2 className="mt-3 font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+                <h2 className="mt-3 font-['Poppins'] text-lg font-bold text-text-primary">
                   {service.title}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{service.summary}</p>
@@ -52,7 +52,7 @@ export const ServicesPage: React.FC = () => {
               <div className="mt-6 pt-2">
                 <Link
                   to="/repetiteurs"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-[#F8FAFC] px-4 py-2.5 text-sm font-semibold text-[#0F2A5F] hover:border-[#0052CC] hover:bg-[#0052CC] hover:text-white transition-colors"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface-muted px-4 py-2.5 text-sm font-semibold text-text-primary hover:border-interactive hover:bg-interactive hover:text-white transition-colors"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   Trouver un répétiteur pour ce programme
@@ -64,9 +64,9 @@ export const ServicesPage: React.FC = () => {
 
         <div className="mt-12 rounded-2xl border border-slate-200 bg-white p-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-0.5 h-6 w-6 text-[#FF9800] shrink-0" />
+            <ShieldCheck className="mt-0.5 h-6 w-6 text-brand shrink-0" />
             <div>
-              <h3 className="text-base font-bold text-[#0F2A5F]">
+              <h3 className="text-base font-bold text-text-primary">
                 Besoin d’un programme multi-matières ou d’un stage intensif de vacances ?
               </h3>
               <p className="mt-1 text-sm text-slate-600">
@@ -76,7 +76,7 @@ export const ServicesPage: React.FC = () => {
           </div>
           <Link
             to="/tarifs"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FF9800] px-5 py-3 text-sm font-semibold text-white hover:bg-[#F57C00] whitespace-nowrap"
+            className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-3 text-sm font-semibold text-white hover:bg-interactive-hover whitespace-nowrap"
           >
             Consulter les tarifs
             <ArrowRight className="h-4 w-4" />

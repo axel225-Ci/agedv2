@@ -13,8 +13,8 @@ const VARIANT_MAP: Record<BadgeVariant, string> = {
   success: 'bg-green-50 text-green-800 border-green-200',
   warning: 'bg-amber-50 text-amber-800 border-amber-200',
   danger: 'bg-red-50 text-red-800 border-red-200',
-  info: 'bg-blue-50 text-[#0052CC] border-blue-200',
-  neutral: 'bg-slate-100 text-slate-700 border-slate-200',
+  info: 'bg-brand-soft text-brand border-brand-border',
+  neutral: 'bg-surface-muted text-text-secondary border-border',
 };
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({

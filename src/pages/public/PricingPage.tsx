@@ -14,14 +14,14 @@ export const PricingPage: React.FC = () => {
   const estimatedCost = hourlyByCycle * totalHours;
 
   return (
-    <div className="bg-[#F8FAFC] py-12 sm:py-16">
+    <div className="bg-surface-muted py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold text-[#0052CC]">Tarifs transparents en FCFA</p>
+          <p className="text-xs font-semibold text-interactive">Tarifs transparents en FCFA</p>
           <MaskedTextReveal
             as="h1"
             trigger="mount"
-            className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-[#0F2A5F] sm:text-4xl"
+            className="mt-2 text-balance font-['Poppins'] text-3xl font-extrabold text-text-primary sm:text-4xl"
           >
             Des forfaits clairs, sans frais cachés ni paiement informel
           </MaskedTextReveal>
@@ -38,15 +38,15 @@ export const PricingPage: React.FC = () => {
               key={plan.id}
               className={`flex flex-col justify-between rounded-2xl border p-7 ${
                 plan.highlighted
-                  ? 'border-[#0052CC] bg-white shadow-[0_12px_30px_rgba(0,82,204,0.10)]'
+                  ? 'border-interactive bg-white shadow-card'
                   : 'border-slate-200 bg-white'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <h2 className="font-['Poppins'] text-xl font-bold text-[#0F2A5F]">{plan.name}</h2>
+                  <h2 className="font-['Poppins'] text-xl font-bold text-text-primary">{plan.name}</h2>
                   {plan.highlighted && (
-                    <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#0052CC]">
+                    <span className="rounded-md bg-brand-soft px-2.5 py-1 text-xs font-semibold text-interactive">
                       Le plus choisi
                     </span>
                   )}
@@ -54,7 +54,7 @@ export const PricingPage: React.FC = () => {
                 <p className="mt-1.5 text-sm text-slate-600">{plan.audience}</p>
 
                 <div className="mt-6 border-y border-slate-100 py-5">
-                  <p className="font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] tabular-nums">
+                  <p className="font-['Poppins'] text-2xl font-extrabold text-text-primary tabular-nums">
                     {plan.priceRange}
                   </p>
                   <p className="text-xs font-medium text-slate-500">
@@ -76,8 +76,8 @@ export const PricingPage: React.FC = () => {
                 to="/repetiteurs"
                 className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
                   plan.highlighted
-                    ? 'bg-[#0052CC] text-white hover:bg-[#0042A6]'
-                    : 'border border-slate-300 bg-white text-[#0F2A5F] hover:bg-slate-50'
+                    ? 'bg-interactive text-white hover:bg-interactive-hover'
+                    : 'border border-slate-300 bg-white text-text-primary hover:bg-slate-50'
                 }`}
               >
                 Choisir un répétiteur
@@ -90,8 +90,8 @@ export const PricingPage: React.FC = () => {
         {/* Interactive Budget Estimator */}
         <div className="mt-12 rounded-2xl border border-slate-200 bg-white p-7">
           <div className="flex items-center gap-2.5">
-            <Calculator className="h-5 w-5 text-[#0052CC]" />
-            <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+            <Calculator className="h-5 w-5 text-interactive" />
+            <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
               Simulateur de budget scolaire (FCFA)
             </h2>
           </div>
@@ -122,7 +122,7 @@ export const PricingPage: React.FC = () => {
                   step={2}
                   value={simHoursPerWeek}
                   onChange={(e) => setSimHoursPerWeek(Number(e.target.value))}
-                  className="mt-3 w-full accent-[#0052CC]"
+                  className="mt-3 w-full accent-interactive"
                 />
                 <div className="flex justify-between text-[11px] text-slate-400 tabular-nums">
                   <span>2h</span>
@@ -145,21 +145,21 @@ export const PricingPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-xl bg-[#0F2A5F] p-5 text-white lg:col-span-4">
+            <div className="flex flex-col justify-between rounded-xl border border-border bg-surface-muted p-5 text-text-primary lg:col-span-4">
               <div>
-                <p className="text-xs text-blue-200">
+                <p className="text-xs font-medium text-text-secondary">
                   Estimation pour {totalHours} heures encadrées
                 </p>
-                <p className="mt-1 font-['Poppins'] text-2xl font-extrabold tabular-nums">
+                <p className="mt-1 font-serif text-3xl font-medium text-text-primary tabular-nums">
                   {formatFCFA(estimatedCost)}
                 </p>
-                <p className="mt-1 text-xs text-blue-200/80">
+                <p className="mt-1 text-xs text-text-muted">
                   Possibilité de paiement en 2 tranches avec accord AGED.
                 </p>
               </div>
               <Link
                 to="/repetiteurs"
-                className="mt-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF9800] px-4 py-2 text-xs font-semibold text-white hover:bg-[#F57C00]"
+                className="aged-focus btn-primary mt-4 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold"
               >
                 Réserver avec ce budget
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -173,7 +173,7 @@ export const PricingPage: React.FC = () => {
           <div className="flex items-start gap-3">
             <Lock className="mt-1 h-5 w-5 text-[#16A34A] shrink-0" />
             <div>
-              <h2 className="font-['Poppins'] text-lg font-bold text-[#0F2A5F]">
+              <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                 Paiement 100 % centralisé auprès d’AGED
               </h2>
               <p className="mt-1 text-sm text-slate-600">
@@ -190,14 +190,14 @@ export const PricingPage: React.FC = () => {
                 className="rounded-xl border border-slate-200 p-4"
                 style={{ backgroundColor: pm.bgSoft }}
               >
-                <p className="text-sm font-bold text-[#0F2A5F]">{pm.label}</p>
+                <p className="text-sm font-bold text-text-primary">{pm.label}</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600">{pm.instructions}</p>
               </div>
             ))}
           </div>
 
           <p className="mt-5 flex items-center gap-2 text-xs text-slate-500">
-            <ShieldCheck className="h-4 w-4 text-[#0052CC] shrink-0" />
+            <ShieldCheck className="h-4 w-4 text-interactive shrink-0" />
             Chaque transaction génère un reçu horodaté et une facture PDF dans votre Espace Parent.
           </p>
         </div>

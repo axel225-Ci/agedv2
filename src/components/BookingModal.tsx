@@ -146,18 +146,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
 
   return (
     <div
-      className="aged-overlay-in fixed inset-0 z-50 flex items-center justify-center bg-[#0F2A5F]/60 p-4 backdrop-blur-xs"
+      className="aged-overlay-in fixed inset-0 z-50 flex items-center justify-center bg-text-primary/45 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
     >
-      <div className="aged-dialog-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+      <div className="aged-dialog-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-border bg-surface shadow-float">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-surface px-6 py-4">
           <div>
-            <p className="text-xs font-medium text-[#0052CC]">
+            <p className="text-xs font-semibold text-brand">
               Étape {step} sur 2 · {step === 1 ? 'Configuration du suivi' : 'Validation & récapitulatif'}
             </p>
-            <h2 id="booking-modal-title" className="text-lg font-bold text-[#0F2A5F]">
+            <h2 id="booking-modal-title" className="text-lg font-semibold text-text-primary">
               Réserver un cours avec {activeTutor.name}
             </h2>
           </div>
@@ -165,7 +165,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
             type="button"
             onClick={onClose}
             aria-label="Fermer la fenêtre de réservation"
-            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="aged-focus rounded-lg p-2 text-text-muted transition-colors hover:bg-surface-muted hover:text-interactive"
           >
             <X className="h-5 w-5" />
           </button>
@@ -174,14 +174,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
         {step === 1 ? (
           <form onSubmit={handleGoStep2} className="space-y-5 p-6">
             {error && (
-              <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
                 {error}
               </div>
             )}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Répétiteur choisi</label>
+                <label className="block text-xs font-semibold text-text-secondary">Répétiteur choisi</label>
                 <select
                   value={selectedTutorId}
                   onChange={(e) => {
@@ -190,7 +190,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
                     const nextTutor = validatedTutors.find((t) => t.id === nextId);
                     if (nextTutor?.subjects[0]) setSubject(nextTutor.subjects[0]);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#111C2D]"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm"
                 >
                   {validatedTutors.map((t) => (
                     <option key={t.id} value={t.id}>
@@ -201,11 +201,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Matière</label>
+                <label className="block text-xs font-semibold text-text-secondary">Matière</label>
                 <select
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-[#111C2D]"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm"
                 >
                   {activeTutor.subjects.map((sub) => (
                     <option key={sub} value={sub}>
@@ -216,13 +216,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="rounded-xl border border-border bg-surface-muted p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#0F2A5F]">Élève concerné</span>
+                <span className="text-xs font-semibold text-text-primary">Élève concerné</span>
                 <button
                   type="button"
                   onClick={() => setCreatingStudent((prev) => !prev)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0052CC] hover:underline"
+                  className="aged-focus inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-interactive hover:text-interactive-hover hover:underline"
                 >
                   <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   {creatingStudent && parentStudents.length > 0
@@ -238,16 +238,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
                       key={st.id}
                       type="button"
                       onClick={() => setSelectedStudentId(st.id)}
-                      className={`rounded-lg border p-3 text-left transition-colors ${
+                      className={`aged-focus rounded-lg border p-3 text-left transition-colors ${
                         selectedStudentId === st.id
-                          ? 'border-[#0052CC] bg-white ring-1 ring-[#0052CC]'
-                          : 'border-slate-200 bg-white hover:border-slate-300'
+                          ? 'border-interactive bg-surface ring-1 ring-interactive'
+                          : 'border-border bg-surface hover:border-brand-border'
                       }`}
                     >
-                      <p className="text-sm font-semibold text-[#0F2A5F]">
+                      <p className="text-sm font-semibold text-text-primary">
                         {st.firstName} {st.lastName}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-text-muted">
                         {st.gradeLevel} · {st.age} ans
                       </p>
                     </button>
@@ -260,19 +260,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
                     placeholder="Prénom de l’élève"
                     value={newStudentFirst}
                     onChange={(e) => setNewStudentFirst(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                    className="field-control rounded-lg px-3 py-2 text-sm"
                   />
                   <input
                     type="text"
                     placeholder="Nom de l’élève"
                     value={newStudentLast}
                     onChange={(e) => setNewStudentLast(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                    className="field-control rounded-lg px-3 py-2 text-sm"
                   />
                   <select
                     value={newStudentLevel}
                     onChange={(e) => setNewStudentLevel(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                    className="field-control rounded-lg px-3 py-2 text-sm"
                   >
                     {CLASSES_DETAILLEES.map((lvl) => (
                       <option key={lvl} value={lvl}>
@@ -285,7 +285,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
                     placeholder="École / Lycée (optionnel)"
                     value={newStudentSchool}
                     onChange={(e) => setNewStudentSchool(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                    className="field-control rounded-lg px-3 py-2 text-sm"
                   />
                 </div>
               )}
@@ -293,15 +293,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Modalité des cours</label>
+                <label className="block text-xs font-semibold text-text-secondary">Modalité des cours</label>
                 <div className="mt-1.5 grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setMode('domicile')}
-                    className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                    className={`aged-focus rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                       mode === 'domicile'
-                        ? 'border-[#0052CC] bg-blue-50 text-[#0052CC]'
-                        : 'border-slate-200 bg-white text-slate-600'
+                        ? 'border-interactive bg-interactive-soft text-interactive'
+                        : 'border-border bg-surface text-text-secondary hover:border-brand-border hover:text-interactive'
                     }`}
                   >
                     À domicile
@@ -309,10 +309,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
                   <button
                     type="button"
                     onClick={() => setMode('en_ligne')}
-                    className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                    className={`aged-focus rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                       mode === 'en_ligne'
-                        ? 'border-[#0052CC] bg-blue-50 text-[#0052CC]'
-                        : 'border-slate-200 bg-white text-slate-600'
+                        ? 'border-interactive bg-interactive-soft text-interactive'
+                        : 'border-border bg-surface text-text-secondary hover:border-brand-border hover:text-interactive'
                     }`}
                   >
                     En ligne
@@ -321,11 +321,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Commune</label>
+                <label className="block text-xs font-semibold text-text-secondary">Commune</label>
                 <select
                   value={commune}
                   onChange={(e) => setCommune(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm"
                 >
                   {COMMUNES_ABIDJAN.map((c) => (
                     <option key={c} value={c}>
@@ -338,7 +338,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
 
             {mode === 'domicile' && (
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-text-secondary">
                   Adresse complète (Quartier, rue, repère)
                 </label>
                 <input
@@ -346,36 +346,36 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Ex: Cocody Riviera 2, Rue des Jardins, Villa 14"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm"
                 />
               </div>
             )}
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Date de début</label>
+                <label className="block text-xs font-semibold text-text-secondary">Date de début</label>
                 <input
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm tabular-nums"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm tabular-nums"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Heure souhaitée</label>
+                <label className="block text-xs font-semibold text-text-secondary">Heure souhaitée</label>
                 <input
                   type="time"
                   value={timeSlot}
                   onChange={(e) => setTimeSlot(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm tabular-nums"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm tabular-nums"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Fréquence</label>
+                <label className="block text-xs font-semibold text-text-secondary">Fréquence</label>
                 <select
                   value={frequency}
                   onChange={(e) => setFrequency(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm"
                 >
                   {FREQUENCES_COURS.map((f) => (
                     <option key={f} value={f}>
@@ -388,13 +388,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-text-secondary">
                   Nombre d’heures par séance
                 </label>
                 <select
                   value={hoursPerSession}
                   onChange={(e) => setHoursPerSession(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm tabular-nums"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm tabular-nums"
                 >
                   {[1, 2, 3, 4].map((h) => (
                     <option key={h} value={h}>
@@ -405,13 +405,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-text-secondary">
                   Nombre total de séances
                 </label>
                 <select
                   value={sessionsCount}
                   onChange={(e) => setSessionsCount(Number(e.target.value))}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm tabular-nums"
+                  className="field-control mt-1.5 w-full rounded-lg px-3 py-2.5 text-sm tabular-nums"
                 >
                   {[4, 6, 8, 12, 16, 20].map((s) => (
                     <option key={s} value={s}>
@@ -422,19 +422,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
               </div>
             </div>
 
-            <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-blue-100 bg-blue-50/60 p-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-border bg-surface-muted p-4 sm:flex-row sm:items-center">
               <div>
-                <p className="text-xs font-medium text-slate-600">Estimation totale du forfait</p>
-                <p className="font-['Poppins'] text-xl font-bold text-[#0F2A5F] tabular-nums">
+                <p className="text-xs font-medium text-text-secondary">Estimation totale du forfait</p>
+                <p className="text-xl font-semibold text-text-primary tabular-nums">
                   {formatFCFA(totalAmount)}
                 </p>
-                <p className="text-xs text-slate-500 tabular-nums">
+                <p className="text-xs text-text-muted tabular-nums">
                   {sessionsCount} séances × {hoursPerSession}h × {formatFCFA(activeTutor.hourlyRate)}/h
                 </p>
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0052CC] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0042A6] transition-colors whitespace-nowrap"
+                className="aged-focus btn-primary inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-5 py-2.5 text-sm font-medium"
               >
                 Vérifier le résumé
                 <ArrowRight className="h-4 w-4" />
@@ -443,64 +443,64 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
           </form>
         ) : (
           <div className="space-y-5 p-6">
-            <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="flex items-center gap-4 rounded-xl border border-border bg-surface-muted p-4">
               <Avatar src={activeTutor.avatarUrl} name={activeTutor.name} size="lg" />
               <div>
-                <p className="text-sm font-bold text-[#0F2A5F]">{activeTutor.name}</p>
-                <p className="text-xs text-slate-600">
+                <p className="text-sm font-semibold text-text-primary">{activeTutor.name}</p>
+                <p className="text-xs text-text-secondary">
                   {subject} · {activeTutor.commune} · {formatFCFA(activeTutor.hourlyRate)}/h
                 </p>
-                <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-[#0052CC]">
+                <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  Répétiteur vérifié AGED (CNI & diplômes contrôlés)
+                  Répétiteur vérifié AGED (CNI &amp; diplômes contrôlés)
                 </p>
               </div>
             </div>
 
-            <dl className="grid gap-3 rounded-xl border border-slate-200 p-4 text-sm sm:grid-cols-2">
+            <dl className="grid gap-3 rounded-xl border border-border p-4 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs text-slate-500">Élève</dt>
-                <dd className="font-semibold text-[#111C2D]">
+                <dt className="text-xs text-text-muted">Élève</dt>
+                <dd className="font-semibold text-text-primary">
                   {creatingStudent
                     ? `${newStudentFirst} ${newStudentLast} (${newStudentLevel})`
                     : `${chosenStudent?.firstName} ${chosenStudent?.lastName} (${chosenStudent?.gradeLevel})`}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Fréquence & Volume</dt>
-                <dd className="font-semibold text-[#111C2D] tabular-nums">
+                <dt className="text-xs text-text-muted">Fréquence &amp; Volume</dt>
+                <dd className="font-semibold text-text-primary tabular-nums">
                   {frequency} · {sessionsCount} séances ({sessionsCount * hoursPerSession}h)
                 </dd>
               </div>
               <div className="flex items-start gap-2">
-                <Calendar className="mt-0.5 h-4 w-4 text-slate-400 shrink-0" />
+                <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 <div>
-                  <dt className="text-xs text-slate-500">Début & Horaire</dt>
-                  <dd className="font-medium text-[#111C2D] tabular-nums">
+                  <dt className="text-xs text-text-muted">Début &amp; Horaire</dt>
+                  <dd className="font-medium text-text-primary tabular-nums">
                     Dès le {startDate} à {timeSlot}
                   </dd>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 text-slate-400 shrink-0" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 <div>
-                  <dt className="text-xs text-slate-500">Lieu</dt>
-                  <dd className="font-medium text-[#111C2D]">
+                  <dt className="text-xs text-text-muted">Lieu</dt>
+                  <dd className="font-medium text-text-primary">
                     {mode === 'domicile' ? `${address}, ${commune}` : 'En ligne (Visioconférence)'}
                   </dd>
                 </div>
               </div>
             </dl>
 
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-950">
+            <div className="rounded-xl border border-brand-border bg-brand-soft p-4 text-xs leading-relaxed text-text-secondary">
               <div className="flex items-start gap-2.5">
-                <Lock className="mt-0.5 h-4 w-4 text-[#F57C00] shrink-0" />
+                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                 <div>
-                  <p className="font-semibold text-[#0F2A5F]">
+                  <p className="font-semibold text-text-primary">
                     Règle de sécurité AGED — Paiement centralisé obligatoire
                   </p>
-                  <p className="mt-1 text-slate-700">
-                    Le règlement de <strong className="tabular-nums">{formatFCFA(totalAmount)}</strong> s’effectue
+                  <p className="mt-1 text-text-secondary">
+                    Le règlement de <strong className="tabular-nums text-text-primary">{formatFCFA(totalAmount)}</strong> s’effectue
                     exclusivement auprès d’AGED via <strong>Wave, Orange Money ou MTN MoMo</strong> (jamais
                     directement au répétiteur). Un reçu officiel et une garantie de remplacement sont inclus.
                   </p>
@@ -509,17 +509,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
             </div>
 
             {!user && (
-              <div className="rounded-lg border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-[#0F2A5F]">
+              <div className="rounded-lg border border-border bg-surface-muted px-4 py-3 text-xs text-text-secondary">
                 Mode démo actif : en confirmant, vous serez automatiquement connecté au compte parent démo
-                (<strong>Mme Aminata Ouattara</strong>) pour finaliser le paiement.
+                (<strong className="text-text-primary">Mme Aminata Ouattara</strong>) pour finaliser le paiement.
               </div>
             )}
 
-            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col-reverse gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="aged-focus btn-secondary inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Modifier
@@ -527,7 +527,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
               <button
                 type="button"
                 onClick={handleConfirmBooking}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF9800] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F57C00] transition-colors"
+                className="aged-focus btn-primary inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 Confirmer et procéder au paiement ({formatFCFA(totalAmount)})

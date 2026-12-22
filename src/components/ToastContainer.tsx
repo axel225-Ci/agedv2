@@ -27,8 +27,8 @@ export const ToastContainer: React.FC = () => {
             : toast.variant === 'warning'
             ? 'border-amber-200 bg-white text-amber-700'
             : toast.variant === 'error'
-            ? 'border-red-200 bg-white text-red-700'
-            : 'border-blue-200 bg-white text-[#0052CC]';
+            ? 'border-red-200 bg-surface text-danger'
+            : 'border-brand-border bg-surface text-brand';
 
         return (
           <div
@@ -38,16 +38,16 @@ export const ToastContainer: React.FC = () => {
           >
             <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-[#111C2D]">{toast.title}</p>
+              <p className="text-sm font-semibold text-text-primary">{toast.title}</p>
               {toast.description && (
-                <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{toast.description}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-text-secondary">{toast.description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dismissToast(toast.id)}
               aria-label="Fermer la notification"
-              className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="aged-focus rounded-md p-1 text-text-muted hover:bg-surface-muted hover:text-interactive"
             >
               <X className="h-4 w-4" />
             </button>

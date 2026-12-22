@@ -1,42 +1,64 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0052CC;
-  --color-primary-hover: #0042A6;
-  --color-primary-deep: #0F2A5F;
-  --color-primary-soft: #EEF4FF;
-  --color-secondary: #FF9800;
-  --color-secondary-hover: #F57C00;
-  --color-secondary-soft: #FFF7ED;
-  --color-success: #16A34A;
+  /* ==========================================================================
+     AGED — Identité Visuelle Officielle (Règle 60 / 30 / 10)
+     60 % Blanc (#FFFFFF) · 30 % Gris bleuté clair (#EEF1F5) · 10 % Bleu (#0070E0)
+     ========================================================================== */
+
+  /* 10 % — Bleu de marque & d'interaction AGED */
+  --color-brand: #0070E0;
+  --color-brand-hover: #005BB8;
+  --color-brand-active: #004A96;
+  --color-brand-soft: #EBF4FF;
+  --color-brand-border: #B3D4F7;
+
+  --color-primary: #0070E0;
+  --color-primary-hover: #005BB8;
+  --color-primary-active: #004A96;
+  --color-primary-soft: #EBF4FF;
+
+  --color-interactive: #0070E0;
+  --color-interactive-hover: #005BB8;
+  --color-interactive-active: #004A96;
+  --color-interactive-soft: #EBF4FF;
+  --color-focus-ring: #0070E0;
+
+  /* 60 % — Surfaces blanches principales */
+  --color-canvas: #FFFFFF;
+  --color-surface: #FFFFFF;
+
+  /* 30 % — Gris bleuté clair (alternance, recherche, filtres, blocs informatifs) */
+  --color-surface-muted: #EEF1F5;
+  --color-surface-subtle: #F6F8FA;
+
+  /* Bordures neutres discrètes */
+  --color-border: #D8E0EA;
+  --color-border-strong: #B8C4D4;
+
+  /* Hiérarchie typographique neutre (contraste WCAG AA sur #FFFFFF et #EEF1F5) */
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+  --color-text-muted: #5C6778;
+
+  /* États désactivés neutres */
+  --color-disabled-bg: #E5E9EF;
+  --color-disabled-text: #8A94A6;
+
+  /* Couleurs fonctionnelles de statut uniquement (jamais de branding) */
+  --color-success: #15803D;
   --color-success-soft: #F0FDF4;
+  --color-warning: #B45309;
+  --color-warning-soft: #FFFBEB;
   --color-danger: #DC2626;
   --color-danger-soft: #FEF2F2;
-  --color-surface: #FFFFFF;
-  --color-canvas: #F8FAFC;
-  --color-canvas-alt: #F9F9FF;
-  --color-border: #E2E8F0;
-  --color-ink: #111C2D;
-  --color-ink-muted: #475569;
 
-  /* AGED — Identité institutionnelle (pages publiques refondues) */
-  --color-navy: #142B50;
-  --color-navy-deep: #0E203D;
-  --color-navy-soft: #3A5078;
-  --color-ivory: #F7F6F2;
-  --color-ivory-deep: #EFECE4;
-  --color-accent: #E9A33B;
-  --color-accent-deep: #D99128;
-  --color-accent-ink: #8A5A12;
-  --color-line: #E2DDD3;
-  --color-line-strong: #CFC8BA;
-  --color-ink-soft: #525E70;
-  --color-ink-faint: #6B7688;
-
-  --shadow-card: 0 12px 28px -18px rgb(20 43 80 / 0.28);
-  --shadow-float: 0 18px 40px -24px rgb(20 43 80 / 0.35);
+  /* Élévation discrète & courbes */
+  --shadow-card: 0 10px 26px -18px rgb(17 24 39 / 0.16);
+  --shadow-float: 0 18px 36px -22px rgb(17 24 39 / 0.22);
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Typographie éditoriale & interface */
   --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -52,6 +74,9 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    accent-color: var(--color-interactive);
   }
 
   img, svg, video {
@@ -59,11 +84,17 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
   }
 
   button, a, input, select, textarea {
-    outline-color: #0052CC;
+    outline-color: var(--color-focus-ring);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    accent-color: var(--color-interactive);
   }
 }
 
@@ -76,7 +107,7 @@
 }
 
 .glass-header {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -93,8 +124,73 @@
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+/* Composants interactifs standardisés — Identité bleue AGED (#0070E0) */
+.aged-focus {
+  outline: none;
+}
+.aged-focus:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-focus-ring);
+}
+
+.btn-primary {
+  background-color: var(--color-interactive);
+  color: #ffffff;
+  transition: background-color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-interactive-hover);
+}
+.btn-primary:active:not(:disabled) {
+  background-color: var(--color-interactive-active);
+  transform: scale(0.985);
+}
+.btn-primary:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-interactive);
+  border: 1px solid var(--color-brand-border);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-interactive-soft);
+  border-color: var(--color-interactive);
+}
+.btn-secondary:active:not(:disabled) {
+  background-color: #dbeafe;
+  color: var(--color-interactive-active);
+  transform: scale(0.985);
+}
+.btn-secondary:disabled {
+  background-color: var(--color-disabled-bg);
+  border-color: var(--color-border);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.field-control {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.field-control:focus {
+  outline: none;
+  border-color: var(--color-interactive);
+  box-shadow: 0 0 0 3px rgb(0 112 224 / 0.16);
+}
+.field-control:disabled {
+  background-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
 }
 
 /* Entrée discrète des modales (CSS, sans dépendance) */
@@ -111,15 +207,6 @@
 }
 .aged-dialog-in {
   animation: aged-dialog-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-.animate-float-slow {
-  animation: float-slow 5s ease-in-out infinite;
 }
 
 /* Conteneur de masque typographique (préserve jambages et accents français) */
