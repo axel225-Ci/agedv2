@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Search,
@@ -21,9 +21,6 @@ import {
 } from '@/constants';
 import heroBrandImg from '@/assets/images/hero-aged-brand.jpg';
 import { useAppData } from '@/context/AppDataContext';
-import { TeacherProfile } from '@/types';
-import { TutorCard } from '@/components/TutorCard';
-import { BookingModal } from '@/components/BookingModal';
 import {
   AnimatedCounter,
   MaskedImageReveal,
@@ -155,26 +152,21 @@ const SearchField: React.FC<{
 );
 
 export const HomePage: React.FC = () => {
-  const { tutors, testimonials, faqs, siteSettings } = useAppData();
+  const { testimonials, faqs, siteSettings } = useAppData();
+  const navigate = useNavigate();
 
   const [subject, setSubject] = useState('');
   const [commune, setCommune] = useState('');
   const [level, setLevel] = useState('');
   const [openFaqId, setOpenFaqId] = useState<number | null>(faqs[0]?.id ?? null);
-  const [bookingTutor, setBookingTutor] = useState<TeacherProfile | null>(null);
-
-  const validatedTutors = tutors.filter((t) => t.validationStatus === 'validated');
-  const filteredTutors = validatedTutors.filter((t) => {
-    if (subject && !t.subjects.includes(subject)) return false;
-    if (commune && t.commune !== commune) return false;
-    if (level && !t.gradeLevels.includes(level)) return false;
-    return true;
-  });
-  const recommendedTutors = (filteredTutors.length > 0 ? filteredTutors : validatedTutors).slice(0, 3);
 
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    document.getElementById('tutors-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const params = new URLSearchParams();
+    if (subject) params.set('subject', subject);
+    if (commune) params.set('commune', commune);
+    if (level) params.set('level', level);
+    navigate(`/contact${params.toString() ? `?${params.toString()}` : ''}`);
   };
 
   return (
@@ -207,12 +199,12 @@ export const HomePage: React.FC = () => {
                 y={10}
                 className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
-                <a
-                  href="#tutors-title"
+                <Link
+                  to="/contact"
                   className="aged-focus btn-primary inline-flex items-center justify-center whitespace-nowrap rounded-lg px-6 py-3.5 text-sm font-medium"
                 >
                   Trouver un répétiteur
-                </a>
+                </Link>
                 <Link
                   to="/choisir-profil"
                   className="aged-focus btn-secondary inline-flex items-center justify-center whitespace-nowrap rounded-lg px-6 py-3.5 text-sm font-medium"
@@ -363,13 +355,13 @@ export const HomePage: React.FC = () => {
               title="Démarrez les cours en 4 étapes simples"
             />
             <MaskedSectionReveal delay={0.14}>
-              <a
-                href="#tutors-title"
+              <Link
+                to="/contact"
                 className="aged-focus group inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-interactive-hover underline decoration-brand-border underline-offset-4 transition-colors hover:text-interactive hover:decoration-interactive"
               >
-                Explorer les répétiteurs disponibles
+                Demander un répétiteur
                 <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
+              </Link>
             </MaskedSectionReveal>
           </div>
 
@@ -396,30 +388,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ─────────────── 7. RÉPÉTITEURS RECOMMANDÉS (60 % Blanc #FFFFFF) ─────────────── */}
-      <section aria-labelledby="tutors-title" className="bg-canvas py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <SectionHeader id="tutors-title" eyebrow="Répétiteurs certifiés" title="Profils recommandés à Abidjan" />
-          </div>
-
-          <StaggerContainer className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {recommendedTutors.map((tutor, idx) => (
-              <StaggerItem key={tutor.id} className="min-w-0">
-                <TutorCard
-                  tutor={tutor}
-                  onBook={(t) => setBookingTutor(t)}
-                  maskedPhoto
-                  photoDelay={0.08 + idx * 0.09}
-                  showRate={false}
-                />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* ─────────────── 8. PROGRAMMES SCOLAIRES (30 % Gris bleuté clair #EEF1F5) ─────────────── */}
+      {/* ─────────────── 7. PROGRAMMES SCOLAIRES (30 % Gris bleuté clair #EEF1F5) ─────────────── */}
       <section aria-labelledby="programs-title" className="border-y border-border bg-surface-muted py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -623,8 +592,6 @@ export const HomePage: React.FC = () => {
           </MaskedSectionReveal>
         </div>
       </section>
-
-      <BookingModal tutor={bookingTutor} onClose={() => setBookingTutor(null)} />
     </div>
   );
 };
