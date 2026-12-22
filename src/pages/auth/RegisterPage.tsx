@@ -9,6 +9,8 @@ import {
   ArrowLeft,
   ShieldCheck,
   FileText,
+  ChevronDown,
+  Check,
 } from 'lucide-react';
 import {
   COMMUNES_ABIDJAN,
@@ -17,11 +19,28 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { useAppData } from '@/context/AppDataContext';
 
-const SUBJECT_CATEGORIES = ['Scientifique', 'Littéraire', 'Général'] as const;
-const TUTOR_LEVEL_OPTIONS = [
-  'Primaire (CP1 - CM2)',
-  'Collège (6ème - 3ème)',
-  'Lycée (2nde - Terminale)',
+const SUBJECT_CATEGORIES = [
+  'Scientifique',
+  'Littéraire',
+  'Général (Scientifique et Littéraire)',
+] as const;
+
+const SCHOOL_CYCLES = [
+  {
+    id: 'primaire',
+    label: 'Primaire',
+    classes: ['CP1', 'CP2', 'CE1', 'CE2', 'CM1', 'CM2'],
+  },
+  {
+    id: 'college',
+    label: 'Collège',
+    classes: ['6ème', '5ème', '4ème', '3ème'],
+  },
+  {
+    id: 'lycee',
+    label: 'Lycée',
+    classes: ['2nde', '1ère', 'Terminale'],
+  },
 ] as const;
 
 export const RegisterPage: React.FC = () => {
@@ -55,10 +74,8 @@ export const RegisterPage: React.FC = () => {
   const [tQuartier, setTQuartier] = useState<string>('Angré 8e Tranche');
   const [tLanguages, setTLanguages] = useState<string[]>(['Français']);
   const [tSubjects, setTSubjects] = useState<string[]>(['Scientifique']);
-  const [tLevels, setTLevels] = useState<string[]>(['Collège (6ème - 3ème)', 'Lycée (2nde - Terminale)']);
-  const [tExperience, setTExperience] = useState<number>(3);
-  const [tDiplomaText, setTDiplomaText] = useState('');
-  const [tBio, setTBio] = useState('');
+  const [tLevels, setTLevels] = useState<string[]>([]);
+  const [openCycle, setOpenCycle] = useState<string | null>(null);
   const [cvFile, setCvFile] = useState<string>('CV_Candidat_AGED_2026.pdf');
   const [diplomaFile, setDiplomaFile] = useState<string>('Diplome_Academique.pdf');
   const [cniFile, setCniFile] = useState<string>('CNI_Cote_Ivoire.pdf');
@@ -95,16 +112,7 @@ export const RegisterPage: React.FC = () => {
         return 'Veuillez sélectionner au moins une catégorie de matières.';
       }
       if (tLevels.length === 0) {
-        return 'Veuillez sélectionner au moins un niveau enseigné.';
-      }
-      if (!Number.isFinite(tExperience) || tExperience < 1) {
-        return 'Veuillez indiquer vos années d’expérience (minimum 1 an).';
-      }
-      if (!tDiplomaText.trim()) {
-        return 'Veuillez renseigner votre diplôme principal.';
-      }
-      if (!tBio.trim()) {
-        return 'Veuillez rédiger une courte présentation pédagogique.';
+        return 'Veuillez sélectionner au moins une classe dans Primaire, Collège ou Lycée.';
       }
       return null;
     }
@@ -189,10 +197,10 @@ export const RegisterPage: React.FC = () => {
       gender: tGender,
       email: tEmail.trim(),
       phone: tPhone.trim(),
-      shortBio: tBio.trim().slice(0, 120) || 'Candidat répétiteur AGED.',
-      bio: tBio.trim() || 'Enseignant motivé souhaitant accompagner les élèves en Côte d’Ivoire.',
-      diplomas: tDiplomaText.trim() ? [tDiplomaText.trim()] : ['Licence / Master universitaire'],
-      experienceYears: tExperience,
+      shortBio: 'Candidat répétiteur AGED.',
+      bio: 'Enseignant motivé souhaitant accompagner les élèves en Côte d’Ivoire.',
+      diplomas: ['Diplôme vérifié par AGED'],
+      experienceYears: 1,
       hourlyRate: 4500,
       monthlyRateEstimate: 4500 * 22,
       city: 'Abidjan',
@@ -439,7 +447,7 @@ export const RegisterPage: React.FC = () => {
                   {tutorStep === 1
                     ? 'Informations personnelles & localisation'
                     : tutorStep === 2
-                    ? 'Matières, niveaux & expérience'
+                    ? 'Matières & classes enseignées'
                     : 'Dépôt des pièces obligatoires (CV, Diplômes, CNI)'}
                 </h2>
               </div>
@@ -578,12 +586,12 @@ export const RegisterPage: React.FC = () => {
             )}
 
             {tutorStep === 2 && (
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div>
                   <label className="block text-xs font-semibold text-text-secondary">
                     Catégories de matières enseignées (sélection multiple) *
                   </label>
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-2.5 flex flex-wrap gap-2">
                     {SUBJECT_CATEGORIES.map((cat) => (
                       <button
                         key={cat}
@@ -602,62 +610,92 @@ export const RegisterPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-text-secondary">Niveaux enseignés *</label>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {TUTOR_LEVEL_OPTIONS.map((lvl) => (
-                      <button
-                        key={lvl}
-                        type="button"
-                        onClick={() => toggleItem(tLevels, lvl, setTLevels)}
-                        className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-                          tLevels.includes(lvl)
-                            ? 'border-interactive bg-interactive text-white'
-                            : 'border-border bg-white text-text-secondary hover:bg-surface-muted'
-                        }`}
-                      >
-                        {lvl}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
                   <label className="block text-xs font-semibold text-text-secondary">
-                    Années d’expérience *
+                    Niveaux et classes enseignés (sélection multiple) *
                   </label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={35}
-                    required
-                    value={tExperience}
-                    onChange={(e) => setTExperience(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm tabular-nums sm:max-w-xs"
-                  />
-                </div>
+                  <div className="mt-2.5 grid gap-3 sm:grid-cols-3">
+                    {SCHOOL_CYCLES.map((cycle) => {
+                      const isOpen = openCycle === cycle.id;
+                      const selectedInCycle = cycle.classes.filter((cls) => tLevels.includes(cls));
 
-                <div>
-                  <label className="block text-xs font-semibold text-text-secondary">Diplôme principal *</label>
-                  <input
-                    type="text"
-                    required
-                    value={tDiplomaText}
-                    onChange={(e) => setTDiplomaText(e.target.value)}
-                    placeholder="Ex: Master Mathématiques — UFHB Cocody / CAPES ENS Abidjan"
-                    className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
-                  />
-                </div>
+                      return (
+                        <div
+                          key={cycle.id}
+                          className={`rounded-xl border transition-colors ${
+                            isOpen || selectedInCycle.length > 0
+                              ? 'border-interactive/60 bg-surface'
+                              : 'border-border bg-surface'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setOpenCycle(isOpen ? null : cycle.id)}
+                            aria-expanded={isOpen}
+                            className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left text-sm font-semibold text-text-primary"
+                          >
+                            <span className="flex items-center gap-2">
+                              <span>{cycle.label}</span>
+                              {selectedInCycle.length > 0 && (
+                                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-interactive px-1.5 text-[11px] font-semibold text-white">
+                                  {selectedInCycle.length}
+                                </span>
+                              )}
+                            </span>
+                            <ChevronDown
+                              className={`h-4 w-4 shrink-0 text-interactive transition-transform duration-200 ${
+                                isOpen ? 'rotate-180' : ''
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </button>
 
-                <div>
-                  <label className="block text-xs font-semibold text-text-secondary">Présentation pédagogique *</label>
-                  <textarea
-                    rows={3}
-                    required
-                    value={tBio}
-                    onChange={(e) => setTBio(e.target.value)}
-                    placeholder="Décrivez votre approche pédagogique et vos résultats avec les élèves..."
-                    className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
-                  />
+                          {isOpen && (
+                            <div className="border-t border-border px-3 py-2.5 space-y-1">
+                              {cycle.classes.map((cls) => {
+                                const checked = tLevels.includes(cls);
+                                return (
+                                  <button
+                                    key={cls}
+                                    type="button"
+                                    onClick={() => toggleItem(tLevels, cls, setTLevels)}
+                                    className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                                      checked
+                                        ? 'bg-brand-soft text-interactive'
+                                        : 'text-text-secondary hover:bg-surface-muted hover:text-text-primary'
+                                    }`}
+                                  >
+                                    <span>{cls}</span>
+                                    <span
+                                      className={`flex h-4 w-4 items-center justify-center rounded border ${
+                                        checked
+                                          ? 'border-interactive bg-interactive text-white'
+                                          : 'border-border-strong bg-white'
+                                      }`}
+                                    >
+                                      {checked && <Check className="h-3 w-3" strokeWidth={2.5} />}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {tLevels.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {tLevels.map((cls) => (
+                        <span
+                          key={cls}
+                          className="inline-flex items-center gap-1 rounded-md bg-brand-soft px-2.5 py-1 text-xs font-medium text-interactive"
+                        >
+                          {cls}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             )}
