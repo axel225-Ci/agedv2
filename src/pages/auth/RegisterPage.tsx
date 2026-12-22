@@ -172,6 +172,10 @@ export const RegisterPage: React.FC = () => {
 
   const handleTutorSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (tutorStep !== 3) {
+      handleNextTutorStep();
+      return;
+    }
     const err1 = validateTutorStep(1);
     if (err1) {
       setTutorStep(1);
@@ -769,6 +773,7 @@ export const RegisterPage: React.FC = () => {
 
               {tutorStep < 3 ? (
                 <button
+                  key="tutor-next-step"
                   type="button"
                   onClick={handleNextTutorStep}
                   className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
@@ -778,6 +783,7 @@ export const RegisterPage: React.FC = () => {
                 </button>
               ) : (
                 <button
+                  key="tutor-submit-step"
                   type="submit"
                   className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
                 >
