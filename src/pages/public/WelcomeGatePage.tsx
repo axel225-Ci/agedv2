@@ -8,7 +8,7 @@ export const WelcomeGatePage: React.FC = () => {
   return (
     <div className="flex min-h-screen w-full max-w-full flex-col justify-between overflow-x-clip bg-canvas px-4 py-8 text-text-primary sm:px-6 sm:py-12">
       {/* En-tête de marque */}
-      <MaskedSectionReveal trigger="mount" y={6} duration={0.42}>
+      <MaskedSectionReveal trigger="mount" y={6}>
         <header className="mx-auto flex w-full max-w-5xl items-center justify-between">
           <Link to="/accueil" className="aged-focus rounded-md" aria-label="AGED — Accéder au site">
             <BrandLogo />
@@ -55,7 +55,6 @@ export const WelcomeGatePage: React.FC = () => {
                   as="h2"
                   trigger="mount"
                   delay={0.28}
-                  duration={0.68}
                   className="mt-5 font-serif text-2xl font-medium text-text-primary sm:text-3xl"
                 >
                   Espace Familles
@@ -112,7 +111,6 @@ export const WelcomeGatePage: React.FC = () => {
                   as="h2"
                   trigger="mount"
                   delay={0.36}
-                  duration={0.68}
                   className="mt-5 font-serif text-2xl font-medium text-text-primary sm:text-3xl"
                 >
                   Espace Répétiteurs
@@ -159,7 +157,7 @@ export const WelcomeGatePage: React.FC = () => {
       </main>
 
       {/* Pied de page discret */}
-      <MaskedSectionReveal trigger="mount" delay={0.38} y={0} duration={0.4}>
+      <MaskedSectionReveal trigger="mount" delay={0.38} y={0}>
         <footer className="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-2 border-t border-border pt-6 text-xs text-text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} AGED — Excellence Académique à Domicile · Côte d’Ivoire</p>
           <p className="font-medium text-brand">Wave · Orange Money · MTN MoMo</p>

@@ -17,7 +17,7 @@ export const ServicesPage: React.FC = () => {
           >
             Un accompagnement sur-mesure du CP1 jusqu’aux examens nationaux
           </MaskedTextReveal>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
+          <p className="mt-4 text-base leading-relaxed text-text-secondary">
             Toutes nos formules respectent le programme officiel du Ministère de l’Éducation Nationale
             de Côte d’Ivoire et bénéficient de la garantie qualité AGED.
           </p>
@@ -27,22 +27,22 @@ export const ServicesPage: React.FC = () => {
           {SERVICES_AGED.map((service) => (
             <article
               key={service.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-interactive/35 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 transition-all hover:border-interactive/35 hover:shadow-md"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-slate-500">
+                <div className="flex items-center justify-between text-xs text-text-muted">
                   <span className="font-semibold text-interactive">{service.level}</span>
-                  <span className="font-medium text-slate-700 tabular-nums">{service.rate}</span>
+                  <span className="font-medium text-text-secondary tabular-nums">{service.rate}</span>
                 </div>
                 <h2 className="mt-3 font-['Poppins'] text-lg font-bold text-text-primary">
                   {service.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{service.summary}</p>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{service.summary}</p>
 
-                <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-4 text-sm text-slate-700">
+                <ul className="mt-5 space-y-2.5 border-t border-border pt-4 text-sm text-text-secondary">
                   {service.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 text-[#16A34A] shrink-0" aria-hidden="true" />
+                      <Check className="mt-0.5 h-4 w-4 text-success shrink-0" aria-hidden="true" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -52,7 +52,7 @@ export const ServicesPage: React.FC = () => {
               <div className="mt-6 pt-2">
                 <Link
                   to="/repetiteurs"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-surface-muted px-4 py-2.5 text-sm font-semibold text-text-primary hover:border-interactive hover:bg-interactive hover:text-white transition-colors"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface-muted px-4 py-2.5 text-sm font-semibold text-text-primary hover:border-interactive hover:bg-interactive hover:text-white transition-colors"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   Trouver un répétiteur pour ce programme
@@ -62,14 +62,14 @@ export const ServicesPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-12 rounded-2xl border border-slate-200 bg-white p-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="mt-12 rounded-2xl border border-border bg-white p-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-6 w-6 text-brand shrink-0" />
             <div>
               <h3 className="text-base font-bold text-text-primary">
                 Besoin d’un programme multi-matières ou d’un stage intensif de vacances ?
               </h3>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-text-secondary">
                 Consultez nos forfaits transparents en FCFA ou demandez un planning personnalisé.
               </p>
             </div>

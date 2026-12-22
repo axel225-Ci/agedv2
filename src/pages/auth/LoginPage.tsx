@@ -100,7 +100,7 @@ export const LoginPage: React.FC = () => {
                 </p>
 
                 {forgotSent ? (
-                  <div className="mt-6 rounded-xl border border-green-200 bg-green-50 p-5 text-sm text-green-900">
+                  <div className="mt-6 rounded-xl border border-green-200 bg-success-soft p-5 text-sm text-green-900">
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2 className="mt-0.5 h-5 w-5 text-green-600 shrink-0" />
                       <div>
@@ -123,7 +123,7 @@ export const LoginPage: React.FC = () => {
                     className="mt-6 space-y-4"
                   >
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">
+                      <label className="block text-xs font-semibold text-text-secondary">
                         Email ou téléphone (+225)
                       </label>
                       <input
@@ -132,7 +132,7 @@ export const LoginPage: React.FC = () => {
                         value={forgotTarget}
                         onChange={(e) => setForgotTarget(e.target.value)}
                         placeholder="ex: aminata.ouattara@aged-ci.example"
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                        className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                       />
                     </div>
                     <button
@@ -228,7 +228,7 @@ export const LoginPage: React.FC = () => {
                   </button>
                 </form>
 
-                <p className="mt-6 text-center text-sm text-slate-600">
+                <p className="mt-6 text-center text-sm text-text-secondary">
                   {isTeacherMode ? (
                     <>
                       Pas encore inscrit comme répétiteur ?{' '}

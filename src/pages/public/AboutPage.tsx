@@ -17,7 +17,7 @@ export const AboutPage: React.FC = () => {
           >
             Professionnaliser le soutien scolaire à domicile en Côte d’Ivoire
           </MaskedTextReveal>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
+          <p className="mt-4 text-base leading-relaxed text-text-secondary">
             Fondée à Abidjan par des enseignants et cadres éducatifs ivoiriens, AGED (Excellence
             Académique à Domicile) est née d’un constat simple : trouver un répétiteur fiable,
             compétent et ponctuel ne devrait jamais relever du hasard ou de discussions informelles
@@ -27,24 +27,24 @@ export const AboutPage: React.FC = () => {
 
         {/* Mission & Vision */}
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-7">
+          <div className="rounded-2xl border border-border bg-white p-7">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-interactive">
               <Compass className="h-5 w-5" />
             </div>
             <h2 className="mt-4 font-['Poppins'] text-xl font-bold text-text-primary">Notre Mission</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="mt-3 text-sm leading-relaxed text-text-secondary">
               Offrir à chaque famille ivoirienne un accès transparent à des répétiteurs rigoureusement
               sélectionnés, tout en garantissant un cadre contractuel, financier et pédagogique
               irréprochable du primaire jusqu’au Baccalauréat.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-7">
+          <div className="rounded-2xl border border-border bg-white p-7">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-interactive">
               <Award className="h-5 w-5" />
             </div>
             <h2 className="mt-4 font-['Poppins'] text-xl font-bold text-text-primary">Notre Vision</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="mt-3 text-sm leading-relaxed text-text-secondary">
               Devenir le tiers de confiance éducatif de référence en Afrique de l’Ouest, où la réussite
               scolaire des élèves s’appuie sur la valorisation des meilleurs professeurs et sur une
               plateforme digitale simple et accessible.
@@ -64,9 +64,9 @@ export const AboutPage: React.FC = () => {
               { title: 'Ponctualité & Confiance', desc: 'Engagement contractuel sur les horaires et médiation active d’AGED en cas d’imprévu.' },
               { title: 'Excellence', desc: 'Accompagnement personnalisé centré sur la progression mesurable des notes et la réussite aux examens.' },
             ].map((val) => (
-              <div key={val.title} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div key={val.title} className="rounded-2xl border border-border bg-white p-5">
                 <h3 className="text-base font-bold text-text-primary">{val.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{val.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{val.desc}</p>
               </div>
             ))}
           </div>
@@ -81,7 +81,7 @@ export const AboutPage: React.FC = () => {
             L’équipe dirigeante AGED
           </MaskedTextReveal>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
               <Users className="h-4 w-4 text-interactive" />
               Siège social : Cocody Deux-Plateaux, Abidjan
             </span>
@@ -89,13 +89,13 @@ export const AboutPage: React.FC = () => {
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {EQUIPE_AGED.map((member) => (
-              <div key={member.name} className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div key={member.name} className="rounded-2xl border border-border bg-white p-6">
                 <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-interactive font-['Poppins'] text-lg font-bold text-white">
                   {member.initials}
                 </div>
                 <h3 className="mt-4 text-base font-bold text-text-primary">{member.name}</h3>
                 <p className="mt-0.5 text-xs font-semibold text-interactive">{member.role}</p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">{member.bio}</p>
+                <p className="mt-3 text-sm leading-relaxed text-text-secondary">{member.bio}</p>
               </div>
             ))}
           </div>
@@ -106,7 +106,7 @@ export const AboutPage: React.FC = () => {
             <ShieldCheck className="mt-0.5 h-6 w-6 text-interactive shrink-0" />
             <div>
               <h3 className="text-base font-bold text-text-primary">Prêt à offrir un suivi structuré à votre enfant ?</h3>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-text-secondary">
                 Parcourez nos répétiteurs certifiés ou contactez notre direction pédagogique.
               </p>
             </div>

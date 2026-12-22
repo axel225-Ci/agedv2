@@ -18,13 +18,13 @@ const EVENT_STYLES: Record<
   },
   availability: {
     label: 'Disponibilité',
-    badge: 'bg-green-50 text-green-700 border-green-200',
-    border: 'border-green-200 bg-green-50/60 text-green-900',
+    badge: 'bg-success-soft text-green-700 border-green-200',
+    border: 'border-green-200 bg-success-soft text-green-900',
   },
   absence: {
     label: 'Absence',
-    badge: 'bg-red-50 text-red-700 border-red-200',
-    border: 'border-red-200 bg-red-50/60 text-red-900',
+    badge: 'bg-danger-soft text-red-700 border-red-200',
+    border: 'border-red-200 bg-danger-soft text-red-900',
   },
   holiday: {
     label: 'Vacances',
@@ -184,7 +184,7 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
             className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
               activeFilter === type
                 ? EVENT_STYLES[type].badge + ' ring-1 ring-current'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                : 'border-border bg-white text-text-secondary hover:bg-surface-muted'
             }`}
           >
             {EVENT_STYLES[type].label}
@@ -197,12 +197,12 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
         {view === 'month' && (
           <div className="overflow-x-auto">
             <div className="min-w-[640px]">
-              <div className="grid grid-cols-7 border-b border-slate-200 pb-2 text-center text-xs font-semibold text-slate-500">
+              <div className="grid grid-cols-7 border-b border-border pb-2 text-center text-xs font-semibold text-text-muted">
                 {WEEK_DAYS_SHORT.map((d) => (
                   <div key={d}>{d}</div>
                 ))}
               </div>
-              <div className="grid grid-cols-7 divide-x divide-y divide-slate-100 border-x border-b border-slate-100">
+              <div className="grid grid-cols-7 divide-x divide-y divide-border border-x border-b border-border">
                 {monthMatrix.map((cell) => {
                   const dayEvents = filteredEvents.filter((e) => e.date === cell.iso);
                   const isToday = cell.iso === '2026-12-04';
@@ -213,8 +213,8 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
                         setAnchorDate(cell.date);
                         if (dayEvents[0]) setSelectedEvent(dayEvents[0]);
                       }}
-                      className={`min-h-[88px] cursor-pointer p-1.5 transition-colors hover:bg-slate-50 ${
-                        cell.inMonth ? 'bg-white' : 'bg-slate-50/50 text-slate-400'
+                      className={`min-h-[88px] cursor-pointer p-1.5 transition-colors hover:bg-surface-muted ${
+                        cell.inMonth ? 'bg-white' : 'bg-surface-subtle text-text-muted'
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -241,7 +241,7 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
                           </button>
                         ))}
                         {dayEvents.length > 2 && (
-                          <p className="text-[10px] font-medium text-slate-500">
+                          <p className="text-[10px] font-medium text-text-muted">
                             +{dayEvents.length - 2} autre(s)
                           </p>
                         )}
@@ -261,14 +261,14 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
               return (
                 <div
                   key={day.iso}
-                  className="rounded-xl border border-slate-200 bg-slate-50/40 p-3 min-h-[160px]"
+                  className="rounded-xl border border-border bg-surface-subtle p-3 min-h-[160px]"
                 >
                   <p className="text-xs font-semibold text-text-primary capitalize">
                     {day.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}
                   </p>
                   <div className="mt-2.5 space-y-2">
                     {dayEvents.length === 0 ? (
-                      <p className="text-xs text-slate-400">Aucun événement</p>
+                      <p className="text-xs text-text-muted">Aucun événement</p>
                     ) : (
                       dayEvents.map((evt) => (
                         <button
@@ -294,7 +294,7 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
         {view === 'day' && (
           <div className="space-y-3">
             {filteredEvents.filter((e) => e.date === anchorIso).length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">
+              <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-text-muted">
                 Aucun cours ni événement enregistré pour le {anchorIso}.
               </div>
             ) : (
@@ -322,7 +322,7 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
 
       {/* Selected Event Inspector */}
       {selectedEvent && (
-        <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-center">
+        <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-border bg-surface-subtle p-4 sm:flex-row sm:items-center">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${EVENT_STYLES[selectedEvent.type].badge}`}>
@@ -330,18 +330,18 @@ export const InteractiveCalendar: React.FC<InteractiveCalendarProps> = ({
               </span>
               <span className="text-sm font-semibold text-text-primary">{selectedEvent.title}</span>
             </div>
-            <p className="flex flex-wrap items-center gap-3 text-xs text-slate-600 tabular-nums">
+            <p className="flex flex-wrap items-center gap-3 text-xs text-text-secondary tabular-nums">
               <span className="inline-flex items-center gap-1">
-                <CalendarIcon className="h-3.5 w-3.5 text-slate-400" />
+                <CalendarIcon className="h-3.5 w-3.5 text-text-muted" />
                 {selectedEvent.date}
               </span>
               <span className="inline-flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5 text-slate-400" />
+                <Clock className="h-3.5 w-3.5 text-text-muted" />
                 {selectedEvent.startTime} – {selectedEvent.endTime}
               </span>
               {selectedEvent.tutorName && <span>Répétiteur : {selectedEvent.tutorName}</span>}
             </p>
-            {selectedEvent.note && <p className="text-xs text-slate-600">{selectedEvent.note}</p>}
+            {selectedEvent.note && <p className="text-xs text-text-secondary">{selectedEvent.note}</p>}
           </div>
         </div>
       )}

@@ -138,7 +138,7 @@ export const RoleSelectionPage: React.FC = () => {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* En-tête éditorial */}
         <div className="mx-auto max-w-2xl text-center">
-          <MaskedSectionReveal trigger="mount" y={8} duration={0.4}>
+          <MaskedSectionReveal trigger="mount" y={8}>
             <p className="eyebrow text-brand">Création de compte &amp; accès personnel</p>
           </MaskedSectionReveal>
           <MaskedTextReveal
@@ -196,8 +196,7 @@ export const RoleSelectionPage: React.FC = () => {
                 <MaskedTextReveal
                   as="h2"
                   trigger="mount"
-                  delay={0.22 + idx * 0.08}
-                  duration={0.68}
+                  delay={0.22 + idx * 0.12}
                   className="mt-4 font-serif text-2xl font-medium text-text-primary sm:text-3xl"
                 >
                   {cfg.title}

@@ -8,6 +8,8 @@
 
   /* 10 % — Bleu de marque & d'interaction AGED */
   --color-brand: #0070E0;
+  --color-brand-primary: #0070E0;
+  --color-brand-primary-hover: #005BB8;
   --color-brand-hover: #005BB8;
   --color-brand-active: #004A96;
   --color-brand-soft: #EBF4FF;
@@ -56,7 +58,7 @@
   /* Élévation discrète & courbes */
   --shadow-card: 0 10px 26px -18px rgb(17 24 39 / 0.16);
   --shadow-float: 0 18px 36px -22px rgb(17 24 39 / 0.22);
-  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Typographie éditoriale & interface */
   --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
@@ -139,7 +141,7 @@
 .btn-primary {
   background-color: var(--color-interactive);
   color: #ffffff;
-  transition: background-color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-primary:hover:not(:disabled) {
   background-color: var(--color-interactive-hover);
@@ -158,7 +160,7 @@
   background-color: var(--color-surface);
   color: var(--color-interactive);
   border: 1px solid var(--color-brand-border);
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .btn-secondary:hover:not(:disabled) {
   background-color: var(--color-interactive-soft);
@@ -180,7 +182,7 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   color: var(--color-text-primary);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .field-control:focus {
   outline: none;
@@ -203,10 +205,10 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .aged-overlay-in {
-  animation: aged-overlay-in 180ms ease-out both;
+  animation: aged-overlay-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .aged-dialog-in {
-  animation: aged-dialog-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: aged-dialog-in 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Conteneur de masque typographique (préserve jambages et accents français) */

@@ -37,7 +37,7 @@ export const TutorCard: React.FC<TutorCardProps> = ({
       <div className="flex gap-4 p-5 sm:p-6">
         <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
           {maskedPhoto ? (
-            <MaskedImageReveal delay={photoDelay} duration={0.85} className="h-full w-full">
+            <MaskedImageReveal delay={photoDelay} className="h-full w-full">
               {portrait}
             </MaskedImageReveal>
           ) : (

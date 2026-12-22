@@ -130,7 +130,7 @@ export const RegisterPage: React.FC = () => {
         </div>
 
         {/* Mode Switcher */}
-        <div className="mt-6 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-1.5">
+        <div className="mt-6 grid grid-cols-2 gap-2 rounded-2xl border border-border bg-white p-1.5">
           <button
             type="button"
             onClick={() => {
@@ -140,7 +140,7 @@ export const RegisterPage: React.FC = () => {
             className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-colors ${
               mode === 'parent'
                 ? 'bg-interactive text-white'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-text-primary'
+                : 'text-text-secondary hover:bg-surface-muted hover:text-text-primary'
             }`}
           >
             <UserPlus className="h-4 w-4" />
@@ -152,7 +152,7 @@ export const RegisterPage: React.FC = () => {
             className={`flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold transition-colors ${
               mode === 'repetiteur'
                 ? 'bg-interactive text-white'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-text-primary'
+                : 'text-text-secondary hover:bg-surface-muted hover:text-text-primary'
             }`}
           >
             <GraduationCap className="h-4 w-4" />
@@ -164,13 +164,13 @@ export const RegisterPage: React.FC = () => {
         {mode === 'parent' ? (
           <form
             onSubmit={handleParentSubmit}
-            className="mt-6 space-y-5 rounded-2xl border border-slate-200 bg-white p-7 sm:p-8"
+            className="mt-6 space-y-5 rounded-2xl border border-border bg-white p-7 sm:p-8"
           >
             <div>
               <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                 Inscription Famille / Parent
               </h2>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-text-muted">
                 Créez votre espace pour enregistrer vos enfants, réserver un répétiteur certifié et
                 suivre vos paiements.
               </p>
@@ -178,64 +178,64 @@ export const RegisterPage: React.FC = () => {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Nom *</label>
+                <label className="block text-xs font-semibold text-text-secondary">Nom *</label>
                 <input
                   type="text"
                   required
                   value={pLast}
                   onChange={(e) => setPLast(e.target.value)}
                   placeholder="Ex: Ouattara"
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Prénom *</label>
+                <label className="block text-xs font-semibold text-text-secondary">Prénom *</label>
                 <input
                   type="text"
                   required
                   value={pFirst}
                   onChange={(e) => setPFirst(e.target.value)}
                   placeholder="Ex: Aminata"
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                 />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Téléphone (+225) *</label>
+                <label className="block text-xs font-semibold text-text-secondary">Téléphone (+225) *</label>
                 <input
                   type="tel"
                   required
                   value={pPhone}
                   onChange={(e) => setPPhone(e.target.value)}
                   placeholder="+225 07 XX XX XX XX"
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Email *</label>
+                <label className="block text-xs font-semibold text-text-secondary">Email *</label>
                 <input
                   type="email"
                   required
                   value={pEmail}
                   onChange={(e) => setPEmail(e.target.value)}
                   placeholder="nom@exemple.ci"
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                 />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Commune *</label>
+                <label className="block text-xs font-semibold text-text-secondary">Commune *</label>
                 <select
                   value={pCommune}
                   onChange={(e) => {
                     setPCommune(e.target.value);
                     setPQuartier(QUARTIERS_PAR_COMMUNE[e.target.value]?.[0] || '');
                   }}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                  className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3.5 py-2.5 text-sm"
                 >
                   {COMMUNES_ABIDJAN.map((c) => (
                     <option key={c} value={c}>
@@ -245,20 +245,20 @@ export const RegisterPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Quartier *</label>
+                <label className="block text-xs font-semibold text-text-secondary">Quartier *</label>
                 <input
                   type="text"
                   required
                   value={pQuartier}
                   onChange={(e) => setPQuartier(e.target.value)}
                   placeholder="Ex: Riviera 2, Zone 4C, Niangon..."
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Mot de passe *</label>
+              <label className="block text-xs font-semibold text-text-secondary">Mot de passe *</label>
               <input
                 type="password"
                 required
@@ -266,7 +266,7 @@ export const RegisterPage: React.FC = () => {
                 value={pPassword}
                 onChange={(e) => setPPassword(e.target.value)}
                 placeholder="Minimum 6 caractères"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
               />
             </div>
 
@@ -278,7 +278,7 @@ export const RegisterPage: React.FC = () => {
               <ArrowRight className="h-4 w-4" />
             </button>
 
-            <p className="text-center text-xs text-slate-500">
+            <p className="text-center text-xs text-text-muted">
               Déjà inscrit ?{' '}
               <Link to="/connexion" className="font-semibold text-interactive hover:underline">
                 Connectez-vous ici
@@ -293,7 +293,7 @@ export const RegisterPage: React.FC = () => {
             <h2 className="mt-4 font-['Poppins'] text-2xl font-bold text-text-primary">
               Validation en attente par AGED
             </h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-600">
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-text-secondary">
               Merci <strong>{tFirst} {tLast}</strong>. Votre candidature ainsi que vos pièces
               justificatives (<strong>{cvFile}</strong>, <strong>{diplomaFile}</strong>,{' '}
               <strong>{cniFile}</strong>) ont été transmises à notre direction pédagogique. Vous
@@ -308,7 +308,7 @@ export const RegisterPage: React.FC = () => {
               </Link>
               <Link
                 to="/"
-                className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-border px-5 py-2.5 text-sm font-semibold text-text-secondary hover:bg-surface-muted"
               >
                 Retour à l’accueil
               </Link>
@@ -318,9 +318,9 @@ export const RegisterPage: React.FC = () => {
           /* Guided 3-step Tutor Registration */
           <form
             onSubmit={handleTutorSubmit}
-            className="mt-6 space-y-6 rounded-2xl border border-slate-200 bg-white p-7 sm:p-8"
+            className="mt-6 space-y-6 rounded-2xl border border-border bg-white p-7 sm:p-8"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="flex items-center justify-between border-b border-border pb-4">
               <div>
                 <p className="text-xs font-semibold text-interactive">
                   Étape {tutorStep} sur 3
@@ -338,7 +338,7 @@ export const RegisterPage: React.FC = () => {
                   <span
                     key={s}
                     className={`h-2 w-8 rounded-full ${
-                      s <= tutorStep ? 'bg-interactive' : 'bg-slate-200'
+                      s <= tutorStep ? 'bg-interactive' : 'bg-border'
                     }`}
                   />
                 ))}
@@ -349,33 +349,33 @@ export const RegisterPage: React.FC = () => {
               <div className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Nom *</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Nom *</label>
                     <input
                       type="text"
                       required
                       value={tLast}
                       onChange={(e) => setTLast(e.target.value)}
                       placeholder="Ex: Kouakou"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Prénom *</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Prénom *</label>
                     <input
                       type="text"
                       required
                       value={tFirst}
                       onChange={(e) => setTFirst(e.target.value)}
                       placeholder="Ex: Marc-Olivier"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Sexe</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Sexe</label>
                     <select
                       value={tGender}
                       onChange={(e) => setTGender(e.target.value as 'M' | 'F')}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3.5 py-2.5 text-sm"
                     >
                       <option value="M">Masculin</option>
                       <option value="F">Féminin</option>
@@ -385,36 +385,36 @@ export const RegisterPage: React.FC = () => {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Téléphone (+225) *</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Téléphone (+225) *</label>
                     <input
                       type="tel"
                       required
                       value={tPhone}
                       onChange={(e) => setTPhone(e.target.value)}
                       placeholder="+225 05 XX XX XX XX"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Email *</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Email *</label>
                     <input
                       type="email"
                       required
                       value={tEmail}
                       onChange={(e) => setTEmail(e.target.value)}
                       placeholder="prof@exemple.ci"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Commune de résidence</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Commune de résidence</label>
                     <select
                       value={tCommune}
                       onChange={(e) => setTCommune(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3.5 py-2.5 text-sm"
                     >
                       {COMMUNES_ABIDJAN.map((c) => (
                         <option key={c} value={c}>
@@ -424,19 +424,19 @@ export const RegisterPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Quartier</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Quartier</label>
                     <input
                       type="text"
                       value={tQuartier}
                       onChange={(e) => setTQuartier(e.target.value)}
                       placeholder="Ex: Angré 8e Tranche"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Langues parlées</label>
+                  <label className="block text-xs font-semibold text-text-secondary">Langues parlées</label>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {['Français', 'Anglais', 'Allemand', 'Espagnol'].map((lang) => (
                       <button
@@ -446,7 +446,7 @@ export const RegisterPage: React.FC = () => {
                         className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
                           tLanguages.includes(lang)
                             ? 'border-interactive bg-brand-soft text-interactive'
-                            : 'border-slate-200 bg-white text-slate-600'
+                            : 'border-border bg-white text-text-secondary'
                         }`}
                       >
                         {lang}
@@ -460,7 +460,7 @@ export const RegisterPage: React.FC = () => {
             {tutorStep === 2 && (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-text-secondary">
                     Matières enseignées (sélection multiple)
                   </label>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -472,7 +472,7 @@ export const RegisterPage: React.FC = () => {
                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                           tSubjects.includes(sub)
                             ? 'border-interactive bg-interactive text-white'
-                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                            : 'border-border bg-white text-text-secondary hover:bg-surface-muted'
                         }`}
                       >
                         {sub}
@@ -482,7 +482,7 @@ export const RegisterPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Niveaux enseignés</label>
+                  <label className="block text-xs font-semibold text-text-secondary">Niveaux enseignés</label>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {NIVEAUX_SCOLAIRES.map((lvl) => (
                       <button
@@ -492,7 +492,7 @@ export const RegisterPage: React.FC = () => {
                         className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                           tLevels.includes(lvl)
                             ? 'border-interactive bg-interactive text-white'
-                            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                            : 'border-border bg-white text-text-secondary hover:bg-surface-muted'
                         }`}
                       >
                         {lvl}
@@ -503,7 +503,7 @@ export const RegisterPage: React.FC = () => {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-semibold text-text-secondary">
                       Années d’expérience
                     </label>
                     <input
@@ -512,11 +512,11 @@ export const RegisterPage: React.FC = () => {
                       max={35}
                       value={tExperience}
                       onChange={(e) => setTExperience(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tabular-nums"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm tabular-nums"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-semibold text-text-secondary">
                       Tarif horaire souhaité (FCFA / heure)
                     </label>
                     <input
@@ -526,30 +526,30 @@ export const RegisterPage: React.FC = () => {
                       step={500}
                       value={tRate}
                       onChange={(e) => setTRate(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tabular-nums"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm tabular-nums"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Diplôme principal</label>
+                  <label className="block text-xs font-semibold text-text-secondary">Diplôme principal</label>
                   <input
                     type="text"
                     value={tDiplomaText}
                     onChange={(e) => setTDiplomaText(e.target.value)}
                     placeholder="Ex: Master Mathématiques — UFHB Cocody / CAPES ENS Abidjan"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Présentation pédagogique</label>
+                  <label className="block text-xs font-semibold text-text-secondary">Présentation pédagogique</label>
                   <textarea
                     rows={3}
                     value={tBio}
                     onChange={(e) => setTBio(e.target.value)}
                     placeholder="Décrivez votre approche pédagogique et vos résultats avec les élèves..."
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                   />
                 </div>
               </div>
@@ -572,10 +572,10 @@ export const RegisterPage: React.FC = () => {
                 ).map((doc) => (
                   <label
                     key={doc.label}
-                    className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-4 hover:border-interactive hover:bg-brand-soft/60 transition-colors"
+                    className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-dashed border-border-strong bg-surface-subtle p-4 hover:border-interactive hover:bg-brand-soft/60 transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-interactive shrink-0">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-border text-interactive shrink-0">
                         <FileText className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
@@ -586,7 +586,7 @@ export const RegisterPage: React.FC = () => {
                         </p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shrink-0">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-text-secondary shrink-0">
                       <Upload className="h-3.5 w-3.5" />
                       Choisir
                     </span>
@@ -603,12 +603,12 @@ export const RegisterPage: React.FC = () => {
               </div>
             )}
 
-            <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+            <div className="flex items-center justify-between border-t border-border pt-4">
               {tutorStep > 1 ? (
                 <button
                   type="button"
                   onClick={() => setTutorStep((prev) => (prev === 3 ? 2 : 1))}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-text-secondary hover:bg-surface-muted"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   Précédent

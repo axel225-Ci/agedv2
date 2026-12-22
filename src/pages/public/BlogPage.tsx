@@ -29,8 +29,8 @@ export const BlogPage: React.FC = () => {
             Retour aux articles du blog
           </button>
 
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-7 sm:p-10">
-            <p className="text-xs font-medium text-slate-500">
+          <div className="mt-6 rounded-2xl border border-border bg-white p-7 sm:p-10">
+            <p className="text-xs font-medium text-text-muted">
               <span className="font-semibold text-interactive">{activeArticle.category}</span>
               <span className="mx-2">·</span>
               <span>{activeArticle.publishedAt}</span>
@@ -45,17 +45,17 @@ export const BlogPage: React.FC = () => {
               {activeArticle.title}
             </MaskedTextReveal>
 
-            <div className="mt-5 flex items-center gap-3 border-y border-slate-100 py-4 text-xs text-slate-600">
+            <div className="mt-5 flex items-center gap-3 border-y border-border py-4 text-xs text-text-secondary">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-interactive font-semibold text-white">
                 <User className="h-4 w-4" />
               </div>
               <div>
                 <p className="font-semibold text-text-primary">{activeArticle.author}</p>
-                <p className="text-slate-500">{activeArticle.authorRole}</p>
+                <p className="text-text-muted">{activeArticle.authorRole}</p>
               </div>
             </div>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-700">
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-text-secondary">
               {activeArticle.content.map((para, index) => (
                 <p key={index}>{para}</p>
               ))}
@@ -78,13 +78,13 @@ export const BlogPage: React.FC = () => {
           >
             Conseils de réussite scolaire &amp; orientation en Côte d’Ivoire
           </MaskedTextReveal>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          <p className="mt-3 text-sm leading-relaxed text-text-secondary">
             Articles rédigés par la direction pédagogique AGED et nos professeurs certifiés pour
             accompagner les parents et les élèves toute l’année.
           </p>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 w-fit">
+        <div className="mt-8 flex flex-wrap items-center gap-1.5 rounded-xl border border-border bg-white p-1.5 w-fit">
           {BLOG_CATEGORIES.map((cat) => (
             <button
               key={cat}
@@ -93,7 +93,7 @@ export const BlogPage: React.FC = () => {
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 category === cat
                   ? 'bg-interactive text-white'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-text-primary'
+                  : 'text-text-secondary hover:bg-surface-muted hover:text-text-primary'
               }`}
             >
               {cat}
@@ -105,10 +105,10 @@ export const BlogPage: React.FC = () => {
           {filtered.map((article) => (
             <article
               key={article.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-interactive/35 hover:shadow-md"
+              className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 transition-all hover:border-interactive/35 hover:shadow-md"
             >
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
                   <span className="font-semibold text-interactive">{article.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{article.publishedAt}</span>
@@ -122,11 +122,11 @@ export const BlogPage: React.FC = () => {
                 <h2 className="mt-3 font-['Poppins'] text-xl font-bold text-text-primary">
                   {article.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{article.excerpt}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-text-secondary">{article.excerpt}</p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-                <span className="text-xs text-slate-500">Par {article.author}</span>
+              <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+                <span className="text-xs text-text-muted">Par {article.author}</span>
                 <button
                   type="button"
                   onClick={() => setActiveArticle(article)}

@@ -106,7 +106,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
   children,
 }) => (
   <div className="max-w-2xl">
-    <MaskedSectionReveal y={8} duration={0.4}>
+    <MaskedSectionReveal y={8}>
       <p className={`eyebrow ${onMuted ? 'text-interactive-hover' : 'text-brand'}`}>{eyebrow}</p>
     </MaskedSectionReveal>
     <MaskedTextReveal
@@ -183,7 +183,7 @@ export const HomePage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pt-20">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="min-w-0 lg:col-span-6">
-              <MaskedSectionReveal trigger="mount" y={8} duration={0.42}>
+              <MaskedSectionReveal trigger="mount" y={8}>
                 <p className="eyebrow text-brand">Excellence Académique à Domicile</p>
               </MaskedSectionReveal>
 

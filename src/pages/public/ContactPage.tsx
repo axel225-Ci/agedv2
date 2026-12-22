@@ -34,7 +34,7 @@ export const ContactPage: React.FC = () => {
           >
             Échangez directement avec l’équipe AGED à Abidjan
           </MaskedTextReveal>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          <p className="mt-3 text-sm leading-relaxed text-text-secondary">
             Une question sur nos forfaits, le choix d’un répétiteur ou le suivi de votre enfant ?
             Nous sommes joignables par téléphone, WhatsApp ou formulaire.
           </p>
@@ -42,16 +42,16 @@ export const ContactPage: React.FC = () => {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Contact Form */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 lg:col-span-7">
+          <div className="rounded-2xl border border-border bg-white p-7 lg:col-span-7">
             {submitted ? (
               <div className="py-10 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-green-50 text-[#16A34A]">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success-soft text-success">
                   <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <h2 className="mt-4 font-['Poppins'] text-xl font-bold text-text-primary">
                   Merci {name}, votre message a bien été reçu !
                 </h2>
-                <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
+                <p className="mx-auto mt-2 max-w-md text-sm text-text-secondary">
                   La cellule d’accompagnement AGED vous recontactera sous 2 heures ouvrées au{' '}
                   <strong>{phone || email}</strong>.
                 </p>
@@ -64,7 +64,7 @@ export const ContactPage: React.FC = () => {
                     setPhone('');
                     setMessage('');
                   }}
-                  className="mt-6 rounded-xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-text-primary hover:bg-slate-50"
+                  className="mt-6 rounded-xl border border-border px-5 py-2.5 text-sm font-semibold text-text-primary hover:bg-surface-muted"
                 >
                   Envoyer un autre message
                 </button>
@@ -76,46 +76,46 @@ export const ContactPage: React.FC = () => {
                 </h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Nom complet *</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Nom complet *</label>
                     <input
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ex: Mme Aminata Ouattara"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Téléphone (CI)</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Téléphone (CI)</label>
                     <input
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+225 07 XX XX XX XX"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Email *</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Email *</label>
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="votre@email.ci"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">Objet</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Objet</label>
                     <select
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3.5 py-2.5 text-sm"
                     >
                       <option>Demande de renseignements pour un élève</option>
                       <option>Devenir répétiteur certifié AGED</option>
@@ -126,14 +126,14 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Votre message *</label>
+                  <label className="block text-xs font-semibold text-text-secondary">Votre message *</label>
                   <textarea
                     required
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Indiquez la classe de votre enfant, la commune d’Abidjan et les matières souhaitées..."
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
                   />
                 </div>
 
@@ -150,7 +150,7 @@ export const ContactPage: React.FC = () => {
 
           {/* Direct Channels + Abidjan Map */}
           <div className="space-y-6 lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
+            <div className="rounded-2xl border border-border bg-white p-6 space-y-4">
               <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                 Coordonnées directes
               </h2>
@@ -159,7 +159,7 @@ export const ContactPage: React.FC = () => {
                 href={`https://wa.me/${siteSettings.whatsappNumber.replace(/[^0-9]/g, '')}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-semibold text-white hover:bg-green-700 transition-colors"
+                className="flex items-center justify-between rounded-xl bg-success px-4 py-3 text-sm font-semibold text-white hover:bg-success/90 transition-colors"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <MessageCircle className="h-5 w-5" />
@@ -168,7 +168,7 @@ export const ContactPage: React.FC = () => {
                 <span className="text-xs tabular-nums">{siteSettings.whatsappNumber}</span>
               </a>
 
-              <div className="space-y-3 pt-2 text-sm text-slate-700">
+              <div className="space-y-3 pt-2 text-sm text-text-secondary">
                 <p className="flex items-center gap-3">
                   <Phone className="h-4 w-4 text-interactive shrink-0" />
                   <span className="tabular-nums">{siteSettings.supportPhone}</span>
@@ -188,8 +188,8 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              <div className="border-b border-slate-100 px-5 py-3">
+            <div className="overflow-hidden rounded-2xl border border-border bg-white">
+              <div className="border-b border-border px-5 py-3">
                 <p className="text-xs font-semibold text-text-primary">
                   Localisation — Siège AGED Abidjan (Cocody Deux-Plateaux)
                 </p>

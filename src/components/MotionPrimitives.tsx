@@ -6,28 +6,30 @@ import { motion, useInView, useReducedMotion, type Variants } from 'framer-motio
  * Aucune dépendance supplémentaire : repose sur framer-motion + CSS natif.
  */
 export const MOTION_EASE = {
-  /** Révélation éditoriale : attaque franche, décélération soyeuse, zéro rebond. */
-  reveal: [0.19, 1, 0.22, 1] as [number, number, number, number],
+  /** Révélation éditoriale lente et soyeuse, zéro rebond : cubic-bezier(0.16, 1, 0.3, 1). */
+  reveal: [0.16, 1, 0.3, 1] as [number, number, number, number],
   /** Micro-transitions d'interface et changements de page. */
-  ui: [0.22, 1, 0.36, 1] as [number, number, number, number],
+  ui: [0.16, 1, 0.3, 1] as [number, number, number, number],
 } as const;
 
 export const MOTION_DURATION = {
-  /** Titres H1 / H2 (600–900 ms). */
-  heading: 0.78,
-  /** Photographies & visuels clés (800–1100 ms). */
-  media: 0.95,
-  /** Éléments secondaires et sections (350–600 ms). */
-  secondary: 0.5,
-  /** Interactions et transitions entre pages (150–250 ms). */
-  interaction: 0.2,
+  /** Titres H1 / H2 : 1 400 ms. */
+  heading: 1.4,
+  /** Photographies & visuels clés : 1 800 ms. */
+  media: 1.8,
+  /** Révélation des sections : 1 200 ms. */
+  section: 1.2,
+  /** Éléments secondaires : 900 ms. */
+  secondary: 0.9,
+  /** Interactions et transitions entre pages (200–250 ms). */
+  interaction: 0.22,
 } as const;
 
 export const MOTION_STAGGER = {
-  /** Décalage séquentiel entre lignes de titre. */
-  lines: 0.085,
-  /** Décalage entre cartes ou éléments d'un même groupe. */
-  cards: 0.075,
+  /** Décalage séquentiel entre lignes de titre : 150 ms. */
+  lines: 0.15,
+  /** Décalage entre éléments d'une même section (100–130 ms). */
+  cards: 0.12,
 } as const;
 
 /** Déclenchement unique au défilement : fiable même sur petits écrans ou scroll rapide. */
@@ -214,7 +216,7 @@ export const MaskedSectionReveal: React.FC<MaskedSectionRevealProps> = ({
   children,
   trigger = 'inView',
   delay = 0,
-  duration = MOTION_DURATION.secondary,
+  duration = MOTION_DURATION.section,
   y = 14,
   className = '',
 }) => {
@@ -347,7 +349,7 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   prefix = '',
   suffix = '',
   decimals = 0,
-  durationMs = 1100,
+  durationMs = 1500,
   className = '',
 }) => {
   const ref = useRef<HTMLSpanElement | null>(null);

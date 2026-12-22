@@ -296,13 +296,13 @@ export const ParentDashboard: React.FC = () => {
       {/* OVERVIEW TAB */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-white p-4 sm:p-6 sm:flex-row sm:items-center">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-interactive">Bienvenue dans votre espace famille</p>
               <h2 className="mt-1 font-['Poppins'] text-xl sm:text-2xl font-bold text-text-primary break-words">
                 Bonjour, {user?.name || 'Mme Aminata Ouattara'}
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-text-secondary">
                 Suivez les cours de vos enfants, vos factures et vos échanges avec l’équipe AGED.
               </p>
             </div>
@@ -336,18 +336,18 @@ export const ParentDashboard: React.FC = () => {
                 sub: unpaidBookings.length === 0 ? 'Tous vos paiements sont à jour' : `${unpaidBookings.length} échéance(s) en attente`,
               },
             ].map((kpi) => (
-              <div key={kpi.label} className="rounded-2xl border border-slate-200 bg-white p-5">
-                <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
+              <div key={kpi.label} className="rounded-2xl border border-border bg-white p-5">
+                <p className="text-xs font-medium text-text-muted">{kpi.label}</p>
                 <p className="mt-2 font-['Poppins'] text-2xl font-extrabold text-text-primary tabular-nums">
                   {kpi.value}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">{kpi.sub}</p>
+                <p className="mt-1 text-xs text-text-muted">{kpi.sub}</p>
               </div>
             ))}
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7">
+            <div className="rounded-2xl border border-border bg-white p-6 lg:col-span-7">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-text-primary">Prochains cours planifiés</h3>
                 <button
@@ -358,7 +358,7 @@ export const ParentDashboard: React.FC = () => {
                   Ouvrir le calendrier
                 </button>
               </div>
-              <div className="mt-4 divide-y divide-slate-100">
+              <div className="mt-4 divide-y divide-border">
                 {myEvents
                   .filter((e) => e.type === 'course')
                   .slice(0, 4)
@@ -366,13 +366,13 @@ export const ParentDashboard: React.FC = () => {
                     <div key={evt.id} className="flex items-center justify-between gap-4 py-3.5 text-sm">
                       <div>
                         <p className="font-semibold text-text-primary">{evt.title}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-text-muted">
                           {evt.tutorName} · {evt.note || 'Séance à domicile'}
                         </p>
                       </div>
                       <div className="text-right text-xs tabular-nums shrink-0">
                         <p className="font-semibold text-interactive">{evt.date}</p>
-                        <p className="text-slate-500">
+                        <p className="text-text-muted">
                           {evt.startTime} – {evt.endTime}
                         </p>
                       </div>
@@ -381,12 +381,12 @@ export const ParentDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5 space-y-4">
+            <div className="rounded-2xl border border-border bg-white p-6 lg:col-span-5 space-y-4">
               <h3 className="text-base font-bold text-text-primary">Alertes & actions rapides</h3>
               {unpaidBookings.length > 0 && (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950">
                   <p className="font-semibold">Échéance de paiement en attente</p>
-                  <p className="mt-1 text-slate-700">
+                  <p className="mt-1 text-text-secondary">
                     Réglez votre solde en sécurité par Wave, Orange Money ou MTN MoMo auprès d’AGED.
                   </p>
                   <button
@@ -401,7 +401,7 @@ export const ParentDashboard: React.FC = () => {
 
               <div className="rounded-xl border border-brand-border bg-brand-soft p-4 text-xs text-text-primary">
                 <p className="font-semibold">Besoin d’ajuster un horaire ou de changer d’enseignant ?</p>
-                <p className="mt-1 text-slate-600">
+                <p className="mt-1 text-text-secondary">
                   Passez par la messagerie AGED pour garder une trace officielle de chaque échange.
                 </p>
                 <button
@@ -427,22 +427,22 @@ export const ParentDashboard: React.FC = () => {
             {myStudents.map((st) => (
               <div
                 key={st.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start"
+                className="rounded-2xl border border-border bg-white p-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-bold text-text-primary">
                       {st.firstName} {st.lastName}
                     </h3>
-                    <span className="text-xs font-medium text-slate-500">
+                    <span className="text-xs font-medium text-text-muted">
                       {st.gender === 'F' ? 'Fille' : 'Garçon'} · {st.age} ans · {st.gradeLevel}
                     </span>
                   </div>
                   <p className="text-xs font-medium text-interactive">{st.school}</p>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-text-secondary">
                     <strong>Difficultés / Objectifs :</strong> {st.difficulties}
                   </p>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-text-secondary">
                     <strong>Matières souhaitées :</strong> {st.desiredSubjects.join(' · ')}
                   </p>
                 </div>
@@ -450,7 +450,7 @@ export const ParentDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => startEditStudent(st)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-muted"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                     Modifier
@@ -459,7 +459,7 @@ export const ParentDashboard: React.FC = () => {
                     type="button"
                     onClick={() => deleteStudent(st.id)}
                     aria-label={`Supprimer ${st.firstName}`}
-                    className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                    className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-danger-soft"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -470,7 +470,7 @@ export const ParentDashboard: React.FC = () => {
 
           <form
             onSubmit={handleSaveStudent}
-            className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5"
+            className="h-fit space-y-4 rounded-2xl border border-border bg-white p-6 lg:col-span-5"
           >
             <h3 className="font-['Poppins'] text-base font-bold text-text-primary">
               {editingStudent ? `Modifier ${editingStudent.firstName}` : 'Ajouter un élève'}
@@ -478,56 +478,56 @@ export const ParentDashboard: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Prénom *</label>
+                <label className="block text-xs font-semibold text-text-secondary">Prénom *</label>
                 <input
                   type="text"
                   required
                   value={stFirst}
                   onChange={(e) => setStFirst(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-border-strong px-3 py-2 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Nom *</label>
+                <label className="block text-xs font-semibold text-text-secondary">Nom *</label>
                 <input
                   type="text"
                   required
                   value={stLast}
                   onChange={(e) => setStLast(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-border-strong px-3 py-2 text-sm"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Sexe</label>
+                <label className="block text-xs font-semibold text-text-secondary">Sexe</label>
                 <select
                   value={stGender}
                   onChange={(e) => setStGender(e.target.value as 'M' | 'F')}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-border-strong bg-white px-2.5 py-2 text-sm"
                 >
                   <option value="M">Garçon</option>
                   <option value="F">Fille</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Âge</label>
+                <label className="block text-xs font-semibold text-text-secondary">Âge</label>
                 <input
                   type="number"
                   min={5}
                   max={22}
                   value={stAge}
                   onChange={(e) => setStAge(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tabular-nums"
+                  className="mt-1 w-full rounded-lg border border-border-strong px-3 py-2 text-sm tabular-nums"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Classe</label>
+                <label className="block text-xs font-semibold text-text-secondary">Classe</label>
                 <select
                   value={stLevel}
                   onChange={(e) => setStLevel(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs"
+                  className="mt-1 w-full rounded-lg border border-border-strong bg-white px-2 py-2 text-xs"
                 >
                   {CLASSES_DETAILLEES.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -537,18 +537,18 @@ export const ParentDashboard: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">École / Établissement</label>
+              <label className="block text-xs font-semibold text-text-secondary">École / Établissement</label>
               <input
                 type="text"
                 value={stSchool}
                 onChange={(e) => setStSchool(e.target.value)}
                 placeholder="Ex: Lycée Sainte-Marie de Cocody"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-border-strong px-3 py-2 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-text-secondary">
                 Difficultés & objectifs pédagogiques
               </label>
               <textarea
@@ -556,12 +556,12 @@ export const ParentDashboard: React.FC = () => {
                 value={stDiff}
                 onChange={(e) => setStDiff(e.target.value)}
                 placeholder="Ex: Préparation BEPC, géométrie, méthodologie de rédaction..."
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-border-strong px-3 py-2 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Matières souhaitées</label>
+              <label className="block text-xs font-semibold text-text-secondary">Matières souhaitées</label>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {MATIERES_LISTE.slice(0, 7).map((sub) => (
                   <button
@@ -575,7 +575,7 @@ export const ParentDashboard: React.FC = () => {
                     className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
                       stSubjects.includes(sub)
                         ? 'border-interactive bg-brand-soft text-interactive'
-                        : 'border-slate-200 bg-white text-slate-600'
+                        : 'border-border bg-white text-text-secondary'
                     }`}
                   >
                     {sub}
@@ -600,7 +600,7 @@ export const ParentDashboard: React.FC = () => {
                     setStFirst('');
                     setStLast('');
                   }}
-                  className="rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-semibold text-slate-600"
+                  className="rounded-xl border border-border px-3 py-2.5 text-xs font-semibold text-text-secondary"
                 >
                   Annuler
                 </button>
@@ -613,7 +613,7 @@ export const ParentDashboard: React.FC = () => {
       {/* BOOKINGS & CALENDAR TAB */}
       {activeTab === 'reservations' && (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="rounded-2xl border border-border bg-white p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                 Mes réservations ({myBookings.length})
@@ -629,7 +629,7 @@ export const ParentDashboard: React.FC = () => {
 
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 text-xs text-slate-500">
+                <thead className="border-b border-border text-xs text-text-muted">
                   <tr>
                     <th className="py-3 pr-4">Référence & Élève</th>
                     <th className="py-3 pr-4">Répétiteur & Matière</th>
@@ -638,32 +638,32 @@ export const ParentDashboard: React.FC = () => {
                     <th className="py-3 text-right">Statut</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border">
                   {myBookings.map((b) => (
-                    <tr key={b.id} className="hover:bg-slate-50/70">
+                    <tr key={b.id} className="hover:bg-surface-muted">
                       <td className="py-3.5 pr-4">
                         <p className="font-mono text-xs font-semibold text-interactive">{b.reference}</p>
                         <p className="font-semibold text-text-primary">{b.studentName}</p>
-                        <p className="text-xs text-slate-500">{b.studentLevel} · {b.frequency}</p>
+                        <p className="text-xs text-text-muted">{b.studentLevel} · {b.frequency}</p>
                       </td>
                       <td className="py-3.5 pr-4">
                         <p className="font-medium text-text-primary">{b.tutorName}</p>
-                        <p className="text-xs text-slate-500">{b.subject} · {b.commune}</p>
+                        <p className="text-xs text-text-muted">{b.subject} · {b.commune}</p>
                       </td>
                       <td className="py-3.5 pr-4 tabular-nums">
                         <p className="text-xs font-semibold text-text-primary">
                           {b.completedSessions} / {b.sessionsCount} séances
                         </p>
-                        <div className="mt-1 h-1.5 w-28 overflow-hidden rounded-full bg-slate-200">
+                        <div className="mt-1 h-1.5 w-28 overflow-hidden rounded-full bg-border">
                           <div
-                            className="h-full rounded-full bg-[#16A34A]"
+                            className="h-full rounded-full bg-success"
                             style={{ width: `${(b.completedSessions / b.sessionsCount) * 100}%` }}
                           />
                         </div>
                       </td>
                       <td className="py-3.5 pr-4 text-right tabular-nums">
                         <p className="font-bold text-text-primary">{formatFCFA(b.totalAmount)}</p>
-                        <p className="text-xs text-slate-500">Payé : {formatFCFA(b.paidAmount)}</p>
+                        <p className="text-xs text-text-muted">Payé : {formatFCFA(b.paidAmount)}</p>
                       </td>
                       <td className="py-3.5 text-right">
                         <StatusBadge
@@ -703,15 +703,15 @@ export const ParentDashboard: React.FC = () => {
             {/* Checkout Form */}
             <form
               onSubmit={handlePaymentSubmit}
-              className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-6"
+              className="space-y-4 rounded-2xl border border-border bg-white p-6 lg:col-span-6"
             >
               <div className="flex items-start gap-2.5">
-                <Lock className="mt-0.5 h-5 w-5 text-[#16A34A] shrink-0" />
+                <Lock className="mt-0.5 h-5 w-5 text-success shrink-0" />
                 <div>
                   <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                     Régler une réservation auprès d’AGED
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-text-muted">
                     Paiement centralisé sécurisé (Wave, Orange Money, MTN MoMo). Jamais de règlement
                     direct au répétiteur.
                   </p>
@@ -719,7 +719,7 @@ export const ParentDashboard: React.FC = () => {
               </div>
 
               {unpaidBookings.length === 0 ? (
-                <div className="rounded-xl border border-green-200 bg-green-50 p-5 text-sm text-green-800">
+                <div className="rounded-xl border border-green-200 bg-success-soft p-5 text-sm text-green-800">
                   <p className="flex items-center gap-2 font-semibold">
                     <CheckCircle2 className="h-4 w-4" />
                     Toutes vos réservations sont intégralement réglées !
@@ -728,13 +728,13 @@ export const ParentDashboard: React.FC = () => {
               ) : (
                 <>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-semibold text-text-secondary">
                       Réservation à régler
                     </label>
                     <select
                       value={selectedPayBooking?.id || ''}
                       onChange={(e) => setPayBookingId(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3 py-2.5 text-sm"
                     >
                       {unpaidBookings.map((b) => (
                         <option key={b.id} value={b.id}>
@@ -745,7 +745,7 @@ export const ParentDashboard: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-semibold text-text-secondary">
                       Modalité de règlement
                     </label>
                     <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -755,7 +755,7 @@ export const ParentDashboard: React.FC = () => {
                         className={`rounded-xl border p-3 text-left text-xs ${
                           payType === 'full'
                             ? 'border-interactive bg-brand-soft text-text-primary'
-                            : 'border-slate-200 bg-white text-slate-600'
+                            : 'border-border bg-white text-text-secondary'
                         }`}
                       >
                         <p className="font-bold">Paiement intégral</p>
@@ -769,7 +769,7 @@ export const ParentDashboard: React.FC = () => {
                         className={`rounded-xl border p-3 text-left text-xs disabled:opacity-40 ${
                           payType === 'partial'
                             ? 'border-interactive bg-brand-soft text-text-primary'
-                            : 'border-slate-200 bg-white text-slate-600'
+                            : 'border-border bg-white text-text-secondary'
                         }`}
                       >
                         <p className="font-bold">Paiement partiel (50 %)</p>
@@ -781,7 +781,7 @@ export const ParentDashboard: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-semibold text-text-secondary">
                       Moyen de paiement Mobile Money
                     </label>
                     <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -793,7 +793,7 @@ export const ParentDashboard: React.FC = () => {
                           className={`rounded-xl border p-3 text-center text-xs font-bold transition-colors ${
                             payMethod === m.id
                               ? 'border-interactive bg-brand-soft text-text-primary ring-1 ring-focus-ring'
-                              : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                              : 'border-border bg-white text-text-secondary hover:bg-surface-muted'
                           }`}
                         >
                           {m.shortLabel}
@@ -803,7 +803,7 @@ export const ParentDashboard: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700">
+                    <label className="block text-xs font-semibold text-text-secondary">
                       Numéro de téléphone débité
                     </label>
                     <input
@@ -811,7 +811,7 @@ export const ParentDashboard: React.FC = () => {
                       required
                       value={payPhone}
                       onChange={(e) => setPayPhone(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tabular-nums"
+                      className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm tabular-nums"
                     />
                   </div>
 
@@ -826,11 +826,11 @@ export const ParentDashboard: React.FC = () => {
             </form>
 
             {/* Documents Center */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-6 space-y-4">
+            <div className="rounded-2xl border border-border bg-white p-6 lg:col-span-6 space-y-4">
               <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                 Centre de documents officiels
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-text-muted">
                 Téléchargez ou imprimez en PDF vos reçus, factures, contrats et attestations AGED.
               </p>
 
@@ -838,7 +838,7 @@ export const ParentDashboard: React.FC = () => {
                 {myPayments.map((p) => (
                   <div
                     key={p.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-3.5 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3.5 text-xs"
                   >
                     <div className="flex items-center gap-3">
                       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-interactive">
@@ -848,7 +848,7 @@ export const ParentDashboard: React.FC = () => {
                         <p className="font-semibold text-text-primary">
                           Reçu & Facture — {p.reference}
                         </p>
-                        <p className="text-slate-500 tabular-nums">
+                        <p className="text-text-muted tabular-nums">
                           {p.subject} · {formatFCFA(p.amount)} / {formatFCFA(p.totalDue)}
                         </p>
                       </div>
@@ -876,7 +876,7 @@ export const ParentDashboard: React.FC = () => {
                             'Document officiel AGED (Côte d’Ivoire). Tous les règlements sont centralisés auprès d’AGED et ouvrent droit à la garantie de remplacement.',
                         })
                       }
-                      className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold text-interactive hover:bg-brand-soft"
+                      className="rounded-lg border border-border px-3 py-1.5 font-semibold text-interactive hover:bg-brand-soft"
                     >
                       Ouvrir / PDF
                     </button>
@@ -886,17 +886,17 @@ export const ParentDashboard: React.FC = () => {
                 {myBookings.slice(0, 2).map((b) => (
                   <div
                     key={`doc-contract-${b.id}`}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-3.5 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3.5 text-xs"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-text-primary">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-surface-muted text-text-primary">
                         <ShieldCheck className="h-4 w-4" />
                       </div>
                       <div>
                         <p className="font-semibold text-text-primary">
                           Contrat d’accompagnement — {b.reference}
                         </p>
-                        <p className="text-slate-500">
+                        <p className="text-text-muted">
                           {b.studentName} · {b.tutorName}
                         </p>
                       </div>
@@ -924,7 +924,7 @@ export const ParentDashboard: React.FC = () => {
                             'Convention établie sous la médiation officielle d’AGED. Remplacement garanti sous 48h sur simple réclamation.',
                         })
                       }
-                      className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold text-text-primary hover:bg-slate-50"
+                      className="rounded-lg border border-border px-3 py-1.5 font-semibold text-text-primary hover:bg-surface-muted"
                     >
                       Consulter
                     </button>
@@ -935,11 +935,11 @@ export const ParentDashboard: React.FC = () => {
           </div>
 
           {/* Payment History Table */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <div className="rounded-2xl border border-border bg-white p-6">
             <h3 className="text-base font-bold text-text-primary">Historique des paiements</h3>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-slate-200 text-xs text-slate-500">
+                <thead className="border-b border-border text-xs text-text-muted">
                   <tr>
                     <th className="py-2.5 pr-4">Référence</th>
                     <th className="py-2.5 pr-4">Cours</th>
@@ -948,7 +948,7 @@ export const ParentDashboard: React.FC = () => {
                     <th className="py-2.5 text-right">Statut</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 tabular-nums">
+                <tbody className="divide-y divide-border tabular-nums">
                   {myPayments.map((p) => (
                     <tr key={p.id}>
                       <td className="py-3 pr-4 font-mono text-xs font-semibold text-interactive">
@@ -956,9 +956,9 @@ export const ParentDashboard: React.FC = () => {
                       </td>
                       <td className="py-3 pr-4">
                         <p className="font-medium text-text-primary">{p.subject}</p>
-                        <p className="text-xs text-slate-500">{p.tutorName}</p>
+                        <p className="text-xs text-text-muted">{p.tutorName}</p>
                       </td>
-                      <td className="py-3 pr-4 text-xs uppercase text-slate-600">
+                      <td className="py-3 pr-4 text-xs uppercase text-text-secondary">
                         {p.method.replace('_', ' ')}
                       </td>
                       <td className="py-3 pr-4 text-right font-semibold text-text-primary">
@@ -998,17 +998,17 @@ export const ParentDashboard: React.FC = () => {
         <div className="grid gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleReviewSubmit}
-            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-6"
+            className="space-y-4 rounded-2xl border border-border bg-white p-6 lg:col-span-6"
           >
             <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
               Évaluer un répétiteur après un cours
             </h2>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Cours concerné</label>
+              <label className="block text-xs font-semibold text-text-secondary">Cours concerné</label>
               <select
                 value={revBookingId}
                 onChange={(e) => setRevBookingId(Number(e.target.value))}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3 py-2.5 text-sm"
               >
                 {myBookings.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -1028,7 +1028,7 @@ export const ParentDashboard: React.FC = () => {
                 ] as const
               ).map((item) => (
                 <div key={item.key} className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-semibold text-slate-700">{item.label}</span>
+                  <span className="text-xs font-semibold text-text-secondary">{item.label}</span>
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -1042,7 +1042,7 @@ export const ParentDashboard: React.FC = () => {
                           className={`h-5 w-5 ${
                             star <= criteria[item.key]
                               ? 'fill-brand text-brand'
-                              : 'text-slate-300'
+                              : 'text-text-muted'
                           }`}
                         />
                       </button>
@@ -1053,14 +1053,14 @@ export const ParentDashboard: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Votre commentaire *</label>
+              <label className="block text-xs font-semibold text-text-secondary">Votre commentaire *</label>
               <textarea
                 required
                 rows={4}
                 value={revComment}
                 onChange={(e) => setRevComment(e.target.value)}
                 placeholder="Partagez les progrès observés chez votre enfant et la qualité des séances..."
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
               />
             </div>
 
@@ -1077,19 +1077,19 @@ export const ParentDashboard: React.FC = () => {
               Mes avis publiés ({myReviews.length})
             </h3>
             {myReviews.map((r) => (
-              <div key={r.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div key={r.id} className="rounded-2xl border border-border bg-white p-5">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-bold text-text-primary">{r.tutorName}</p>
-                    <p className="text-xs text-slate-500">{r.subject} · {r.createdAt}</p>
+                    <p className="text-xs text-text-muted">{r.subject} · {r.createdAt}</p>
                   </div>
                   <span className="inline-flex items-center gap-1 text-sm font-bold text-text-primary tabular-nums">
                     <Star className="h-4 w-4 fill-brand text-brand" />
                     {r.rating.toFixed(1)}/5
                   </span>
                 </div>
-                <p className="mt-3 text-sm text-slate-700">{r.comment}</p>
-                <p className="mt-3 text-[11px] text-slate-500 tabular-nums">
+                <p className="mt-3 text-sm text-text-secondary">{r.comment}</p>
+                <p className="mt-3 text-[11px] text-text-muted tabular-nums">
                   Ponctualité {r.criteria.punctuality}/5 · Pédagogie {r.criteria.pedagogy}/5 ·
                   Respect {r.criteria.respect}/5 · Communication {r.criteria.communication}/5
                 </p>
@@ -1101,12 +1101,12 @@ export const ParentDashboard: React.FC = () => {
 
       {/* MESSAGING TAB */}
       {activeTab === 'messagerie' && (
-        <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
-          <div className="border-b border-slate-200 bg-brand-soft/70 px-6 py-4">
+        <div className="rounded-2xl border border-border bg-white overflow-hidden">
+          <div className="border-b border-border bg-brand-soft/70 px-6 py-4">
             <p className="text-sm font-bold text-text-primary">
               Messagerie officielle : Parent ↔ Équipe AGED
             </p>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-text-secondary">
               Politique d’encadrement AGED : le contact direct Parent ↔ Répétiteur est encadré.
               Toute demande de changement d’horaire, de facturation ou de remplacement transite par
               votre conseiller AGED.
@@ -1122,7 +1122,7 @@ export const ParentDashboard: React.FC = () => {
                     className={`max-w-lg rounded-2xl px-4 py-3 text-sm ${
                       isMe
                         ? 'bg-interactive text-white'
-                        : 'border border-slate-200 bg-white text-text-primary'
+                        : 'border border-border bg-white text-text-primary'
                     }`}
                   >
                     <p className={`text-[11px] font-semibold ${isMe ? 'text-blue-100' : 'text-interactive'}`}>
@@ -1135,13 +1135,13 @@ export const ParentDashboard: React.FC = () => {
             })}
           </div>
 
-          <form onSubmit={handleSendMessage} className="flex gap-2 border-t border-slate-200 bg-white p-4">
+          <form onSubmit={handleSendMessage} className="flex gap-2 border-t border-border bg-white p-4">
             <input
               type="text"
               value={msgText}
               onChange={(e) => setMsgText(e.target.value)}
               placeholder="Écrire à votre conseiller pédagogique AGED..."
-              className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm"
+              className="flex-1 rounded-xl border border-border-strong px-4 py-2.5 text-sm"
             />
             <button
               type="submit"
@@ -1159,21 +1159,21 @@ export const ParentDashboard: React.FC = () => {
         <div className="grid gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleClaimSubmit}
-            className="h-fit space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5"
+            className="h-fit space-y-4 rounded-2xl border border-border bg-white p-6 lg:col-span-5"
           >
             <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
               Signaler un incident officiel
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-muted">
               Chaque réclamation suit un traitement tracé : En attente → En traitement → Résolu.
             </p>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Réservation concernée</label>
+              <label className="block text-xs font-semibold text-text-secondary">Réservation concernée</label>
               <select
                 value={claimBookingId}
                 onChange={(e) => setClaimBookingId(Number(e.target.value))}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3 py-2.5 text-sm"
               >
                 {myBookings.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -1184,11 +1184,11 @@ export const ParentDashboard: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Motif de l’incident</label>
+              <label className="block text-xs font-semibold text-text-secondary">Motif de l’incident</label>
               <select
                 value={claimCategory}
                 onChange={(e) => setClaimCategory(e.target.value as ClaimCategory)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3 py-2.5 text-sm"
               >
                 {MOTIFS_RECLAMATION.map((cat) => (
                   <option key={cat} value={cat}>{cat}</option>
@@ -1197,20 +1197,20 @@ export const ParentDashboard: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Description détaillée *</label>
+              <label className="block text-xs font-semibold text-text-secondary">Description détaillée *</label>
               <textarea
                 required
                 rows={4}
                 value={claimDesc}
                 onChange={(e) => setClaimDesc(e.target.value)}
                 placeholder="Précisez la date de la séance et les faits constatés..."
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#DC2626] px-5 py-3 text-sm font-semibold text-white hover:bg-red-700"
+              className="w-full rounded-xl bg-danger px-5 py-3 text-sm font-semibold text-white hover:bg-danger/90"
             >
               Déposer la réclamation
             </button>
@@ -1221,7 +1221,7 @@ export const ParentDashboard: React.FC = () => {
               Suivi de mes réclamations ({myClaims.length})
             </h3>
             {myClaims.map((c) => (
-              <div key={c.id} className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <div key={c.id} className="rounded-2xl border border-border bg-white p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-mono text-xs font-bold text-interactive">
@@ -1248,11 +1248,11 @@ export const ParentDashboard: React.FC = () => {
                     }
                   />
                 </div>
-                <p className="text-sm text-slate-700">{c.description}</p>
+                <p className="text-sm text-text-secondary">{c.description}</p>
                 {c.adminResponse && (
                   <div className="rounded-xl bg-brand-soft/70 p-3.5 text-xs text-text-primary">
                     <p className="font-semibold">Réponse officielle AGED ({c.updatedAt}) :</p>
-                    <p className="mt-1 text-slate-700">{c.adminResponse}</p>
+                    <p className="mt-1 text-text-secondary">{c.adminResponse}</p>
                   </div>
                 )}
               </div>
@@ -1265,15 +1265,15 @@ export const ParentDashboard: React.FC = () => {
       {activeTab === 'parametres' && (
         <form
           onSubmit={handleSaveProfile}
-          className="w-full min-w-0 max-w-2xl space-y-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-7"
+          className="w-full min-w-0 max-w-2xl space-y-5 rounded-2xl border border-border bg-white p-4 sm:p-7"
         >
-          <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
+          <div className="flex items-center gap-4 border-b border-border pb-5">
             <Avatar src={user?.avatarUrl} name={user?.name || 'Parent'} size="lg" />
             <div className="min-w-0 flex-1">
               <h2 className="font-['Poppins'] text-lg font-bold text-text-primary">
                 Paramètres du compte Parent
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-text-muted">
                 Ces informations servent à établir vos factures et coordonnées de cours à domicile.
               </p>
             </div>
@@ -1281,53 +1281,53 @@ export const ParentDashboard: React.FC = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Prénom</label>
+              <label className="block text-xs font-semibold text-text-secondary">Prénom</label>
               <input
                 type="text"
                 value={profFirst}
                 onChange={(e) => setProfFirst(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Nom</label>
+              <label className="block text-xs font-semibold text-text-secondary">Nom</label>
               <input
                 type="text"
                 value={profLast}
                 onChange={(e) => setProfLast(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Téléphone (+225)</label>
+              <label className="block text-xs font-semibold text-text-secondary">Téléphone (+225)</label>
               <input
                 type="tel"
                 value={profPhone}
                 onChange={(e) => setProfPhone(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Email</label>
+              <label className="block text-xs font-semibold text-text-secondary">Email</label>
               <input
                 type="email"
                 value={profEmail}
                 onChange={(e) => setProfEmail(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Commune</label>
+              <label className="block text-xs font-semibold text-text-secondary">Commune</label>
               <select
                 value={profCommune}
                 onChange={(e) => setProfCommune(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong bg-white px-3.5 py-2.5 text-sm"
               >
                 {COMMUNES_ABIDJAN.map((c) => (
                   <option key={c} value={c}>{c}</option>
@@ -1335,23 +1335,23 @@ export const ParentDashboard: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Quartier</label>
+              <label className="block text-xs font-semibold text-text-secondary">Quartier</label>
               <input
                 type="text"
                 value={profQuartier}
                 onChange={(e) => setProfQuartier(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Adresse complète</label>
+            <label className="block text-xs font-semibold text-text-secondary">Adresse complète</label>
             <input
               type="text"
               value={profAddress}
               onChange={(e) => setProfAddress(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
             />
           </div>
 
