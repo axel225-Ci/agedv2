@@ -1,29 +1,38 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Loader2,
   Lock,
   Mail,
-  ShieldCheck,
-  UserCheck,
-  GraduationCap,
-  Settings2,
-  CheckCircle2,
-  ArrowRight,
-  KeyRound,
 } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { useAuth } from '@/context/AuthContext';
 import { useAppData } from '@/context/AppDataContext';
+import {
+  MaskedTextReveal,
+  MOTION_DURATION,
+  MOTION_EASE,
+} from '@/components/MotionPrimitives';
 import { UserRole } from '@/types';
 
 export const LoginPage: React.FC = () => {
   const { login, loginAsDemoRole } = useAuth();
   const { showToast } = useAppData();
   const navigate = useNavigate();
+  const prefersReduced = useReducedMotion();
   const [searchParams] = useSearchParams();
   const isTeacherMode = searchParams.get('role') === 'repetiteur';
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -73,45 +82,162 @@ export const LoginPage: React.FC = () => {
     redirectByRole(role);
   };
 
+  const registerPath = isTeacherMode ? '/inscription?role=repetiteur' : '/inscription';
+
   return (
-    <div className="bg-canvas py-12 sm:py-16">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Login Form Card */}
-          <div className="rounded-xl border border-border bg-surface p-7 sm:p-8 lg:col-span-7">
+    <section
+      aria-labelledby="login-title"
+      className="relative isolate flex min-h-[calc(100vh-4.5rem)] w-full max-w-full flex-col justify-center overflow-x-clip bg-canvas px-4 py-10 text-text-primary sm:px-6 sm:py-16 lg:px-8"
+    >
+      {/* Arrière-plan discret cohérent avec WelcomeGate & Commencer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  x: [0, 16, -10, 0],
+                  y: [0, -12, 10, 0],
+                }
+          }
+          transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -left-24 top-12 h-80 w-80 rounded-full bg-brand-soft/60 blur-3xl sm:h-[24rem] sm:w-[24rem]"
+        />
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  x: [0, -14, 10, 0],
+                  y: [0, 14, -10, 0],
+                }
+          }
+          transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-surface-muted/90 blur-2xl sm:h-[26rem] sm:w-[26rem]"
+        />
+        <motion.div
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  rotate: [0, 5, -4, 0],
+                  y: [0, -8, 8, 0],
+                }
+          }
+          transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute right-[10%] top-[16%] hidden h-48 w-48 rounded-full border border-border/70 lg:block"
+        />
+      </div>
+
+      <div className="mx-auto flex w-full max-w-md flex-col items-center">
+        {/* 1. Logo AGED — Masked Reveal 1 200 ms */}
+        <div className="overflow-hidden py-1">
+          <motion.div
+            initial={prefersReduced ? false : { y: '110%', opacity: 0.01 }}
+            animate={{ y: '0%', opacity: 1 }}
+            transition={{
+              duration: MOTION_DURATION.section,
+              delay: 0.05,
+              ease: MOTION_EASE.reveal,
+            }}
+          >
+            <BrandLogo compact />
+          </motion.div>
+        </div>
+
+        {/* 2. Titre & 3. Sous-titre */}
+        <div className="mt-7 w-full text-center sm:mt-8">
+          <MaskedTextReveal
+            as="h1"
+            id="login-title"
+            trigger="mount"
+            delay={0.16}
+            duration={MOTION_DURATION.heading}
+            className="text-balance font-serif text-3xl font-medium tracking-tight text-text-primary sm:text-4xl"
+          >
+            {forgotMode ? 'Mot de passe oublié.' : 'Heureux de vous retrouver.'}
+          </MaskedTextReveal>
+
+          <MaskedTextReveal
+            as="p"
+            trigger="mount"
+            delay={0.34}
+            duration={MOTION_DURATION.section}
+            className="mt-3 text-sm font-medium text-text-secondary sm:text-base"
+          >
+            {forgotMode
+              ? 'Recevez un code sécurisé par email ou SMS.'
+              : isTeacherMode
+                ? 'Connectez-vous à votre espace enseignant.'
+                : 'Connectez-vous à votre compte.'}
+          </MaskedTextReveal>
+        </div>
+
+        {/* 4. Formulaire — Révélation douce par masque (1 200 ms) */}
+        <motion.div
+          initial={
+            prefersReduced
+              ? false
+              : { clipPath: 'inset(0% 0% 100% 0%)', opacity: 0.2 }
+          }
+          animate={
+            prefersReduced
+              ? undefined
+              : {
+                  clipPath: 'inset(0% 0% 0% 0%)',
+                  opacity: 1,
+                  transitionEnd: { clipPath: 'none' },
+                }
+          }
+          transition={{
+            duration: MOTION_DURATION.section,
+            delay: 0.42,
+            ease: MOTION_EASE.reveal,
+          }}
+          className="mt-8 w-full rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-8"
+        >
+          <AnimatePresence mode="wait" initial={false}>
             {forgotMode ? (
-              <div>
+              <motion.div
+                key="forgot-form"
+                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: MOTION_EASE.ui }}
+              >
                 <button
                   type="button"
                   onClick={() => {
                     setForgotMode(false);
                     setForgotSent(false);
                   }}
-                  className="aged-focus rounded-sm text-xs font-semibold text-interactive hover:underline"
+                  className="aged-focus inline-flex items-center gap-1.5 rounded-sm text-xs font-semibold text-interactive transition-colors hover:text-interactive-hover hover:underline"
                 >
-                  ← Retour à la connexion
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  Retour à la connexion
                 </button>
-                <h1 className="mt-4 font-serif text-2xl font-medium text-text-primary sm:text-3xl">
-                  Réinitialisation du mot de passe
-                </h1>
-                <p className="mt-2 text-sm text-text-secondary">
-                  Indiquez votre adresse email ou numéro de téléphone ivoirien pour recevoir un lien
-                  ou code SMS sécurisé.
-                </p>
 
                 {forgotSent ? (
-                  <div className="mt-6 rounded-xl border border-green-200 bg-success-soft p-5 text-sm text-green-900">
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25, ease: MOTION_EASE.ui }}
+                    className="mt-5 rounded-xl border border-success/30 bg-success-soft p-5 text-sm text-text-primary"
+                  >
                     <div className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 text-green-600 shrink-0" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
                       <div>
                         <p className="font-semibold">Code de réinitialisation envoyé</p>
-                        <p className="mt-1 text-xs text-green-800">
+                        <p className="mt-1 text-xs leading-relaxed text-text-secondary">
                           Vérifiez votre boîte mail ou vos SMS ({forgotTarget}) pour définir un
                           nouveau mot de passe.
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 ) : (
                   <form
                     onSubmit={(e) => {
@@ -120,265 +246,288 @@ export const LoginPage: React.FC = () => {
                       setForgotSent(true);
                       showToast('Lien envoyé', `Instructions envoyées à ${forgotTarget}.`, 'info');
                     }}
-                    className="mt-6 space-y-4"
+                    className="mt-5 space-y-5"
                   >
                     <div>
-                      <label className="block text-xs font-semibold text-text-secondary">
+                      <label htmlFor="forgot-target" className="block text-xs font-semibold text-text-secondary">
                         Email ou téléphone (+225)
                       </label>
                       <input
+                        id="forgot-target"
                         type="text"
                         required
                         value={forgotTarget}
                         onChange={(e) => setForgotTarget(e.target.value)}
                         placeholder="ex: aminata.ouattara@aged-ci.example"
-                        className="mt-1.5 w-full rounded-xl border border-border-strong px-3.5 py-2.5 text-sm"
+                        className="mt-2 w-full rounded-xl border border-border-strong bg-canvas px-4 py-3 text-base text-text-primary transition-all duration-200 ease-premium placeholder:text-text-muted/70 focus:border-interactive focus:outline-none focus:ring-4 focus:ring-focus-ring/15 sm:text-sm"
                       />
                     </div>
                     <button
                       type="submit"
-                      className="w-full rounded-xl bg-interactive px-4 py-3 text-sm font-semibold text-white hover:bg-interactive-hover"
+                      className="aged-focus btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-medium transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.99]"
                     >
-                      Envoyer le code de réinitialisation
+                      Envoyer le code
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </form>
                 )}
-              </div>
+              </motion.div>
             ) : (
-              <div>
-                <p
-                  className={`text-xs font-semibold ${
-                    isTeacherMode ? 'text-interactive' : 'text-interactive'
-                  }`}
-                >
-                  {isTeacherMode ? 'Espace Enseignant / Répétiteur AGED' : 'Espace membre AGED'}
-                </p>
-                <h1 className="mt-1 font-serif text-2xl font-medium text-text-primary sm:text-3xl">
-                  {isTeacherMode
-                    ? 'Connexion à votre espace Enseignant'
-                    : 'Connexion à votre compte'}
-                </h1>
-                <p className="mt-2 text-sm text-text-secondary">
-                  {isTeacherMode
-                    ? 'Accédez à vos élèves, votre planning, vos séances déclarées et vos revenus.'
-                    : 'Accédez à votre suivi pédagogique, vos plannings et vos paiements sécurisés.'}
-                </p>
+              <motion.div
+                key="login-form"
+                initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: MOTION_EASE.ui }}
+              >
+                {/* Message d'erreur avec apparition fluide */}
+                <AnimatePresence initial={false}>
+                  {error && (
+                    <motion.div
+                      key="login-error"
+                      role="alert"
+                      initial={prefersReduced ? false : { opacity: 0, y: -6, height: 0 }}
+                      animate={{ opacity: 1, y: 0, height: 'auto' }}
+                      exit={prefersReduced ? undefined : { opacity: 0, y: -4, height: 0 }}
+                      transition={{ duration: 0.25, ease: MOTION_EASE.ui }}
+                      className="mb-5 overflow-hidden"
+                    >
+                      <div className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
+                        {error}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
-                {error && (
-                  <div className="mt-4 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger">
-                    {error}
-                  </div>
-                )}
-
-                <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                   <div>
                     <label htmlFor="login-id" className="block text-xs font-semibold text-text-secondary">
-                      Adresse email ou téléphone (+225)
+                      Email ou téléphone (+225)
                     </label>
-                    <div className="relative mt-1.5">
-                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
+                    <div className="relative mt-2">
+                      <Mail
+                        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted transition-colors"
+                        aria-hidden="true"
+                      />
                       <input
                         id="login-id"
                         type="text"
+                        autoComplete="username"
                         value={identifier}
                         onChange={(e) => setIdentifier(e.target.value)}
                         placeholder={
                           isTeacherMode
-                            ? 'ex: kouassi.yao@aged-ci.example ou +225 07...'
-                            : 'ex: aminata.ouattara@aged-ci.example ou +225 07...'
+                            ? 'kouassi.yao@aged-ci.example'
+                            : 'aminata.ouattara@aged-ci.example'
                         }
-                        className="field-control w-full rounded-lg py-2.5 pl-10 pr-3.5 text-sm"
+                        className="w-full rounded-xl border border-border-strong bg-canvas py-3 pl-10 pr-4 text-base text-text-primary transition-all duration-200 ease-premium placeholder:text-text-muted/70 focus:border-interactive focus:outline-none focus:ring-4 focus:ring-focus-ring/15 sm:text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <label htmlFor="login-pw" className="block text-xs font-semibold text-text-secondary">
                         Mot de passe
                       </label>
                       <button
                         type="button"
                         onClick={() => setForgotMode(true)}
-                        className="aged-focus rounded-sm text-xs font-semibold text-interactive hover:underline"
+                        className="aged-focus rounded-sm text-xs font-medium text-interactive transition-colors hover:text-interactive-hover hover:underline"
                       >
                         Mot de passe oublié ?
                       </button>
                     </div>
-                    <div className="relative mt-1.5">
-                      <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
+                    <div className="relative mt-2">
+                      <Lock
+                        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+                        aria-hidden="true"
+                      />
                       <input
                         id="login-pw"
-                        type="password"
+                        type={showPassword ? 'text' : 'password'}
+                        autoComplete="current-password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Votre mot de passe"
-                        className="field-control w-full rounded-lg py-2.5 pl-10 pr-3.5 text-sm"
+                        className="w-full rounded-xl border border-border-strong bg-canvas py-3 pl-10 pr-11 text-base text-text-primary transition-all duration-200 ease-premium placeholder:text-text-muted/70 focus:border-interactive focus:outline-none focus:ring-4 focus:ring-focus-ring/15 sm:text-sm"
                       />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="aged-focus btn-primary inline-flex w-full items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium"
-                  >
-                    {submitting ? 'Connexion en cours...' : 'Se connecter'}
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </form>
-
-                <p className="mt-6 text-center text-sm text-text-secondary">
-                  {isTeacherMode ? (
-                    <>
-                      Pas encore inscrit comme répétiteur ?{' '}
-                      <Link
-                        to="/inscription?role=repetiteur"
-                        className="font-semibold text-interactive hover:underline"
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                        className="aged-focus absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-muted hover:text-interactive"
                       >
-                        Déposer ma candidature enseignant
-                      </Link>
-                    </>
-                  ) : (
-                    <>
-                      Nouveau sur AGED ?{' '}
-                      <Link to="/inscription" className="font-semibold text-interactive hover:underline">
-                        Créer un compte parent ou répétiteur
-                      </Link>
-                    </>
-                  )}
-                </p>
-              </div>
+                        <AnimatePresence mode="wait" initial={false}>
+                          <motion.span
+                            key={showPassword ? 'hide' : 'show'}
+                            initial={prefersReduced ? false : { opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={prefersReduced ? undefined : { opacity: 0, scale: 0.8 }}
+                            transition={{ duration: 0.16, ease: MOTION_EASE.ui }}
+                            className="inline-flex"
+                          >
+                            {showPassword ? (
+                              <EyeOff className="h-4 w-4" aria-hidden="true" />
+                            ) : (
+                              <Eye className="h-4 w-4" aria-hidden="true" />
+                            )}
+                          </motion.span>
+                        </AnimatePresence>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 5. Bouton Se connecter — apparition différée + retour visuel subtil */}
+                  <motion.div
+                    initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: MOTION_DURATION.secondary,
+                      delay: 0.62,
+                      ease: MOTION_EASE.reveal,
+                    }}
+                    className="pt-1"
+                  >
+                    <motion.button
+                      type="submit"
+                      disabled={submitting}
+                      whileHover={prefersReduced || submitting ? undefined : { y: -1 }}
+                      whileTap={prefersReduced || submitting ? undefined : { scale: 0.99 }}
+                      transition={{ duration: 0.2, ease: MOTION_EASE.ui }}
+                      className="aged-focus btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-70"
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          <span>Connexion en cours…</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Se connecter</span>
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </>
+                      )}
+                    </motion.button>
+                  </motion.div>
+                </form>
+              </motion.div>
             )}
-          </div>
+          </AnimatePresence>
+        </motion.div>
 
-          {/* Quick Demo Switcher Panel */}
-          <div className="flex flex-col justify-between rounded-xl border border-border bg-surface-muted p-7 text-text-primary lg:col-span-5">
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-interactive-hover">
-                <ShieldCheck className="h-4 w-4" />
-                Accès Démo Rapide (3 tableaux de bord)
-              </div>
-              <h2 className="mt-2 font-serif text-2xl font-medium text-text-primary">
-                Testez immédiatement chaque espace AGED
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-text-secondary">
-                Cliquez sur un profil ci-dessous pour explorer toutes les fonctionnalités en mode
-                démo interactif (prêt pour connexion au backend Laravel + Sanctum).
-              </p>
+        {/* 6. Liens secondaires — apparition finale discrète */}
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: MOTION_DURATION.section,
+            delay: 0.86,
+            ease: MOTION_EASE.reveal,
+          }}
+          className="mt-7 flex flex-col items-center gap-3 text-center"
+        >
+          <p className="text-sm text-text-secondary">
+            Pas encore de compte ?{' '}
+            <Link
+              to={registerPath}
+              className="aged-focus font-medium text-interactive underline decoration-brand-border underline-offset-4 transition-colors hover:text-interactive-hover hover:decoration-interactive"
+            >
+              Créer un compte
+            </Link>
+          </p>
 
-              <div className="mt-6 space-y-3">
-                <button
-                  type="button"
-                  onClick={() => handleDemoAccess('parent')}
-                  className="aged-focus flex w-full items-center justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-brand-border hover:bg-interactive-soft/40"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                      <UserCheck className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-text-primary">Espace Parent</p>
-                      <p className="text-xs text-text-muted">Mme Aminata Ouattara · Cocody</p>
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-interactive" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleDemoAccess('repetiteur')}
-                  className={`aged-focus flex w-full items-center justify-between rounded-xl border bg-surface p-4 text-left transition-colors ${
-                    isTeacherMode
-                      ? 'border-interactive ring-2 ring-focus-ring/25'
-                      : 'border-border hover:border-brand-border hover:bg-interactive-soft/40'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                      <GraduationCap className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-text-primary">Espace Répétiteur</p>
-                      <p className="text-xs text-text-muted">M. Kouassi Yao Patrick · Maths/PC</p>
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-interactive" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleDemoAccess('admin')}
-                  className="aged-focus flex w-full items-center justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-brand-border hover:bg-interactive-soft/40"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
-                      <Settings2 className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-text-primary">Espace Administrateur AGED</p>
-                      <p className="text-xs text-text-muted">Validation, paiements, logs &amp; réglages</p>
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 text-interactive" />
-                </button>
-              </div>
-            </div>
-
-            <p className="mt-6 border-t border-border pt-4 text-[11px] text-text-muted">
-              Sécurité : authentification par jeton Bearer Sanctum, vérification email/SMS et
-              journalisation complète des connexions.
-            </p>
-          </div>
-        </div>
+          <p className="text-xs text-text-muted">
+            Accès démo :{' '}
+            <button
+              type="button"
+              onClick={() => handleDemoAccess('parent')}
+              className="aged-focus cursor-pointer font-medium text-text-secondary underline decoration-border underline-offset-4 transition-colors hover:text-interactive hover:decoration-interactive"
+            >
+              Parent
+            </button>
+            <span className="mx-2" aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => handleDemoAccess('repetiteur')}
+              className={`aged-focus cursor-pointer font-medium underline underline-offset-4 transition-colors hover:text-interactive hover:decoration-interactive ${
+                isTeacherMode
+                  ? 'text-interactive decoration-brand-border'
+                  : 'text-text-secondary decoration-border'
+              }`}
+            >
+              Répétiteur
+            </button>
+            <span className="mx-2" aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => handleDemoAccess('admin')}
+              className="aged-focus cursor-pointer font-medium text-text-secondary underline decoration-border underline-offset-4 transition-colors hover:text-interactive hover:decoration-interactive"
+            >
+              Admin
+            </button>
+          </p>
+        </motion.div>
       </div>
 
-      {/* Simulated Email/Phone Verification Modal */}
-      {otpModalOpen && (
-        <div
-          className="aged-overlay-in fixed inset-0 z-50 flex items-center justify-center bg-text-primary/45 p-4"
-          role="dialog"
-          aria-modal="true"
-        >
-          <form
-            onSubmit={handleVerifyOtp}
-            className="aged-dialog-in w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-float"
+      {/* Modale de vérification OTP existante */}
+      <AnimatePresence>
+        {otpModalOpen && (
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReduced ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.2, ease: MOTION_EASE.ui }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-text-primary/45 p-4 backdrop-blur-[2px]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="otp-modal-title"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-soft text-brand">
-              <KeyRound className="h-5 w-5" />
-            </div>
-            <h2 className="mt-4 font-serif text-xl font-medium text-text-primary">
-              Vérification sécurisée (Email / SMS)
-            </h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
-              Un code à 6 chiffres a été envoyé à <strong>{identifier}</strong>. En mode démo,
-              saisissez n’importe quel code (ex: <strong>482910</strong>).
-            </p>
-            <input
-              type="text"
-              value={otpCode}
-              onChange={(e) => setOtpCode(e.target.value)}
-              placeholder="482910"
-              className="field-control mt-4 w-full rounded-lg px-4 py-2.5 text-center font-mono text-lg tracking-widest"
-            />
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setOtpModalOpen(false)}
-                className="aged-focus btn-secondary rounded-lg px-4 py-2 text-xs font-semibold"
-              >
-                Annuler
-              </button>
-              <button
-                type="submit"
-                className="aged-focus btn-primary rounded-lg px-4 py-2 text-xs font-semibold"
-              >
-                Valider et accéder
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
-    </div>
+            <motion.form
+              onSubmit={handleVerifyOtp}
+              initial={prefersReduced ? false : { opacity: 0, scale: 0.97, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={prefersReduced ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.25, ease: MOTION_EASE.ui }}
+              className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-float sm:p-7"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <KeyRound className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 id="otp-modal-title" className="mt-4 font-serif text-2xl font-medium text-text-primary">
+                Vérification sécurisée
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-text-secondary">
+                Un code à 6 chiffres a été envoyé à <strong>{identifier}</strong>. En mode démo,
+                saisissez n’importe quel code (ex: <strong>482910</strong>).
+              </p>
+              <input
+                type="text"
+                inputMode="numeric"
+                value={otpCode}
+                onChange={(e) => setOtpCode(e.target.value)}
+                placeholder="482910"
+                className="mt-4 w-full rounded-xl border border-border-strong bg-canvas px-4 py-3 text-center font-mono text-lg tracking-widest text-text-primary transition-all duration-200 focus:border-interactive focus:outline-none focus:ring-4 focus:ring-focus-ring/15"
+              />
+              <div className="mt-5 flex justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setOtpModalOpen(false)}
+                  className="aged-focus btn-secondary rounded-xl px-4 py-2.5 text-xs font-semibold"
+                >
+                  Annuler
+                </button>
+                <button
+                  type="submit"
+                  className="aged-focus btn-primary rounded-xl px-5 py-2.5 text-xs font-semibold"
+                >
+                  Valider et accéder
+                </button>
+              </div>
+            </motion.form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
   );
 };
