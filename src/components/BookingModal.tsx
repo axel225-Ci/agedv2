@@ -146,12 +146,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({ tutor, onClose }) =>
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2A5F]/60 p-4 backdrop-blur-xs"
+      className="aged-overlay-in fixed inset-0 z-50 flex items-center justify-center bg-[#0F2A5F]/60 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
     >
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+      <div className="aged-dialog-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
           <div>
             <p className="text-xs font-medium text-[#0052CC]">

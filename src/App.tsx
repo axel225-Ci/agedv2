@@ -41,7 +41,7 @@ function ScrollToTop() {
 function PublicLayout() {
   const { pathname } = useLocation();
   return (
-    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip">
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-ivory">
       <Navbar />
       <main className="flex-1">
         <PageTransition key={pathname}>

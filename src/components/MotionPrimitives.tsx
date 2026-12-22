@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 
-const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+/** Courbe unique de la marque : départ franc, arrivée très douce, sans rebond. */
+export const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface FadeInViewProps {
   children: React.ReactNode;
@@ -11,17 +12,18 @@ interface FadeInViewProps {
   className?: string;
 }
 
+/** Révélation à l'entrée dans le viewport — une seule fois, déplacement minimal. */
 export const FadeInView: React.FC<FadeInViewProps> = ({
   children,
   delay = 0,
-  duration = 0.55,
-  y = 20,
+  duration = 0.6,
+  y = 12,
   className = '',
 }) => (
   <motion.div
     initial={{ opacity: 0, y }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.12 }}
+    viewport={{ once: true, amount: 'some' }}
     transition={{ duration, delay, ease: SMOOTH_EASE }}
     className={className}
   >
@@ -33,17 +35,17 @@ const staggerContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
+      staggerChildren: 0.07,
     },
   },
 };
 
 const staggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.48, ease: SMOOTH_EASE },
+    transition: { duration: 0.55, ease: SMOOTH_EASE },
   },
 };
 
@@ -60,7 +62,7 @@ export const StaggerContainer: React.FC<StaggerContainerProps> = ({
     variants={staggerContainerVariants}
     initial="hidden"
     whileInView="visible"
-    viewport={{ once: true, amount: 0.1 }}
+    viewport={{ once: true, amount: 'some' }}
     className={className}
   >
     {children}
@@ -90,12 +92,13 @@ interface AnimatedCounterProps {
   className?: string;
 }
 
+/** Compteur animé une seule fois à l'apparition ; valeur finale immédiate si reduced-motion. */
 export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   target,
   prefix = '',
   suffix = '',
   decimals = 0,
-  durationMs = 1100,
+  durationMs = 1200,
   className = '',
 }) => {
   const ref = useRef<HTMLSpanElement | null>(null);
@@ -116,7 +119,6 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / durationMs, 1);
-      // Ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setValue(target * eased);
       if (progress < 1) {
@@ -149,36 +151,23 @@ interface PageTransitionProps {
   className?: string;
 }
 
+/** Transition de page courte : aucune attente, aucun écran de chargement. */
 export const PageTransition: React.FC<PageTransitionProps> = ({
   children,
   className = '',
 }) => (
   <motion.div
-    initial={{ opacity: 0, y: 10 }}
+    initial={{ opacity: 0, y: 6 }}
     animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.28, ease: SMOOTH_EASE }}
+    transition={{ duration: 0.22, ease: SMOOTH_EASE }}
     className={className}
   >
     {children}
   </motion.div>
 );
 
-export const FloatingAmbientOrbs: React.FC<{ className?: string }> = ({
-  className = '',
-}) => (
-  <div
-    aria-hidden="true"
-    className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
-  >
-    <motion.div
-      animate={{ y: [0, -18, 0], scale: [1, 1.06, 1] }}
-      transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#0052CC]/10 blur-3xl"
-    />
-    <motion.div
-      animate={{ y: [0, 16, 0], scale: [1, 1.08, 1] }}
-      transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-      className="absolute -left-24 top-28 h-72 w-72 rounded-full bg-[#FF9800]/12 blur-3xl"
-    />
-  </div>
-);
+/**
+ * @deprecated Effet décoratif permanent retiré des pages publiques refondues.
+ * Conservé (rendu vide) pour ne casser aucun import éventuel.
+ */
+export const FloatingAmbientOrbs: React.FC<{ className?: string }> = () => null;

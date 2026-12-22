@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Star, ShieldCheck, MapPin, Users, ArrowRight } from 'lucide-react';
+import { Star, ShieldCheck, ArrowRight } from 'lucide-react';
 import { TeacherProfile } from '@/types';
 import { Avatar } from '@/components/Avatar';
 import { formatFCFA } from '@/constants';
@@ -11,91 +10,99 @@ interface TutorCardProps {
   onBook: (tutor: TeacherProfile) => void;
 }
 
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2';
+
 export const TutorCard: React.FC<TutorCardProps> = ({ tutor, onBook }) => {
+  const isVerified = tutor.validationStatus === 'validated';
+
   return (
-    <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      className="flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 transition-shadow duration-200 hover:border-[#0052CC]/35 hover:shadow-[0_12px_28px_rgba(0,82,204,0.08)]"
-    >
-      <div>
-        <div className="flex items-start gap-4">
-          <Avatar src={tutor.avatarUrl} name={tutor.name} size="lg" />
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-base font-bold text-[#0F2A5F] truncate">{tutor.name}</h3>
-              {tutor.validationStatus === 'validated' && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-[#0052CC]">
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  Vérifié AGED
-                </span>
-              )}
-            </div>
-
-            <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
-              <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0" aria-hidden="true" />
-              <span className="truncate">
-                {tutor.commune} · {tutor.quartier}
-              </span>
-            </p>
-
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 tabular-nums">
-              <span className="inline-flex items-center gap-1 font-semibold text-[#111C2D]">
-                <Star className="h-3.5 w-3.5 fill-[#FF9800] text-[#FF9800]" aria-hidden="true" />
-                {tutor.rating > 0 ? tutor.rating.toFixed(1) : 'Nouveau'}
-                {tutor.reviewCount > 0 && (
-                  <span className="font-normal text-slate-500">({tutor.reviewCount} avis)</span>
-                )}
-              </span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="inline-flex items-center gap-1 text-slate-600">
-                <Users className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                {tutor.studentsCount} élèves suivis
-              </span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span>{tutor.experienceYears} ans d’exp.</span>
-            </div>
-          </div>
+    <article className="group flex h-full min-w-0 flex-col rounded-xl border border-line bg-white transition duration-300 ease-premium hover:-translate-y-1 hover:border-line-strong hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      {/* En-tête : portrait + identité */}
+      <div className="flex gap-4 p-5 sm:p-6">
+        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-ivory-deep">
+          <Avatar
+            src={tutor.avatarUrl}
+            name={tutor.name}
+            size="xl"
+            className="h-20! w-20! rounded-none! border-0! transition-transform duration-500 ease-premium group-hover:scale-102 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-slate-600 line-clamp-2">{tutor.shortBio}</p>
-
-        <div className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-600">
-          <p className="font-medium text-[#0F2A5F]">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-medium uppercase tracking-wider text-accent-ink">
             {tutor.subjects.join(' · ')}
           </p>
-          <p className="mt-1 text-slate-500 truncate">
-            {tutor.gradeLevels.slice(0, 3).join(' / ')}
+          <h3 className="mt-1.5 truncate font-serif text-xl font-medium leading-snug text-navy">
+            {tutor.name}
+          </h3>
+          <p className="mt-1 truncate text-sm text-ink-soft">
+            {tutor.commune} · {tutor.quartier}
           </p>
+          {isVerified && (
+            <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-navy-soft">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Vérifié AGED
+            </p>
+          )}
         </div>
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-[11px] font-medium text-slate-500">Tarif horaire</p>
-          <p className="font-['Poppins'] text-base font-bold text-[#0F2A5F] tabular-nums">
+      <p className="line-clamp-2 px-5 text-sm leading-relaxed text-ink-soft sm:px-6">{tutor.shortBio}</p>
+
+      {/* Indicateurs factuels */}
+      <dl className="mx-5 mt-5 grid grid-cols-3 divide-x divide-line border-y border-line py-3 text-center sm:mx-6">
+        <div className="px-1">
+          <dt className="text-xs text-ink-faint">Note</dt>
+          <dd className="mt-0.5 inline-flex items-center gap-1 text-sm font-semibold text-navy tabular-nums">
+            <Star className="h-3.5 w-3.5 fill-accent text-accent" aria-hidden="true" />
+            {tutor.rating > 0 ? tutor.rating.toFixed(1) : 'Nouveau'}
+          </dd>
+          {tutor.reviewCount > 0 && (
+            <dd className="text-xs text-ink-faint tabular-nums">{tutor.reviewCount} avis</dd>
+          )}
+        </div>
+        <div className="px-1">
+          <dt className="text-xs text-ink-faint">Expérience</dt>
+          <dd className="mt-0.5 text-sm font-semibold text-navy tabular-nums">{tutor.experienceYears} ans</dd>
+        </div>
+        <div className="px-1">
+          <dt className="text-xs text-ink-faint">Élèves suivis</dt>
+          <dd className="mt-0.5 text-sm font-semibold text-navy tabular-nums">{tutor.studentsCount}</dd>
+        </div>
+      </dl>
+
+      <p className="mt-3 truncate px-5 text-xs text-ink-faint sm:px-6">
+        {tutor.gradeLevels.slice(0, 3).join(' / ')}
+      </p>
+
+      {/* Pied : tarif + actions */}
+      <div className="mt-auto flex flex-col gap-3 p-5 pt-5 sm:flex-row sm:items-end sm:justify-between sm:p-6 sm:pt-5">
+        <div className="shrink-0">
+          <p className="text-xs text-ink-faint">Tarif horaire</p>
+          <p className="mt-0.5 whitespace-nowrap text-base font-semibold text-navy tabular-nums">
             {formatFCFA(tutor.hourlyRate)}
-            <span className="text-xs font-normal text-slate-500"> /h</span>
+            <span className="text-xs font-normal text-ink-faint"> /h</span>
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:shrink-0">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
           <Link
             to={`/repetiteurs/${tutor.id}`}
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-[#0F2A5F] hover:border-[#0052CC]/40 hover:bg-slate-50 transition-colors whitespace-nowrap"
+            className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-line px-3 py-2 text-xs font-medium text-navy transition duration-150 hover:border-navy/40 hover:bg-ivory active:scale-98 ${focusRing}`}
           >
             Voir le profil
           </Link>
           <button
             type="button"
             onClick={() => onBook(tutor)}
-            className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#0052CC] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0042A6] transition-colors whitespace-nowrap"
+            className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-navy px-3 py-2 text-xs font-medium text-white transition duration-150 hover:bg-navy-deep active:scale-98 ${focusRing}`}
           >
             Réserver
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 };

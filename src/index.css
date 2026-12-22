@@ -19,6 +19,25 @@
   --color-ink: #111C2D;
   --color-ink-muted: #475569;
 
+  /* AGED — Identité institutionnelle (pages publiques refondues) */
+  --color-navy: #142B50;
+  --color-navy-deep: #0E203D;
+  --color-navy-soft: #3A5078;
+  --color-ivory: #F7F6F2;
+  --color-ivory-deep: #EFECE4;
+  --color-accent: #E9A33B;
+  --color-accent-deep: #D99128;
+  --color-accent-ink: #8A5A12;
+  --color-line: #E2DDD3;
+  --color-line-strong: #CFC8BA;
+  --color-ink-soft: #525E70;
+  --color-ink-faint: #6B7688;
+
+  --shadow-card: 0 12px 28px -18px rgb(20 43 80 / 0.28);
+  --shadow-float: 0 18px 40px -24px rgb(20 43 80 / 0.35);
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -60,6 +79,38 @@
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+/* Titres éditoriaux Newsreader */
+.font-serif {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+/* Sur-titre institutionnel */
+.eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Entrée discrète des modales (CSS, sans dépendance) */
+@keyframes aged-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes aged-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.aged-overlay-in {
+  animation: aged-overlay-in 180ms ease-out both;
+}
+.aged-dialog-in {
+  animation: aged-dialog-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes float-slow {

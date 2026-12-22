@@ -13,13 +13,13 @@ import {
   Phone,
   MessageCircle,
 } from 'lucide-react';
-import heroBrandImg from '@/assets/images/hero-aged-brand.jpg';
 import {
   COMMUNES_ABIDJAN,
   MATIERES_LISTE,
   NIVEAUX_SCOLAIRES,
   SERVICES_AGED,
 } from '@/constants';
+import { HERO_IMAGE } from '@/data/mockData';
 import { useAppData } from '@/context/AppDataContext';
 import { TeacherProfile } from '@/types';
 import { TutorCard } from '@/components/TutorCard';
@@ -27,10 +27,128 @@ import { BookingModal } from '@/components/BookingModal';
 import {
   AnimatedCounter,
   FadeInView,
-  FloatingAmbientOrbs,
+  SMOOTH_EASE,
   StaggerContainer,
   StaggerItem,
 } from '@/components/MotionPrimitives';
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2';
+
+/** Séquence d'entrée du Hero : chaque élément arrive légèrement après le précédent. */
+const heroIn = (delay: number, y = 12) => ({
+  initial: { opacity: 0, y },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease: SMOOTH_EASE },
+});
+
+const KEY_FIGURES: { target: number; suffix: string; unit?: string; decimals: number; label: string }[] = [
+  { target: 1480, suffix: '+', decimals: 0, label: 'Élèves accompagnés depuis 2023' },
+  { target: 240, suffix: '+', decimals: 0, label: 'Répétiteurs vérifiés (CNI & diplômes)' },
+  { target: 96.4, suffix: ' %', decimals: 1, label: 'Taux de satisfaction familles' },
+  { target: 12, suffix: '', unit: 'communes', decimals: 0, label: 'Couvertes dans le Grand Abidjan' },
+];
+
+const GUARANTEES = [
+  {
+    icon: ShieldCheck,
+    title: 'Vérification CNI & Diplômes',
+    text: 'Chaque répétiteur dépose son CV, ses diplômes académiques et sa CNI avant validation officielle par la direction pédagogique.',
+  },
+  {
+    icon: Lock,
+    title: 'Paiement centralisé sécurisé',
+    text: 'Tous les règlements se font auprès d’AGED via Wave, Orange Money ou MTN MoMo. Jamais de paiement direct au répétiteur.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Suivi pédagogique réel',
+    text: 'Déclaration des séances effectuées, évaluations sur 4 critères et suivi des progrès trimestriels depuis votre espace parent.',
+  },
+  {
+    icon: Clock,
+    title: 'Ponctualité & médiation',
+    text: 'Messagerie encadrée avec AGED et module officiel de réclamations (retard, absence) traité sous 24 heures.',
+  },
+];
+
+const STEPS = [
+  {
+    step: '01',
+    title: 'Choisissez le profil adapté',
+    desc: 'Filtrez par matière, niveau scolaire (CP1 à Terminale), commune d’Abidjan, disponibilités et budget en FCFA.',
+  },
+  {
+    step: '02',
+    title: 'Configurez votre planning',
+    desc: 'Sélectionnez votre enfant, le nombre d’heures, la fréquence et la date de début des cours à domicile ou en ligne.',
+  },
+  {
+    step: '03',
+    title: 'Réglez en sécurité via AGED',
+    desc: 'Payez en un clic par Wave, Orange Money ou MTN MoMo auprès d’AGED et téléchargez immédiatement votre reçu.',
+  },
+  {
+    step: '04',
+    title: 'Suivez les progrès',
+    desc: 'Consultez le calendrier des séances, notez le répétiteur et échangez à tout moment avec votre conseiller AGED.',
+  },
+];
+
+interface SectionHeaderProps {
+  eyebrow: string;
+  title: string;
+  id: string;
+  inverted?: boolean;
+  children?: React.ReactNode;
+}
+
+const SectionHeader: React.FC<SectionHeaderProps> = ({ eyebrow, title, id, inverted = false, children }) => (
+  <div className="max-w-2xl">
+    <p className={`eyebrow ${inverted ? 'text-accent' : 'text-accent-ink'}`}>{eyebrow}</p>
+    <h2
+      id={id}
+      className={`mt-4 text-balance font-serif text-3xl font-medium leading-tight sm:text-4xl ${
+        inverted ? 'text-white' : 'text-navy'
+      }`}
+    >
+      {title}
+    </h2>
+    {children}
+  </div>
+);
+
+const SearchField: React.FC<{
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  options: readonly string[];
+}> = ({ id, label, value, onChange, placeholder, options }) => (
+  <div className="relative flex-1 rounded-lg px-4 py-3 transition-colors duration-200 focus-within:bg-ivory hover:bg-ivory/60 md:rounded-none md:px-5">
+    <label htmlFor={id} className="block text-xs font-medium text-ink-faint">
+      {label}
+    </label>
+    <select
+      id={id}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="mt-1 w-full cursor-pointer appearance-none truncate border-0 bg-transparent p-0 pr-6 text-base font-medium text-navy focus:outline-none focus:ring-0"
+    >
+      <option value="">{placeholder}</option>
+      {options.map((opt) => (
+        <option key={opt} value={opt}>
+          {opt}
+        </option>
+      ))}
+    </select>
+    <ChevronDown
+      className="pointer-events-none absolute bottom-4 right-4 h-4 w-4 text-ink-faint md:right-5"
+      aria-hidden="true"
+    />
+  </div>
+);
 
 export const HomePage: React.FC = () => {
   const { tutors, testimonials, faqs, siteSettings } = useAppData();
@@ -42,9 +160,8 @@ export const HomePage: React.FC = () => {
   const [openFaqId, setOpenFaqId] = useState<number | null>(faqs[0]?.id ?? null);
   const [bookingTutor, setBookingTutor] = useState<TeacherProfile | null>(null);
 
-  const recommendedTutors = tutors
-    .filter((t) => t.validationStatus === 'validated')
-    .slice(0, 3);
+  const validatedTutors = tutors.filter((t) => t.validationStatus === 'validated');
+  const recommendedTutors = validatedTutors.slice(0, 3);
 
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,433 +173,378 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC]">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
-        <FloatingAmbientOrbs />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
-          <div className="grid items-stretch gap-10 lg:grid-cols-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="flex min-w-0 flex-col justify-center lg:col-span-6"
-            >
-              <h1 className="text-balance font-['Poppins'] text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0F2A5F] sm:text-5xl">
+    <div className="bg-ivory text-navy">
+      {/* ─────────────── 2. HERO ─────────────── */}
+      <section aria-labelledby="hero-title" className="relative">
+        <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pt-20">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="min-w-0 lg:col-span-6">
+              <motion.p {...heroIn(0, 8)} className="eyebrow text-accent-ink">
+                Excellence Académique à Domicile
+              </motion.p>
+
+              <motion.h1
+                id="hero-title"
+                {...heroIn(0.08, 14)}
+                className="mt-5 text-balance font-serif text-4xl font-medium leading-tight text-navy sm:text-5xl xl:text-6xl"
+              >
                 L’excellence académique à domicile, encadrée de bout en bout.
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
-                AGED met en relation les familles ivoiriennes avec des répétiteurs vérifiés
-                (CV, diplômes et CNI contrôlés), avec suivi pédagogique continu et paiements
-                centralisés par Wave, Orange Money et MTN MoMo.
-              </p>
+              </motion.h1>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
-                  <Link
-                    to="/repetiteurs"
-                    className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-xl bg-[#0052CC] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0042A6] transition-colors whitespace-nowrap"
-                  >
-                    Trouver un répétiteur
-                  </Link>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
-                  <Link
-                    to="/choisir-profil"
-                    className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2A5F] hover:border-[#FF9800] hover:bg-amber-50/50 transition-colors whitespace-nowrap"
-                  >
-                    Parent ou Enseignant ?
-                  </Link>
-                </motion.div>
-              </div>
-            </motion.div>
+              <motion.p
+                {...heroIn(0.18, 12)}
+                className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft"
+              >
+                AGED met en relation les familles ivoiriennes avec des répétiteurs vérifiés (CV,
+                diplômes et CNI contrôlés), avec suivi pédagogique continu et paiements centralisés
+                par Wave, Orange Money et MTN MoMo.
+              </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -4 }}
-              className="min-w-0 lg:col-span-6"
+              <motion.div
+                {...heroIn(0.28, 10)}
+                className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+              >
+                <Link
+                  to="/repetiteurs"
+                  className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-navy px-6 py-3.5 text-sm font-medium text-white transition duration-150 hover:bg-navy-deep active:scale-98 ${focusRing}`}
+                >
+                  Trouver un répétiteur
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/choisir-profil"
+                  className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-navy/20 px-6 py-3.5 text-sm font-medium text-navy transition duration-150 hover:border-navy/40 hover:bg-white active:scale-98 ${focusRing}`}
+                >
+                  Choisir mon espace
+                </Link>
+              </motion.div>
+
+              <motion.p {...heroIn(0.36, 0)} className="mt-6 text-sm text-ink-faint">
+                Cours à domicile dans 12 communes ou en ligne · Factures et reçus officiels
+              </motion.p>
+            </div>
+
+            <motion.figure
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.1, delay: 0.12, ease: SMOOTH_EASE }}
+              className="relative min-w-0 lg:col-span-6"
             >
-              <div className="relative flex h-full min-h-[340px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(15,42,95,0.10)]">
-                <div className="flex flex-1 items-center justify-center p-8 sm:p-10">
-                  <img
-                    src={heroBrandImg}
-                    alt="Emblème officiel AGED — Excellence Académique à Domicile"
-                    className="max-h-[260px] w-auto object-contain animate-float-slow"
-                  />
-                </div>
-                <div className="bg-[#0F2A5F] px-6 py-4 text-white">
-                  <p className="text-sm font-semibold">
-                    Préparation CEPE · BEPC · BAC A, C, D à Abidjan
-                  </p>
-                  <p className="mt-1 text-xs text-blue-100">
-                    Cours à domicile dans 12 communes ou en ligne · Factures et reçus officiels
-                  </p>
-                </div>
+              <div className="aspect-4/3 overflow-hidden rounded-xl border border-line bg-ivory-deep">
+                <img
+                  src={HERO_IMAGE}
+                  alt="Un répétiteur accompagne un élève dans ses exercices de mathématiques, à domicile"
+                  className="h-full w-full object-cover"
+                  fetchPriority="high"
+                  decoding="async"
+                />
               </div>
-            </motion.div>
+              <figcaption className="absolute bottom-3 left-3 right-3 rounded-lg bg-white/95 px-3.5 py-2 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-sm sm:px-4 sm:py-2.5">
+                <p className="text-xs font-medium text-navy sm:text-sm">
+                  Préparation CEPE · BEPC · BAC A, C, D à Abidjan
+                </p>
+              </figcaption>
+            </motion.figure>
           </div>
 
-          {/* Quick Search Bar */}
-          <FadeInView delay={0.18}>
-            <form
-              onSubmit={handleQuickSearch}
-              className="mt-10 grid gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 shadow-xs md:grid-cols-4"
-            >
-            <div>
-              <label htmlFor="hero-subject" className="block text-xs font-semibold text-slate-600">
-                Matière
-              </label>
-              <select
-                id="hero-subject"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#111C2D]"
-              >
-                <option value="">Toutes les matières</option>
-                {MATIERES_LISTE.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="hero-commune" className="block text-xs font-semibold text-slate-600">
-                Commune
-              </label>
-              <select
-                id="hero-commune"
-                value={commune}
-                onChange={(e) => setCommune(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#111C2D]"
-              >
-                <option value="">Toutes les communes</option>
-                {COMMUNES_ABIDJAN.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="hero-level" className="block text-xs font-semibold text-slate-600">
-                Niveau scolaire
-              </label>
-              <select
-                id="hero-level"
-                value={level}
-                onChange={(e) => setLevel(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#111C2D]"
-              >
-                <option value="">Tous les niveaux</option>
-                {NIVEAUX_SCOLAIRES.map((n) => (
-                  <option key={n} value={n}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="flex items-end">
+          {/* ─────────────── 3. RECHERCHE ─────────────── */}
+          <motion.form
+            onSubmit={handleQuickSearch}
+            role="search"
+            aria-label="Rechercher un répétiteur"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.42, ease: SMOOTH_EASE }}
+            className="relative z-10 mt-12 -mb-16 flex flex-col gap-1 rounded-xl border border-line bg-white p-2 shadow-float md:flex-row md:items-stretch md:divide-x md:divide-line lg:mt-16"
+          >
+            <SearchField
+              id="hero-subject"
+              label="Matière"
+              value={subject}
+              onChange={setSubject}
+              placeholder="Toutes les matières"
+              options={MATIERES_LISTE}
+            />
+            <SearchField
+              id="hero-commune"
+              label="Commune"
+              value={commune}
+              onChange={setCommune}
+              placeholder="Toutes les communes"
+              options={COMMUNES_ABIDJAN}
+            />
+            <SearchField
+              id="hero-level"
+              label="Niveau scolaire"
+              value={level}
+              onChange={setLevel}
+              placeholder="Tous les niveaux"
+              options={NIVEAUX_SCOLAIRES}
+            />
+            <div className="p-1">
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF9800] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#F57C00] transition-colors h-[42px]"
+                className={`inline-flex h-full w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-7 py-4 text-sm font-semibold text-navy transition duration-150 hover:bg-accent-deep active:scale-98 ${focusRing}`}
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
                 Rechercher
               </button>
             </div>
-            </form>
+          </motion.form>
+        </div>
+      </section>
+
+      {/* ─────────────── 4. CHIFFRES CLÉS ─────────────── */}
+      <section aria-labelledby="figures-title" className="border-b border-line bg-white pb-16 pt-32 lg:pb-20">
+        <h2 id="figures-title" className="sr-only">
+          AGED en chiffres
+        </h2>
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 sm:px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line lg:px-8">
+          {KEY_FIGURES.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse lg:px-8 lg:first:pl-0">
+              <dt className="mt-2 text-sm leading-snug text-ink-soft">{stat.label}</dt>
+              <dd className="whitespace-nowrap font-serif text-4xl font-medium text-navy tabular-nums sm:text-5xl">
+                <AnimatedCounter target={stat.target} suffix={stat.suffix} decimals={stat.decimals} />
+                {stat.unit && (
+                  <span className="ml-2 text-2xl font-normal text-navy-soft sm:text-3xl">{stat.unit}</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* ─────────────── 5. GARANTIES ─────────────── */}
+      <section aria-labelledby="guarantees-title" className="py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <FadeInView className="lg:col-span-4">
+            <SectionHeader
+              id="guarantees-title"
+              eyebrow="Pourquoi choisir AGED"
+              title="Une organisation structurée qui remplace l’informel"
+            >
+              <p className="mt-5 text-base leading-relaxed text-ink-soft">
+                Fini les recherches incertaines par WhatsApp et les règlements sans garantie. AGED
+                encadre chaque étape pour protéger les familles comme les enseignants.
+              </p>
+            </SectionHeader>
           </FadeInView>
 
-          {/* Full-width Key Metrics Row */}
-          <StaggerContainer className="mt-10 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 lg:grid-cols-4">
-            {[
-              { target: 1480, suffix: '+', decimals: 0, label: 'Élèves accompagnés depuis 2023' },
-              { target: 240, suffix: '+', decimals: 0, label: 'Répétiteurs vérifiés (CNI & diplômes)' },
-              { target: 96.4, suffix: ' %', decimals: 1, label: 'Taux de satisfaction familles' },
-              { target: 12, suffix: ' communes', decimals: 0, label: 'Couvertes dans le Grand Abidjan' },
-            ].map((stat) => (
-              <StaggerItem key={stat.label}>
-                <p className="font-['Poppins'] text-2xl font-extrabold text-[#0F2A5F] sm:text-3xl tabular-nums">
-                  <AnimatedCounter
-                    target={stat.target}
-                    suffix={stat.suffix}
-                    decimals={stat.decimals}
-                  />
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">{stat.label}</p>
-              </StaggerItem>
-            ))}
+          <StaggerContainer className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:col-span-8">
+            {GUARANTEES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <StaggerItem key={item.title} className="bg-white p-7 sm:p-8">
+                  <Icon className="h-5 w-5 text-navy-soft" strokeWidth={1.6} aria-hidden="true" />
+                  <h3 className="mt-5 text-base font-semibold text-navy">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.text}</p>
+                </StaggerItem>
+              );
+            })}
           </StaggerContainer>
         </div>
       </section>
 
-      {/* Why Choose AGED */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <FadeInView className="max-w-2xl">
-          <p className="text-xs font-semibold text-[#0052CC]">Pourquoi choisir AGED</p>
-          <h2 className="mt-2 text-balance font-['Poppins'] text-2xl font-bold text-[#0F2A5F] sm:text-3xl">
-            Une organisation structurée qui remplace l’informel
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Fini les recherches incertaines par WhatsApp et les règlements sans garantie. AGED
-            encadre chaque étape pour protéger les familles comme les enseignants.
-          </p>
-        </FadeInView>
-
-        <StaggerContainer className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              icon: ShieldCheck,
-              title: 'Vérification CNI & Diplômes',
-              text: 'Chaque répétiteur dépose son CV, ses diplômes académiques et sa CNI avant validation officielle par la direction pédagogique.',
-            },
-            {
-              icon: Lock,
-              title: 'Paiement centralisé sécurisé',
-              text: 'Tous les règlements se font auprès d’AGED via Wave, Orange Money ou MTN MoMo. Jamais de paiement direct au répétiteur.',
-            },
-            {
-              icon: GraduationCap,
-              title: 'Suivi pédagogique réel',
-              text: 'Déclaration des séances effectuées, évaluations sur 4 critères et suivi des progrès trimestriels depuis votre espace parent.',
-            },
-            {
-              icon: Clock,
-              title: 'Ponctualité & médiation',
-              text: 'Messagerie encadrée avec AGED et module officiel de réclamations (retard, absence) traité sous 24 heures.',
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <StaggerItem key={item.title} className="min-w-0">
-                <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#0052CC]/30 hover:shadow-md">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#0052CC]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 text-base font-bold text-[#0F2A5F]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                </div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
-      </section>
-
-      {/* How It Works */}
-      <section className="border-y border-slate-200 bg-white py-16">
+      {/* ─────────────── 6. FONCTIONNEMENT ─────────────── */}
+      <section aria-labelledby="steps-title" className="border-y border-line bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold text-[#0052CC]">Comment ça fonctionne</p>
-              <h2 className="mt-2 font-['Poppins'] text-2xl font-bold text-[#0F2A5F] sm:text-3xl">
-                Démarrez les cours en 4 étapes simples
-              </h2>
-            </div>
+          <FadeInView className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeader
+              id="steps-title"
+              eyebrow="Comment ça fonctionne"
+              title="Démarrez les cours en 4 étapes simples"
+            />
             <Link
               to="/repetiteurs"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline"
+              className={`group inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
             >
               Explorer les répétiteurs disponibles
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </FadeInView>
 
-          <StaggerContainer className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                step: '01',
-                title: 'Choisissez le profil adapté',
-                desc: 'Filtrez par matière, niveau scolaire (CP1 à Terminale), commune d’Abidjan, disponibilités et budget en FCFA.',
-              },
-              {
-                step: '02',
-                title: 'Configurez votre planning',
-                desc: 'Sélectionnez votre enfant, le nombre d’heures, la fréquence et la date de début des cours à domicile ou en ligne.',
-              },
-              {
-                step: '03',
-                title: 'Réglez en sécurité via AGED',
-                desc: 'Payez en un clic par Wave, Orange Money ou MTN MoMo auprès d’AGED et téléchargez immédiatement votre reçu.',
-              },
-              {
-                step: '04',
-                title: 'Suivez les progrès',
-                desc: 'Consultez le calendrier des séances, notez le répétiteur et échangez à tout moment avec votre conseiller AGED.',
-              },
-            ].map((item) => (
-              <StaggerItem key={item.step} className="min-w-0">
-                <div className="h-full rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
-                  <span className="font-['Poppins'] text-2xl font-extrabold text-[#FF9800] tabular-nums">
-                    {item.step}.
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-[#0F2A5F]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-                </div>
+          <StaggerContainer className="mt-14 grid lg:grid-cols-4">
+            {STEPS.map((item, idx) => (
+              <StaggerItem
+                key={item.step}
+                className={`relative border-l-2 border-line pl-8 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pr-8 lg:pt-8 ${
+                  idx === STEPS.length - 1 ? 'pb-0' : 'pb-10 lg:pb-0'
+                }`}
+              >
+                <span
+                  className="absolute -left-1.5 top-1 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-white lg:-top-1.5 lg:left-0"
+                  aria-hidden="true"
+                />
+                <p className="font-serif text-sm text-accent-ink tabular-nums">Étape {item.step}</p>
+                <h3 className="mt-2 text-lg font-semibold text-navy">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.desc}</p>
               </StaggerItem>
             ))}
           </StaggerContainer>
         </div>
       </section>
 
-      {/* Recommended Tutors */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <FadeInView className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold text-[#0052CC]">Répétiteurs certifiés</p>
-            <h2 className="mt-2 font-['Poppins'] text-2xl font-bold text-[#0F2A5F] sm:text-3xl">
-              Profils recommandés à Abidjan
-            </h2>
-          </div>
-          <Link
-            to="/repetiteurs"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline whitespace-nowrap"
-          >
-            Voir tout le catalogue ({tutors.filter((t) => t.validationStatus === 'validated').length})
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </FadeInView>
+      {/* ─────────────── 7. RÉPÉTITEURS RECOMMANDÉS ─────────────── */}
+      <section aria-labelledby="tutors-title" className="py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FadeInView className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <SectionHeader id="tutors-title" eyebrow="Répétiteurs certifiés" title="Profils recommandés à Abidjan" />
+            <Link
+              to="/repetiteurs"
+              className={`group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
+            >
+              Voir tout le catalogue ({validatedTutors.length})
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
+          </FadeInView>
 
-        <StaggerContainer className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {recommendedTutors.map((tutor) => (
-            <StaggerItem key={tutor.id} className="min-w-0">
-              <TutorCard tutor={tutor} onBook={(t) => setBookingTutor(t)} />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+          <StaggerContainer className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {recommendedTutors.map((tutor) => (
+              <StaggerItem key={tutor.id} className="min-w-0">
+                <TutorCard tutor={tutor} onBook={(t) => setBookingTutor(t)} />
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
       </section>
 
-      {/* Services Overview */}
-      <section className="border-y border-slate-200 bg-white py-16">
+      {/* ─────────────── 8. PROGRAMMES (bande institutionnelle) ─────────────── */}
+      <section aria-labelledby="programs-title" className="bg-navy py-20 text-white lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold text-[#0052CC]">Nos programmes</p>
-              <h2 className="mt-2 font-['Poppins'] text-2xl font-bold text-[#0F2A5F] sm:text-3xl">
-                Du CP1 jusqu’aux séries scientifiques et littéraires du BAC
-              </h2>
-            </div>
+          <FadeInView className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeader
+              id="programs-title"
+              inverted
+              eyebrow="Nos programmes"
+              title="Du CP1 jusqu’aux séries scientifiques et littéraires du BAC"
+            />
             <Link
               to="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0052CC] hover:underline"
+              className="group inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
             >
               Découvrir tous nos services
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </FadeInView>
 
-          <StaggerContainer className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {SERVICES_AGED.slice(0, 4).map((svc) => (
-              <StaggerItem key={svc.id} className="min-w-0">
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
-                  <div>
-                    <p className="text-xs font-medium text-slate-500">
-                      {svc.level} · <span className="text-[#0052CC] font-semibold">{svc.rate}</span>
+          <FadeInView delay={0.1} className="mt-14 grid border-t border-white/15 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICES_AGED.slice(0, 4).map((svc, idx) => (
+              <article
+                key={svc.id}
+                className={`flex flex-col border-b border-white/15 py-8 sm:px-6 lg:border-b-0 lg:py-10 ${
+                  [
+                    'sm:pl-0 lg:pl-0',
+                    'sm:border-l',
+                    'sm:pl-0 lg:border-l lg:pl-6',
+                    'sm:border-l lg:border-l',
+                  ][idx] ?? ''
+                }`}
+              >
+                <p className="text-xs font-medium uppercase tracking-widest text-accent">{svc.level}</p>
+                <h3 className="mt-3 font-serif text-xl font-medium leading-snug text-white">{svc.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-white/70">{svc.summary}</p>
+                <p className="mt-6 text-sm font-medium text-white tabular-nums">{svc.rate}</p>
+                <Link
+                  to="/services"
+                  className="mt-3 inline-flex w-fit items-center gap-1 rounded-sm text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+                >
+                  En savoir plus
+                  <span className="sr-only"> sur {svc.title}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </FadeInView>
+        </div>
+      </section>
+
+      {/* ─────────────── 9. TÉMOIGNAGES ─────────────── */}
+      <section aria-labelledby="testimonials-title" className="py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FadeInView>
+            <SectionHeader id="testimonials-title" eyebrow="Témoignages vérifiés" title="La parole aux parents d’Abidjan" />
+          </FadeInView>
+
+          <StaggerContainer className="mt-14 grid gap-12 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
+            {testimonials.slice(0, 3).map((item) => (
+              <StaggerItem key={item.id} className="min-w-0 md:px-8 md:first:pl-0 md:last:pr-0">
+                <figure className="flex h-full flex-col">
+                  <p className="border-l-2 border-accent pl-3 text-sm font-semibold text-navy">
+                    {item.studentOutcome}
+                  </p>
+                  <blockquote className="mt-6 flex-1 font-serif text-lg leading-relaxed text-navy">
+                    « {item.quote} »
+                  </blockquote>
+                  <figcaption className="mt-8 border-t border-line pt-5">
+                    <div className="flex items-center gap-0.5 text-accent" role="img" aria-label={`Note ${item.rating} sur 5`}>
+                      {Array.from({ length: item.rating }).map((_, idx) => (
+                        <Star key={idx} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      ))}
+                    </div>
+                    <p className="mt-3 text-sm font-semibold text-navy">{item.parentName}</p>
+                    <p className="mt-0.5 text-sm text-ink-soft">
+                      {item.role} · {item.commune}
                     </p>
-                    <h3 className="mt-2 text-base font-bold text-[#0F2A5F]">{svc.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{svc.summary}</p>
-                  </div>
-                  <Link
-                    to="/services"
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0052CC] hover:underline"
-                  >
-                    En savoir plus
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
+                  </figcaption>
+                </figure>
               </StaggerItem>
             ))}
           </StaggerContainer>
         </div>
       </section>
 
-      {/* Verified Testimonials */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <FadeInView className="max-w-xl">
-          <p className="text-xs font-semibold text-[#0052CC]">Témoignages vérifiés</p>
-          <h2 className="mt-2 font-['Poppins'] text-2xl font-bold text-[#0F2A5F] sm:text-3xl">
-            La parole aux parents d’Abidjan
-          </h2>
-        </FadeInView>
-
-        <StaggerContainer className="mt-8 grid gap-6 md:grid-cols-3">
-          {testimonials.slice(0, 3).map((item) => (
-            <StaggerItem key={item.id} className="min-w-0">
-              <blockquote className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5 text-[#FF9800]" aria-label={`Note ${item.rating} sur 5`}>
-                      {Array.from({ length: item.rating }).map((_, idx) => (
-                        <Star key={idx} className="h-4 w-4 fill-current" aria-hidden="true" />
-                      ))}
-                    </div>
-                    <span className="text-xs font-semibold text-[#16A34A]">{item.studentOutcome}</span>
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-slate-700">« {item.quote} »</p>
-                </div>
-
-                <footer className="mt-5 border-t border-slate-100 pt-4">
-                  <p className="text-sm font-bold text-[#0F2A5F]">{item.parentName}</p>
-                  <p className="text-xs text-slate-500">
-                    {item.role} · {item.commune}
-                  </p>
-                </footer>
-              </blockquote>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </section>
-
-      {/* Interactive FAQ Accordion */}
-      <section className="border-t border-slate-200 bg-white py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <FadeInView className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold text-[#0052CC]">Questions fréquentes</p>
-              <h2 className="mt-1 font-['Poppins'] text-2xl font-bold text-[#0F2A5F]">
-                Tout savoir sur le fonctionnement d’AGED
-              </h2>
-            </div>
-            <Link to="/faq" className="text-sm font-semibold text-[#0052CC] hover:underline">
+      {/* ─────────────── 10. FAQ ─────────────── */}
+      <section aria-labelledby="faq-title" className="border-y border-line bg-white py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <FadeInView className="lg:col-span-4">
+            <SectionHeader id="faq-title" eyebrow="Questions fréquentes" title="Tout savoir sur le fonctionnement d’AGED" />
+            <Link
+              to="/faq"
+              className={`group mt-8 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
+            >
               Voir toutes les questions
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </FadeInView>
 
-          <div className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          <div className="divide-y divide-line border-y border-line lg:col-span-8">
             {faqs.slice(0, 5).map((item) => {
               const isOpen = openFaqId === item.id;
+              const panelId = `faq-panel-${item.id}`;
+              const buttonId = `faq-button-${item.id}`;
               return (
-                <div key={item.id} className="overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqId(isOpen ? null : item.id)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left hover:bg-slate-50/80 transition-colors"
-                  >
-                    <span className="text-sm font-semibold text-[#0F2A5F]">{item.question}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#0052CC]' : ''
-                      }`}
-                    />
-                  </button>
+                <div key={item.id}>
+                  <h3>
+                    <button
+                      id={buttonId}
+                      type="button"
+                      onClick={() => setOpenFaqId(isOpen ? null : item.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className={`flex w-full items-center justify-between gap-6 py-5 text-left text-base font-medium text-navy transition-colors duration-200 hover:text-navy-soft ${focusRing}`}
+                    >
+                      <span>{item.question}</span>
+                      <ChevronDown
+                        className={`h-5 w-5 shrink-0 text-ink-faint transition-transform duration-300 ease-premium ${
+                          isOpen ? 'rotate-180 text-navy' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </h3>
                   <AnimatePresence initial={false}>
                     {isOpen && (
                       <motion.div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.3, ease: SMOOTH_EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-5 text-sm leading-relaxed text-slate-600">
-                          {item.answer}
-                        </div>
+                        <p className="max-w-2xl pb-6 text-sm leading-relaxed text-ink-soft">{item.answer}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -493,43 +555,46 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Quick Contact CTA Band */}
-      <FadeInView className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 rounded-2xl bg-[#0F2A5F] p-8 text-white lg:flex-row lg:items-center lg:p-10">
-          <div className="max-w-2xl">
-            <h2 className="font-['Poppins'] text-2xl font-bold text-balance">
-              Besoin d’un conseil pédagogique pour choisir le bon répétiteur ?
-            </h2>
-            <p className="mt-2 text-sm text-blue-100/85">
-              Notre équipe basée à Cocody Deux-Plateaux vous accompagne du lundi au samedi pour
-              établir un bilan gratuit adapté à la classe de votre enfant.
-            </p>
-          </div>
+      {/* ─────────────── 11. CONTACT ─────────────── */}
+      <section aria-labelledby="contact-title" className="py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FadeInView>
+            <div className="relative grid gap-10 overflow-hidden rounded-xl bg-navy p-8 text-white sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-accent" />
+              <div className="lg:col-span-7">
+                <p className="eyebrow text-accent">Conseil pédagogique</p>
+                <h2 id="contact-title" className="mt-4 text-balance font-serif text-3xl font-medium leading-tight sm:text-4xl">
+                  Besoin d’un conseil pédagogique pour choisir le bon répétiteur ?
+                </h2>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75">
+                  Notre équipe basée à Cocody Deux-Plateaux vous accompagne du lundi au samedi pour
+                  établir un bilan gratuit adapté à la classe de votre enfant.
+                </p>
+                <p className="mt-4 text-sm text-white/60">{siteSettings.openingHours}</p>
+              </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <motion.a
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              href={`https://wa.me/${siteSettings.whatsappNumber.replace(/[^0-9]/g, '')}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#16A34A] px-5 py-3 text-sm font-semibold text-white hover:bg-green-700 transition-colors whitespace-nowrap"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              WhatsApp AGED
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              href={`tel:${siteSettings.supportPhone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors whitespace-nowrap tabular-nums"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              {siteSettings.supportPhone}
-            </motion.a>
-          </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
+                <a
+                  href={`https://wa.me/${siteSettings.whatsappNumber.replace(/[^0-9]/g, '')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-navy transition duration-150 hover:bg-accent-deep active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-navy lg:w-72"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WhatsApp AGED
+                </a>
+                <a
+                  href={`tel:${siteSettings.supportPhone.replace(/\s+/g, '')}`}
+                  className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 px-6 py-3.5 text-sm font-medium text-white tabular-nums transition duration-150 hover:border-white/50 hover:bg-white/5 active:scale-98 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-navy lg:w-72"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  {siteSettings.supportPhone}
+                </a>
+              </div>
+            </div>
+          </FadeInView>
         </div>
-      </FadeInView>
+      </section>
 
       <BookingModal tutor={bookingTutor} onClose={() => setBookingTutor(null)} />
     </div>

@@ -6,37 +6,38 @@ interface BrandLogoProps {
   compact?: boolean;
 }
 
+/** Logo officiel AGED (fichier SVG inchangé) + mot-symbole sobre. */
 export const BrandLogo: React.FC<BrandLogoProps> = ({ inverted = false, compact = false }) => {
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
+    <span className="inline-flex shrink-0 select-none items-center gap-2.5 whitespace-nowrap">
       {inverted ? (
-        <span className="inline-flex items-center justify-center rounded-xl bg-white px-2 py-1 shadow-sm shrink-0">
-          <img src={agedLogo} alt="Logo AGED" className="h-9 w-auto object-contain" />
+        <span className="inline-flex shrink-0 items-center justify-center rounded-md bg-white px-1.5 py-1">
+          <img src={agedLogo} alt="" aria-hidden="true" className="h-8 w-auto object-contain" />
         </span>
       ) : (
         <img
           src={agedLogo}
-          alt="Logo AGED"
-          className={compact ? 'h-9 w-auto object-contain shrink-0' : 'h-11 w-auto object-contain shrink-0'}
+          alt=""
+          aria-hidden="true"
+          className={compact ? 'h-9 w-auto shrink-0 object-contain' : 'h-11 w-auto shrink-0 object-contain'}
         />
       )}
       <span className="flex flex-col leading-none">
         <span
-          className={`font-['Poppins'] text-lg font-extrabold tracking-tight ${
-            inverted ? 'text-white' : 'text-[#0F2A5F]'
-          }`}
+          className={`text-lg font-semibold tracking-wide ${inverted ? 'text-white' : 'text-navy'}`}
         >
           AGED
         </span>
         {!compact && (
           <span
-            className={`text-[10px] font-medium tracking-wide ${
-              inverted ? 'text-blue-200' : 'text-slate-500'
+            className={`mt-1 text-xs font-medium tracking-wide ${
+              inverted ? 'text-white/70' : 'text-ink-soft'
             }`}
           >
-            Excellence à Domicile
+            Excellence académique à domicile
           </span>
         )}
+        <span className="sr-only">Logo AGED</span>
       </span>
     </span>
   );

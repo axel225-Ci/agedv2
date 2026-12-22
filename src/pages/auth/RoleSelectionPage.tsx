@@ -3,10 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  CheckCircle2,
+  Check,
   GraduationCap,
   ShieldCheck,
-  Sparkles,
   Users,
   Wallet,
   Calendar,
@@ -14,40 +13,47 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useAppData } from '@/context/AppDataContext';
-import { FloatingAmbientOrbs } from '@/components/MotionPrimitives';
+import { SMOOTH_EASE } from '@/components/MotionPrimitives';
 
 type SelectableRole = 'parent' | 'repetiteur';
 
 interface RoleConfig {
   id: SelectableRole;
-  badge: string;
+  eyebrow: string;
   title: string;
   subtitle: string;
   ctaLabel: string;
   demoLabel: string;
-  accentBg: string;
-  accentText: string;
-  accentBorder: string;
-  iconBg: string;
-  buttonClass: string;
+  loginLabel: string;
+  loginPath: string;
+  sectionTitle: string;
+  accentTopClass: string;
+  eyebrowClass: string;
+  checkClass: string;
+  primaryBtnClass: string;
   benefits: string[];
-  steps: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }[];
+  steps: { number: string; icon: React.ComponentType<{ className?: string }>; title: string; desc: string }[];
 }
+
+const focusRing =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2';
 
 const ROLE_CONFIGS: Record<SelectableRole, RoleConfig> = {
   parent: {
     id: 'parent',
-    badge: 'Familles & Élèves',
-    title: 'Je suis Parent',
+    eyebrow: 'Parents & Élèves',
+    title: 'Espace Familles',
     subtitle:
-      'Trouvez un répétiteur vérifié près de chez vous à Abidjan et suivez la progression scolaire de vos enfants en toute sérénité.',
-    ctaLabel: 'Créer mon compte Parent',
-    demoLabel: 'Tester l’espace Parent (démo)',
-    accentBg: 'bg-[#EEF4FF]',
-    accentText: 'text-[#0052CC]',
-    accentBorder: 'border-[#0052CC]',
-    iconBg: 'bg-[#0052CC] text-white',
-    buttonClass: 'bg-[#0052CC] hover:bg-[#0042A6] text-white',
+      'Créez votre compte famille pour réserver un répétiteur vérifié près de chez vous à Abidjan et suivre la progression scolaire de vos enfants.',
+    ctaLabel: 'Créer mon compte Famille',
+    demoLabel: 'Tester l’espace Famille (démo)',
+    loginLabel: 'Connexion Espace Famille',
+    loginPath: '/connexion',
+    sectionTitle: 'Comment démarrer pour votre enfant',
+    accentTopClass: 'bg-navy',
+    eyebrowClass: 'text-navy-soft',
+    checkClass: 'text-navy',
+    primaryBtnClass: 'bg-navy hover:bg-navy-deep text-white',
     benefits: [
       'Répétiteurs vérifiés (CNI, CV & diplômes contrôlés)',
       'Suivi des séances et évaluations sur 4 critères',
@@ -56,35 +62,40 @@ const ROLE_CONFIGS: Record<SelectableRole, RoleConfig> = {
     ],
     steps: [
       {
+        number: '01',
         icon: BookOpen,
-        title: '1. Décrivez votre besoin',
+        title: 'Décrivez votre besoin',
         desc: 'Choisissez la matière, le niveau (CP1 à Terminale) et votre commune.',
       },
       {
+        number: '02',
         icon: Calendar,
-        title: '2. Planifiez les cours',
+        title: 'Planifiez les cours',
         desc: 'Sélectionnez le répétiteur certifié et les créneaux qui vous arrangent.',
       },
       {
+        number: '03',
         icon: ShieldCheck,
-        title: '3. Suivez les résultats',
+        title: 'Suivez les résultats',
         desc: 'Recevez les reçus officiels et suivez les progrès depuis votre tableau de bord.',
       },
     ],
   },
   repetiteur: {
     id: 'repetiteur',
-    badge: 'Corps Enseignant',
-    title: 'Je suis Enseignant',
+    eyebrow: 'Corps Enseignant',
+    title: 'Espace Répétiteurs',
     subtitle:
-      'Rejoignez un réseau sérieux de répétiteurs certifiés, recevez des missions ciblées près de chez vous et soyez payé ponctuellement.',
-    ctaLabel: 'Devenir Enseignant AGED',
-    demoLabel: 'Tester l’espace Enseignant (démo)',
-    accentBg: 'bg-[#FFF7ED]',
-    accentText: 'text-[#C2410C]',
-    accentBorder: 'border-[#FF9800]',
-    iconBg: 'bg-[#FF9800] text-white',
-    buttonClass: 'bg-[#FF9800] hover:bg-[#F57C00] text-white',
+      'Rejoignez un réseau sérieux de répétiteurs certifiés, recevez des missions ciblées près de chez vous et percevez vos revenus ponctuellement.',
+    ctaLabel: 'Devenir Répétiteur AGED',
+    demoLabel: 'Tester l’espace Répétiteur (démo)',
+    loginLabel: 'Connexion Espace Répétiteur',
+    loginPath: '/connexion?role=repetiteur',
+    sectionTitle: 'Comment intégrer le réseau AGED',
+    accentTopClass: 'bg-accent',
+    eyebrowClass: 'text-accent-ink',
+    checkClass: 'text-accent-ink',
+    primaryBtnClass: 'bg-accent hover:bg-accent-deep text-navy font-semibold',
     benefits: [
       'Missions sérieuses attribuées dans votre commune',
       'Paiements garantis et ponctuels versés par AGED',
@@ -93,18 +104,21 @@ const ROLE_CONFIGS: Record<SelectableRole, RoleConfig> = {
     ],
     steps: [
       {
+        number: '01',
         icon: GraduationCap,
-        title: '1. Déposez votre dossier',
+        title: 'Déposez votre dossier',
         desc: 'Renseignez vos matières, diplômes, CNI et zones d’intervention.',
       },
       {
+        number: '02',
         icon: ShieldCheck,
-        title: '2. Validation AGED',
+        title: 'Validation AGED',
         desc: 'Notre équipe pédagogique vérifie et certifie votre profil.',
       },
       {
+        number: '03',
         icon: Wallet,
-        title: '3. Enseignez & encaissez',
+        title: 'Enseignez & encaissez',
         desc: 'Déclarez vos séances effectuées et recevez vos revenus via Mobile Money.',
       },
     ],
@@ -130,33 +144,27 @@ export const RoleSelectionPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-gradient-to-b from-[#EEF4FF]/70 via-[#F8FAFC] to-white py-10 sm:py-16">
-      <FloatingAmbientOrbs />
-
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Intro Header */}
+    <div className="bg-ivory py-12 text-navy sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* En-tête éditorial */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, ease: SMOOTH_EASE }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#0052CC]/15 bg-white px-4 py-1.5 text-xs font-semibold text-[#0052CC] shadow-xs">
-            <Sparkles className="h-3.5 w-3.5 text-[#FF9800]" aria-hidden="true" />
-            Première étape · Bienvenue sur AGED
-          </span>
-
-          <h1 className="mt-5 text-balance font-['Poppins'] text-3xl font-extrabold tracking-tight text-[#0F2A5F] sm:text-4xl lg:text-5xl">
-            Choisissez votre profil AGED
+          <p className="eyebrow text-accent-ink">Création de compte &amp; accès personnel</p>
+          <h1 className="mt-4 text-balance font-serif text-3xl font-medium leading-tight text-navy sm:text-5xl">
+            Choisissez votre espace AGED
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Sélectionnez votre espace pour accéder à une inscription adaptée et découvrir vos
-            outils dédiés.
+          <p className="mt-4 text-base leading-relaxed text-ink-soft">
+            Sélectionnez le profil qui correspond à votre démarche pour créer votre compte ou
+            découvrir l’interface en mode démonstration.
           </p>
         </motion.div>
 
-        {/* Interactive Role Cards */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {/* Cartes de sélection de profil */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2" role="group" aria-label="Choix du profil AGED">
           {(['parent', 'repetiteur'] as const).map((roleKey, idx) => {
             const cfg = ROLE_CONFIGS[roleKey];
             const isSelected = selectedRole === roleKey;
@@ -168,67 +176,50 @@ export const RoleSelectionPage: React.FC = () => {
                 type="button"
                 onClick={() => setSelectedRole(roleKey)}
                 aria-pressed={isSelected}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.5,
-                  delay: 0.1 + idx * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.55,
+                  delay: 0.08 + idx * 0.08,
+                  ease: SMOOTH_EASE,
                 }}
-                whileHover={{ y: -6 }}
-                whileTap={{ scale: 0.99 }}
-                className={`group relative flex min-w-0 flex-col rounded-3xl border bg-white p-6 text-left shadow-xs transition-shadow duration-200 sm:p-7 ${
+                className={`group relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-white p-7 text-left transition duration-200 ease-premium sm:p-8 ${focusRing} ${
                   isSelected
-                    ? 'shadow-[0_18px_40px_rgba(15,42,95,0.12)] border-transparent'
-                    : 'border-slate-200 hover:shadow-[0_12px_28px_rgba(15,42,95,0.08)]'
+                    ? 'border-navy shadow-card'
+                    : 'border-line hover:border-line-strong'
                 }`}
               >
+                {/* Filet supérieur discret qui suit la sélection */}
                 {isSelected && (
                   <motion.span
-                    layoutId="selected-role-ring"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className={`pointer-events-none absolute inset-0 rounded-3xl border-2 ${cfg.accentBorder}`}
+                    layoutId="aged-role-top-accent"
+                    transition={{ duration: 0.3, ease: SMOOTH_EASE }}
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-1 ${cfg.accentTopClass}`}
                     aria-hidden="true"
                   />
                 )}
 
-                <div className="relative flex w-full items-start justify-between gap-4">
-                  <motion.div
-                    animate={
-                      isSelected
-                        ? { scale: 1.06, rotate: roleKey === 'parent' ? -3 : 3 }
-                        : { scale: 1, rotate: 0 }
-                    }
-                    transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl shadow-sm ${cfg.iconBg}`}
-                  >
-                    <Icon className="h-7 w-7" aria-hidden="true" />
-                  </motion.div>
-
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold ${cfg.accentBg} ${cfg.accentText}`}
-                  >
-                    {isSelected && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
-                    )}
-                    {cfg.badge}
-                  </span>
+                <div className="flex w-full items-center justify-between gap-4">
+                  <span className={`eyebrow ${cfg.eyebrowClass}`}>{cfg.eyebrow}</span>
+                  <Icon
+                    className={`h-5 w-5 transition-colors duration-200 ${
+                      isSelected ? cfg.eyebrowClass : 'text-ink-faint'
+                    }`}
+                    aria-hidden="true"
+                  />
                 </div>
 
-                <h2 className="relative mt-5 font-['Poppins'] text-xl font-extrabold text-[#0F2A5F] sm:text-2xl">
+                <h2 className="mt-4 font-serif text-2xl font-medium text-navy sm:text-3xl">
                   {cfg.title}
                 </h2>
-                <p className="relative mt-2 text-sm leading-relaxed text-slate-600">
-                  {cfg.subtitle}
-                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{cfg.subtitle}</p>
 
-                <ul className="relative mt-5 space-y-2.5 border-t border-slate-100 pt-5 text-xs font-medium text-slate-700 sm:text-sm">
+                <ul className="mt-6 space-y-2.5 border-t border-line pt-5 text-sm text-ink-soft">
                   {cfg.benefits.map((benefit) => (
                     <li key={benefit} className="flex items-start gap-2.5">
-                      <CheckCircle2
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          roleKey === 'parent' ? 'text-[#0052CC]' : 'text-[#FF9800]'
-                        }`}
+                      <Check
+                        className={`mt-0.5 h-4 w-4 shrink-0 ${cfg.checkClass}`}
+                        strokeWidth={2}
                         aria-hidden="true"
                       />
                       <span>{benefit}</span>
@@ -236,110 +227,114 @@ export const RoleSelectionPage: React.FC = () => {
                   ))}
                 </ul>
 
-                <div className="relative mt-6 flex items-center justify-between pt-2">
+                <div className="mt-7 flex items-center justify-between border-t border-line pt-4">
                   <span
-                    className={`text-xs font-bold uppercase tracking-wider ${
-                      isSelected ? cfg.accentText : 'text-slate-400'
+                    className={`text-xs font-semibold uppercase tracking-wider ${
+                      isSelected ? 'text-navy' : 'text-ink-faint'
                     }`}
                   >
-                    {isSelected ? 'Profil sélectionné' : 'Cliquer pour choisir'}
+                    {isSelected ? 'Profil sélectionné' : 'Sélectionner cet espace'}
                   </span>
                   <span
-                    className={`inline-flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-1 ${
-                      isSelected ? cfg.iconBg : 'bg-slate-100 text-slate-500'
+                    className={`h-2.5 w-2.5 rounded-full border transition-colors duration-200 ${
+                      isSelected
+                        ? 'border-navy bg-navy'
+                        : 'border-line-strong bg-transparent group-hover:border-navy/50'
                     }`}
-                  >
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
+                    aria-hidden="true"
+                  />
                 </div>
               </motion.button>
             );
           })}
         </div>
 
-        {/* Animated Detail & CTA Panel */}
-        <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        {/* Panneau détaillé du parcours & actions */}
+        <div className="mt-8 rounded-xl border border-line bg-white p-6 sm:p-8 lg:p-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedRole}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.24, ease: SMOOTH_EASE }}
             >
-              <div className="flex flex-col justify-between gap-2 border-b border-slate-100 pb-5 sm:flex-row sm:items-center">
+              <div className="flex flex-col justify-between gap-2 border-b border-line pb-6 sm:flex-row sm:items-end">
                 <div>
-                  <p className={`text-xs font-bold uppercase tracking-wider ${activeConfig.accentText}`}>
-                    Votre parcours {selectedRole === 'parent' ? 'Parent' : 'Enseignant'}
+                  <p className={`eyebrow ${activeConfig.eyebrowClass}`}>
+                    Parcours {activeConfig.title}
                   </p>
-                  <h3 className="mt-1 font-['Poppins'] text-lg font-bold text-[#0F2A5F] sm:text-xl">
-                    {selectedRole === 'parent'
-                      ? 'Comment démarrer pour votre enfant'
-                      : 'Comment intégrer le réseau AGED'}
+                  <h3 className="mt-2 font-serif text-2xl font-medium text-navy">
+                    {activeConfig.sectionTitle}
                   </h3>
                 </div>
-                <span className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-ink-faint">
                   Inscription rapide · Moins de 3 minutes
-                </span>
+                </p>
               </div>
 
-              <div className="mt-5 grid gap-4 md:grid-cols-3">
+              <div className="mt-7 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-line">
                 {activeConfig.steps.map((step) => {
                   const StepIcon = step.icon;
                   return (
-                    <div
-                      key={step.title}
-                      className="rounded-2xl border border-slate-100 bg-[#F8FAFC] p-4"
-                    >
-                      <div
-                        className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${activeConfig.accentBg} ${activeConfig.accentText}`}
-                      >
-                        <StepIcon className="h-4 w-4" aria-hidden="true" />
+                    <div key={step.number} className="md:px-6 md:first:pl-0 md:last:pr-0">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-serif text-sm text-accent-ink tabular-nums">
+                          {step.number}
+                        </span>
+                        <StepIcon className="h-4 w-4 text-navy-soft" aria-hidden="true" />
                       </div>
-                      <p className="mt-3 text-sm font-bold text-[#0F2A5F]">{step.title}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">{step.desc}</p>
+                      <p className="mt-3 text-sm font-semibold text-navy">{step.title}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{step.desc}</p>
                     </div>
                   );
                 })}
               </div>
 
-              <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-8 flex flex-col items-stretch gap-4 border-t border-line pt-7 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <motion.button
+                  <button
                     type="button"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
                     onClick={handleContinue}
-                    className={`inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold shadow-sm transition-colors ${activeConfig.buttonClass}`}
+                    className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-3.5 text-sm font-medium transition duration-150 active:scale-98 ${activeConfig.primaryBtnClass} ${focusRing}`}
                   >
                     <span>{activeConfig.ctaLabel}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </motion.button>
+                  </button>
 
-                  <motion.button
+                  <button
                     type="button"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
                     onClick={handleDemoAccess}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-[#0F2A5F] transition-colors hover:bg-slate-50"
+                    className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg border border-line bg-white px-5 py-3.5 text-sm font-medium text-navy transition duration-150 hover:border-navy/40 hover:bg-ivory active:scale-98 ${focusRing}`}
                   >
                     {activeConfig.demoLabel}
-                  </motion.button>
+                  </button>
                 </div>
 
-                <p className="text-center text-xs text-slate-500 sm:text-right">
-                  Vous avez déjà un compte ?{' '}
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-ink-faint lg:justify-end">
+                  <span>Déjà un compte ?</span>
                   <Link
-                    to="/connexion"
-                    className="font-semibold text-[#0052CC] hover:underline"
+                    to={activeConfig.loginPath}
+                    className={`font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
                   >
-                    Se connecter
+                    {activeConfig.loginLabel}
                   </Link>
-                </p>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
+
+        {/* Lien discret retour découverte */}
+        <p className="mt-6 text-center text-xs text-ink-faint">
+          Vous souhaitez d’abord explorer les programmes et nos répétiteurs ?{' '}
+          <Link
+            to="/accueil"
+            className={`font-medium text-navy underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-navy ${focusRing}`}
+          >
+            Revenir à la page d’accueil
+          </Link>
+        </p>
       </div>
     </div>
   );
