@@ -36,9 +36,11 @@ export const RegisterPage: React.FC = () => {
   const [pCommune, setPCommune] = useState<string>('Cocody');
   const [pQuartier, setPQuartier] = useState<string>('Riviera 2');
   const [pPassword, setPPassword] = useState('');
+  const [parentError, setParentError] = useState('');
 
   // Tutor multi-step state
   const [tutorStep, setTutorStep] = useState<1 | 2 | 3>(1);
+  const [tutorStepError, setTutorStepError] = useState('');
   const [tFirst, setTFirst] = useState('');
   const [tLast, setTLast] = useState('');
   const [tGender, setTGender] = useState<'M' | 'F'>('M');
@@ -62,8 +64,89 @@ export const RegisterPage: React.FC = () => {
     setter(list.includes(value) ? list.filter((x) => x !== value) : [...list, value]);
   };
 
+  const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+  const validateTutorStep = (step: 1 | 2 | 3): string | null => {
+    if (step === 1) {
+      if (!tLast.trim() || !tFirst.trim()) {
+        return 'Veuillez renseigner votre nom et votre prénom.';
+      }
+      if (!tPhone.trim()) {
+        return 'Veuillez renseigner votre numéro de téléphone.';
+      }
+      if (!tEmail.trim() || !isValidEmail(tEmail)) {
+        return 'Veuillez renseigner une adresse email valide.';
+      }
+      if (!tCommune.trim() || !tQuartier.trim()) {
+        return 'Veuillez renseigner votre commune et votre quartier de résidence.';
+      }
+      if (tLanguages.length === 0) {
+        return 'Veuillez sélectionner au moins une langue parlée.';
+      }
+      return null;
+    }
+
+    if (step === 2) {
+      if (tSubjects.length === 0) {
+        return 'Veuillez sélectionner au moins une matière enseignée.';
+      }
+      if (tLevels.length === 0) {
+        return 'Veuillez sélectionner au moins un niveau enseigné.';
+      }
+      if (!Number.isFinite(tExperience) || tExperience < 1) {
+        return 'Veuillez indiquer vos années d’expérience (minimum 1 an).';
+      }
+      if (!Number.isFinite(tRate) || tRate < 2500) {
+        return 'Veuillez indiquer un tarif horaire valide (minimum 2 500 FCFA).';
+      }
+      if (!tDiplomaText.trim()) {
+        return 'Veuillez renseigner votre diplôme principal.';
+      }
+      if (!tBio.trim()) {
+        return 'Veuillez rédiger une courte présentation pédagogique.';
+      }
+      return null;
+    }
+
+    if (!cvFile.trim() || !diplomaFile.trim() || !cniFile.trim()) {
+      return 'Veuillez déposer toutes les pièces obligatoires (CV, Diplômes et CNI).';
+    }
+    return null;
+  };
+
+  const handleNextTutorStep = () => {
+    const err = validateTutorStep(tutorStep);
+    if (err) {
+      setTutorStepError(err);
+      return;
+    }
+    setTutorStepError('');
+    setTutorStep((prev) => (prev === 1 ? 2 : 3));
+  };
+
   const handleParentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (
+      !pLast.trim() ||
+      !pFirst.trim() ||
+      !pPhone.trim() ||
+      !pEmail.trim() ||
+      !pCommune.trim() ||
+      !pQuartier.trim() ||
+      !pPassword.trim()
+    ) {
+      setParentError('Veuillez remplir tous les champs obligatoires avant de continuer.');
+      return;
+    }
+    if (!isValidEmail(pEmail)) {
+      setParentError('Veuillez saisir une adresse email valide.');
+      return;
+    }
+    if (pPassword.length < 6) {
+      setParentError('Le mot de passe doit contenir au moins 6 caractères.');
+      return;
+    }
+    setParentError('');
     const created = await registerParent({
       firstName: pFirst.trim(),
       lastName: pLast.trim(),
@@ -80,6 +163,24 @@ export const RegisterPage: React.FC = () => {
 
   const handleTutorSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const err1 = validateTutorStep(1);
+    if (err1) {
+      setTutorStep(1);
+      setTutorStepError(err1);
+      return;
+    }
+    const err2 = validateTutorStep(2);
+    if (err2) {
+      setTutorStep(2);
+      setTutorStepError(err2);
+      return;
+    }
+    const err3 = validateTutorStep(3);
+    if (err3) {
+      setTutorStepError(err3);
+      return;
+    }
+    setTutorStepError('');
     registerTutorCandidate({
       firstName: tFirst.trim(),
       lastName: tLast.trim(),
@@ -174,6 +275,15 @@ export const RegisterPage: React.FC = () => {
                 suivre vos paiements.
               </p>
             </div>
+
+            {parentError && (
+              <div
+                role="alert"
+                className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
+              >
+                {parentError}
+              </div>
+            )}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -344,6 +454,15 @@ export const RegisterPage: React.FC = () => {
               </div>
             </div>
 
+            {tutorStepError && (
+              <div
+                role="alert"
+                className="rounded-xl border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger"
+              >
+                {tutorStepError}
+              </div>
+            )}
+
             {tutorStep === 1 && (
               <div className="space-y-4">
                 <div className="grid gap-4 sm:grid-cols-3">
@@ -423,9 +542,10 @@ export const RegisterPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-text-secondary">Quartier</label>
+                    <label className="block text-xs font-semibold text-text-secondary">Quartier *</label>
                     <input
                       type="text"
+                      required
                       value={tQuartier}
                       onChange={(e) => setTQuartier(e.target.value)}
                       placeholder="Ex: Angré 8e Tranche"
@@ -531,9 +651,10 @@ export const RegisterPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-text-secondary">Diplôme principal</label>
+                  <label className="block text-xs font-semibold text-text-secondary">Diplôme principal *</label>
                   <input
                     type="text"
+                    required
                     value={tDiplomaText}
                     onChange={(e) => setTDiplomaText(e.target.value)}
                     placeholder="Ex: Master Mathématiques — UFHB Cocody / CAPES ENS Abidjan"
@@ -542,9 +663,10 @@ export const RegisterPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-text-secondary">Présentation pédagogique</label>
+                  <label className="block text-xs font-semibold text-text-secondary">Présentation pédagogique *</label>
                   <textarea
                     rows={3}
+                    required
                     value={tBio}
                     onChange={(e) => setTBio(e.target.value)}
                     placeholder="Décrivez votre approche pédagogique et vos résultats avec les élèves..."
@@ -606,7 +728,10 @@ export const RegisterPage: React.FC = () => {
               {tutorStep > 1 ? (
                 <button
                   type="button"
-                  onClick={() => setTutorStep((prev) => (prev === 3 ? 2 : 1))}
+                  onClick={() => {
+                    setTutorStepError('');
+                    setTutorStep((prev) => (prev === 3 ? 2 : 1));
+                  }}
                   className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-text-secondary hover:bg-surface-muted"
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -621,7 +746,7 @@ export const RegisterPage: React.FC = () => {
               {tutorStep < 3 ? (
                 <button
                   type="button"
-                  onClick={() => setTutorStep((prev) => (prev === 1 ? 2 : 3))}
+                  onClick={handleNextTutorStep}
                   className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover"
                 >
                   Étape suivante
