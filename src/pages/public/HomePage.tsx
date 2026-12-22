@@ -19,7 +19,7 @@ import {
   NIVEAUX_SCOLAIRES,
   SERVICES_AGED,
 } from '@/constants';
-import { HERO_IMAGE } from '@/data/mockData';
+import heroBrandImg from '@/assets/images/hero-aged-brand.jpg';
 import { useAppData } from '@/context/AppDataContext';
 import { TeacherProfile } from '@/types';
 import { TutorCard } from '@/components/TutorCard';
@@ -218,32 +218,33 @@ export const HomePage: React.FC = () => {
                   Choisir mon espace
                 </Link>
               </motion.div>
-
-              <motion.p {...heroIn(0.36, 0)} className="mt-6 text-sm text-ink-faint">
-                Cours à domicile dans 12 communes ou en ligne · Factures et reçus officiels
-              </motion.p>
             </div>
 
             <motion.figure
-              initial={{ opacity: 0, scale: 1.03 }}
+              initial={{ opacity: 0, scale: 1.02 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, delay: 0.12, ease: SMOOTH_EASE }}
+              transition={{ duration: 0.9, delay: 0.12, ease: SMOOTH_EASE }}
               className="relative min-w-0 lg:col-span-6"
             >
-              <div className="aspect-4/3 overflow-hidden rounded-xl border border-line bg-ivory-deep">
-                <img
-                  src={HERO_IMAGE}
-                  alt="Un répétiteur accompagne un élève dans ses exercices de mathématiques, à domicile"
-                  className="h-full w-full object-cover"
-                  fetchPriority="high"
-                  decoding="async"
-                />
+              <div className="flex flex-col overflow-hidden rounded-xl border border-line bg-white shadow-card">
+                <div className="flex aspect-4/3 items-center justify-center p-8 sm:p-10">
+                  <img
+                    src={heroBrandImg}
+                    alt="Emblème officiel AGED — Excellence Académique à Domicile"
+                    className="max-h-64 w-auto object-contain sm:max-h-72"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption className="border-t border-line bg-navy px-6 py-4 text-white">
+                  <p className="text-sm font-medium">
+                    Préparation CEPE · BEPC · BAC A, C, D à Abidjan
+                  </p>
+                  <p className="mt-1 text-xs text-white/75">
+                    Cours à domicile dans 12 communes ou en ligne · Factures et reçus officiels
+                  </p>
+                </figcaption>
               </div>
-              <figcaption className="absolute bottom-3 left-3 right-3 rounded-lg bg-white/95 px-3.5 py-2 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-sm sm:px-4 sm:py-2.5">
-                <p className="text-xs font-medium text-navy sm:text-sm">
-                  Préparation CEPE · BEPC · BAC A, C, D à Abidjan
-                </p>
-              </figcaption>
             </motion.figure>
           </div>
 

@@ -47,9 +47,8 @@ export const WelcomeGatePage: React.FC = () => {
           {/* Panneau 1 : Espace Familles -> Découverte de la plateforme */}
           <motion.article
             {...enter(0.14, 12)}
-            className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-line bg-white p-7 transition duration-300 ease-premium hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9"
+            className="flex min-w-0 flex-col justify-between rounded-xl border border-line bg-white p-7 transition duration-300 ease-premium hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9"
           >
-            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-navy" />
             <div>
               <div className="flex items-center justify-between gap-4">
                 <span className="eyebrow text-navy-soft">Parents &amp; Élèves</span>
@@ -100,9 +99,8 @@ export const WelcomeGatePage: React.FC = () => {
           {/* Panneau 2 : Espace Répétiteurs -> Connexion espace personnel */}
           <motion.article
             {...enter(0.22, 12)}
-            className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-line bg-white p-7 transition duration-300 ease-premium hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9"
+            className="flex min-w-0 flex-col justify-between rounded-xl border border-line bg-white p-7 transition duration-300 ease-premium hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-9"
           >
-            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-accent" />
             <div>
               <div className="flex items-center justify-between gap-4">
                 <span className="eyebrow text-accent-ink">Corps Enseignant</span>
