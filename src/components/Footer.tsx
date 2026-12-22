@@ -28,9 +28,7 @@ export const Footer: React.FC = () => {
             <div>
               <h3 className="text-sm font-semibold text-text-primary">Plateforme</h3>
               <ul className="mt-5 space-y-3 text-sm">
-                <li><Link to="/repetiteurs" className={linkClass}>Trouver un répétiteur</Link></li>
                 <li><Link to="/services" className={linkClass}>Nos services scolaires</Link></li>
-                <li><Link to="/tarifs" className={linkClass}>Tarifs en FCFA</Link></li>
                 <li><Link to="/inscription?role=repetiteur" className={linkClass}>Devenir répétiteur certifié</Link></li>
                 <li><Link to="/faq" className={linkClass}>Foire aux questions (FAQ)</Link></li>
               </ul>

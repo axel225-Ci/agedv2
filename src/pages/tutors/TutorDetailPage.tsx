@@ -34,11 +34,11 @@ export const TutorDetailPage: React.FC = () => {
           Ce répétiteur n’existe plus ou n’est pas encore publié.
         </p>
         <Link
-          to="/repetiteurs"
+          to="/accueil"
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Retour au catalogue
+          Retour à l’accueil
         </Link>
       </div>
     );
@@ -65,11 +65,11 @@ export const TutorDetailPage: React.FC = () => {
     <div className="bg-surface-muted py-10 sm:py-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
-          to="/repetiteurs"
+          to="/accueil"
           className="inline-flex items-center gap-2 text-sm font-semibold text-interactive hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
-          Retour à la recherche de répétiteurs
+          Retour à l’accueil
         </Link>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-12">

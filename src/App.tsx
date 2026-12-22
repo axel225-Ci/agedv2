@@ -13,7 +13,6 @@ import { HomePage } from '@/pages/public/HomePage';
 import { WelcomeGatePage } from '@/pages/public/WelcomeGatePage';
 import { AboutPage } from '@/pages/public/AboutPage';
 import { ServicesPage } from '@/pages/public/ServicesPage';
-import { PricingPage } from '@/pages/public/PricingPage';
 import { FaqPage } from '@/pages/public/FaqPage';
 import { BlogPage } from '@/pages/public/BlogPage';
 import { ContactPage } from '@/pages/public/ContactPage';
@@ -22,7 +21,6 @@ import { LoginPage } from '@/pages/auth/LoginPage';
 import { RegisterPage } from '@/pages/auth/RegisterPage';
 import { RoleSelectionPage } from '@/pages/auth/RoleSelectionPage';
 
-import { TutorsPage } from '@/pages/tutors/TutorsPage';
 import { TutorDetailPage } from '@/pages/tutors/TutorDetailPage';
 
 import { ParentDashboard } from '@/pages/dashboard/ParentDashboard';
@@ -99,9 +97,7 @@ export default function App() {
                 <Route path="/accueil" element={<HomePage />} />
                 <Route path="/a-propos" element={<AboutPage />} />
                 <Route path="/services" element={<ServicesPage />} />
-                <Route path="/repetiteurs" element={<TutorsPage />} />
                 <Route path="/repetiteurs/:id" element={<TutorDetailPage />} />
-                <Route path="/tarifs" element={<PricingPage />} />
                 <Route path="/faq" element={<FaqPage />} />
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/contact" element={<ContactPage />} />
@@ -110,7 +106,6 @@ export default function App() {
                 <Route path="/choisir-profil" element={<RoleSelectionPage />} />
                 <Route path="/commencer" element={<Navigate to="/choisir-profil" replace />} />
                 {/* Friendly aliases */}
-                <Route path="/tutors" element={<Navigate to="/repetiteurs" replace />} />
                 <Route path="/login" element={<Navigate to="/connexion" replace />} />
                 <Route path="/register" element={<Navigate to="/inscription" replace />} />
               </Route>

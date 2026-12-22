@@ -307,7 +307,7 @@ export const ParentDashboard: React.FC = () => {
               </p>
             </div>
             <Link
-              to="/repetiteurs"
+              to="/accueil#tutors-title"
               className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-xl bg-interactive px-5 py-2.5 text-sm font-semibold text-white hover:bg-interactive-hover whitespace-nowrap shrink-0"
             >
               <Search className="h-4 w-4" />
@@ -619,7 +619,7 @@ export const ParentDashboard: React.FC = () => {
                 Mes réservations ({myBookings.length})
               </h2>
               <Link
-                to="/repetiteurs"
+                to="/accueil#tutors-title"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-interactive px-3.5 py-2 text-xs font-semibold text-white hover:bg-interactive-hover"
               >
                 <Plus className="h-3.5 w-3.5" />

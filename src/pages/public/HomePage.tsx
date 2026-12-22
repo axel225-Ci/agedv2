@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Search,
@@ -156,7 +156,6 @@ const SearchField: React.FC<{
 
 export const HomePage: React.FC = () => {
   const { tutors, testimonials, faqs, siteSettings } = useAppData();
-  const navigate = useNavigate();
 
   const [subject, setSubject] = useState('');
   const [commune, setCommune] = useState('');
@@ -165,15 +164,17 @@ export const HomePage: React.FC = () => {
   const [bookingTutor, setBookingTutor] = useState<TeacherProfile | null>(null);
 
   const validatedTutors = tutors.filter((t) => t.validationStatus === 'validated');
-  const recommendedTutors = validatedTutors.slice(0, 3);
+  const filteredTutors = validatedTutors.filter((t) => {
+    if (subject && !t.subjects.includes(subject)) return false;
+    if (commune && t.commune !== commune) return false;
+    if (level && !t.gradeLevels.includes(level)) return false;
+    return true;
+  });
+  const recommendedTutors = (filteredTutors.length > 0 ? filteredTutors : validatedTutors).slice(0, 3);
 
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const params = new URLSearchParams();
-    if (subject) params.set('subject', subject);
-    if (commune) params.set('commune', commune);
-    if (level) params.set('level', level);
-    navigate(`/repetiteurs${params.toString() ? `?${params.toString()}` : ''}`);
+    document.getElementById('tutors-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -206,12 +207,12 @@ export const HomePage: React.FC = () => {
                 y={10}
                 className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
-                <Link
-                  to="/repetiteurs"
+                <a
+                  href="#tutors-title"
                   className="aged-focus btn-primary inline-flex items-center justify-center whitespace-nowrap rounded-lg px-6 py-3.5 text-sm font-medium"
                 >
                   Trouver un répétiteur
-                </Link>
+                </a>
                 <Link
                   to="/choisir-profil"
                   className="aged-focus btn-secondary inline-flex items-center justify-center whitespace-nowrap rounded-lg px-6 py-3.5 text-sm font-medium"
@@ -362,13 +363,13 @@ export const HomePage: React.FC = () => {
               title="Démarrez les cours en 4 étapes simples"
             />
             <MaskedSectionReveal delay={0.14}>
-              <Link
-                to="/repetiteurs"
+              <a
+                href="#tutors-title"
                 className="aged-focus group inline-flex shrink-0 items-center gap-1.5 rounded-sm text-sm font-medium text-interactive-hover underline decoration-brand-border underline-offset-4 transition-colors hover:text-interactive hover:decoration-interactive"
               >
                 Explorer les répétiteurs disponibles
                 <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
+              </a>
             </MaskedSectionReveal>
           </div>
 
@@ -400,15 +401,6 @@ export const HomePage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeader id="tutors-title" eyebrow="Répétiteurs certifiés" title="Profils recommandés à Abidjan" />
-            <MaskedSectionReveal delay={0.14}>
-              <Link
-                to="/repetiteurs"
-                className="aged-focus group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm text-sm font-medium text-interactive underline decoration-brand-border underline-offset-4 transition-colors hover:text-interactive-hover hover:decoration-interactive"
-              >
-                Voir tout le catalogue ({validatedTutors.length})
-                <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-            </MaskedSectionReveal>
           </div>
 
           <StaggerContainer className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

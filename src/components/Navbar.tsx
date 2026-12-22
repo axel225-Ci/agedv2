@@ -11,8 +11,6 @@ const PUBLIC_LINKS = [
   { to: '/accueil', label: 'Accueil' },
   { to: '/a-propos', label: 'À propos' },
   { to: '/services', label: 'Nos services' },
-  { to: '/repetiteurs', label: 'Trouver un répétiteur' },
-  { to: '/tarifs', label: 'Tarifs' },
   { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
 ];

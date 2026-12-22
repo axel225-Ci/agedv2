@@ -49,11 +49,11 @@ export const ServicesPage: React.FC = () => {
 
               <div className="mt-6 pt-2">
                 <Link
-                  to="/repetiteurs"
+                  to="/contact"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface-muted px-4 py-2.5 text-sm font-semibold text-text-primary hover:border-interactive hover:bg-interactive hover:text-white transition-colors"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
-                  Trouver un répétiteur pour ce programme
+                  Demander un accompagnement
                 </Link>
               </div>
             </article>
@@ -73,10 +73,10 @@ export const ServicesPage: React.FC = () => {
             </div>
           </div>
           <Link
-            to="/tarifs"
+            to="/contact"
             className="inline-flex items-center gap-2 rounded-xl bg-interactive px-5 py-3 text-sm font-semibold text-white hover:bg-interactive-hover whitespace-nowrap"
           >
-            Consulter les tarifs
+            Nous contacter
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

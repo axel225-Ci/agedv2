@@ -108,10 +108,10 @@ export const AboutPage: React.FC = () => {
               </div>
             </div>
             <Link
-              to="/repetiteurs"
+              to="/contact"
               className="aged-focus btn-primary inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-5 py-3 text-sm font-medium"
             >
-              Trouver un répétiteur
+              Contacter notre équipe
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
