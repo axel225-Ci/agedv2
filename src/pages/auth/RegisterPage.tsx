@@ -123,8 +123,7 @@ export const RegisterPage: React.FC = () => {
     <div className="bg-surface-muted py-12 sm:py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-semibold text-interactive">Rejoindre la plateforme AGED</p>
-          <h1 className="mt-1 font-['Poppins'] text-3xl font-extrabold text-text-primary">
+          <h1 className="font-serif text-3xl font-medium text-text-primary sm:text-4xl">
             Créer votre compte
           </h1>
         </div>
