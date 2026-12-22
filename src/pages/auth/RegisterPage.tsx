@@ -76,9 +76,9 @@ export const RegisterPage: React.FC = () => {
   const [tSubjects, setTSubjects] = useState<string[]>(['Scientifique']);
   const [tLevels, setTLevels] = useState<string[]>([]);
   const [openCycle, setOpenCycle] = useState<string | null>(null);
-  const [cvFile, setCvFile] = useState<string>('CV_Candidat_AGED_2026.pdf');
-  const [diplomaFile, setDiplomaFile] = useState<string>('Diplome_Academique.pdf');
-  const [cniFile, setCniFile] = useState<string>('CNI_Cote_Ivoire.pdf');
+  const [cvFile, setCvFile] = useState<string>('');
+  const [diplomaFile, setDiplomaFile] = useState<string>('');
+  const [cniFile, setCniFile] = useState<string>('');
   const [tutorSubmitted, setTutorSubmitted] = useState(false);
 
   const toggleItem = (list: string[], value: string, setter: (v: string[]) => void) => {
@@ -117,8 +117,12 @@ export const RegisterPage: React.FC = () => {
       return null;
     }
 
-    if (!cvFile.trim() || !diplomaFile.trim() || !cniFile.trim()) {
-      return 'Veuillez déposer toutes les pièces obligatoires (CV, Diplômes et CNI).';
+    const missingDocs: string[] = [];
+    if (!cvFile.trim()) missingDocs.push('CV');
+    if (!diplomaFile.trim()) missingDocs.push('Diplômes');
+    if (!cniFile.trim()) missingDocs.push('CNI');
+    if (missingDocs.length > 0) {
+      return `Veuillez déposer toutes les pièces obligatoires avant de soumettre (${missingDocs.join(', ')}).`;
     }
     return null;
   };
@@ -728,23 +732,32 @@ export const RegisterPage: React.FC = () => {
                         <FileText className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-text-primary">{doc.label}</p>
-                        <p className="mt-0.5 flex items-center gap-1 text-xs text-green-700 truncate">
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                          {doc.file}
-                        </p>
+                        <p className="text-xs font-semibold text-text-primary">{doc.label} *</p>
+                        {doc.file ? (
+                          <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-green-700">
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                            {doc.file}
+                          </p>
+                        ) : (
+                          <p className="mt-0.5 text-xs text-text-muted">
+                            Aucun fichier sélectionné (obligatoire)
+                          </p>
+                        )}
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-text-secondary shrink-0">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-text-secondary">
                       <Upload className="h-3.5 w-3.5" />
-                      Choisir
+                      {doc.file ? 'Remplacer' : 'Choisir'}
                     </span>
                     <input
                       type="file"
                       className="sr-only"
                       onChange={(e) => {
                         const f = e.target.files?.[0];
-                        if (f) doc.setFile(f.name);
+                        if (f) {
+                          doc.setFile(f.name);
+                          setTutorStepError('');
+                        }
                       }}
                     />
                   </label>
